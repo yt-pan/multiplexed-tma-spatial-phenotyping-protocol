@@ -1,0 +1,17 @@
+Cell_type,Lineage_level,DAPI,PanCK,PD-L1,Ki67,CD45,CD3,CD4,FoxP3,CD8,CD68,CD16,CD11c,HLA-DR,aSMA,CD31
+Immunosuppressive Ki67+ tumor cells,1_0_1,NA,1,1,1,0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+Immunosuppressive Ki67- tumor cells,1_0_2,NA,1,1,0,0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+Proliferating tumor cells,1_0_3,NA,1,0,1,0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+Non-proliferating tumor cells,1_0_4,NA,1,0,0,0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+Regulatory T-cells,1_0_5,NA,0,NA,NA,1,1,1,1,0,NA,NA,NA,NA,NA,NA
+CD4+ T-cells,1_0_6,NA,0,NA,NA,1,1,1,0,0,NA,NA,NA,NA,NA,NA
+CD8+ T-cells,1_0_7,NA,0,NA,NA,1,1,0,NA,1,NA,NA,NA,NA,NA,NA
+CD8- T-cells,1_0_8,NA,0,NA,NA,1,1,0,NA,0,NA,NA,NA,NA,NA,NA
+CD16+ macrophages,1_0_9,NA,0,NA,NA,1,0,NA,NA,NA,1,1,0,NA,NA,NA
+Macrophages,1_0_10,NA,0,NA,NA,1,0,NA,NA,NA,1,0,0,NA,NA,NA
+CD11c+ macrophages,1_0_11,NA,0,NA,NA,1,0,NA,NA,NA,1,0,1,NA,NA,NA
+Dendritic cells,1_0_12,NA,0,NA,NA,1,0,NA,NA,NA,0,NA,1,1,NA,NA
+CD3- immune cells,1_0_13,NA,0,NA,NA,1,0,NA,NA,NA,0,NA,0,0,NA,NA
+Smooth muscle cells,1_0_14,NA,0,NA,NA,0,NA,NA,NA,NA,NA,NA,NA,NA,1,0
+Endothelial cells,1_0_15,NA,0,NA,NA,0,NA,NA,NA,NA,NA,NA,NA,NA,0,1
+Unknown cells,1_0_16,NA,0,NA,NA,0,NA,NA,NA,NA,NA,NA,NA,NA,0,0
