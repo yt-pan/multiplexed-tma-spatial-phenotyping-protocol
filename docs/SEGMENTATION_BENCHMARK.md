@@ -73,8 +73,8 @@ whether it was reused or computed during Step 4.
 ## Method records
 
 The authoritative method table is [`segmentation_methods.json`](segmentation_methods.json).
-The CellSAM and Cellpose-SAM checkpoint hashes are fixed in this release. The
-older workspace did not retain hashes for StarDist, MEDIAR, Mesmer, InstanSeg or
-CelloType weights. Those fields are explicit. The runner records the supplied
+The registry records fixed hashes for the retained CellSAM, Cellpose-SAM, StarDist, MEDIAR and InstanSeg checkpoints. Mesmer weights are downloaded by DeepCell and CelloType has no retained checkpoint in this workspace, so those fields remain explicit. The runner records the supplied
 path and observed SHA-256 whenever a checkpoint is supplied, which prevents a
 missing historical record from being replaced by an inferred version.
+
+
