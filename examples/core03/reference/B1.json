@@ -1,0 +1,89 @@
+{
+  "mode": "B1",
+  "shape_yx": [
+    4110,
+    4110
+  ],
+  "tissue_pixels": 6058806,
+  "tissue_fraction_of_image": 0.3586768963006376,
+  "segmented_cells": 3392,
+  "maximum_label": 10285,
+  "merged_dtype": "uint16",
+  "label_pixels_and_original_channels_verified": true,
+  "retained_cells": 3319,
+  "removed_cells": 73,
+  "phenotype_counts": {
+    "Unknown cells": 1025,
+    "PanCK+ PD-L1- Ki67-": 807,
+    "CD31+ aSMA-": 633,
+    "Unknown": 281,
+    "PanCK+ PD-L1- Ki67+": 170,
+    "CD8+ T-like": 115,
+    "CD45+ CD3- other": 99,
+    "CD4+ FoxP3+ T-like": 33,
+    "CD4+ FoxP3- T-like": 33,
+    "CD68+ CD16+ CD11c-": 25,
+    "PanCK+ PD-L1+ Ki67-": 24,
+    "CD68+ CD16- CD11c+": 20,
+    "CD11c+ HLA-DR+ CD68-": 17,
+    "PanCK+ PD-L1+ Ki67+": 14,
+    "aSMA+ CD31-": 13,
+    "CD4- CD8- T-like": 9,
+    "CD68+ CD16- CD11c-": 1
+  },
+  "timings": {
+    "01": {
+      "sampled_tree_RSS_MiB": 2749,
+      "seconds": 58.18,
+      "exit": 0
+    },
+    "06": {
+      "status": "skipped, no calibrated pairs"
+    },
+    "02": {
+      "sampled_tree_RSS_MiB": 8245,
+      "seconds": 1050.91,
+      "exit": 0
+    },
+    "03": {
+      "sampled_tree_RSS_MiB": 6233,
+      "seconds": 253.12,
+      "exit": 0
+    },
+    "04": {
+      "sampled_tree_RSS_MiB": 2250,
+      "seconds": 8.48,
+      "exit": 0
+    },
+    "05": {
+      "sampled_tree_RSS_MiB": 4236,
+      "seconds": 16.65,
+      "exit": 0
+    },
+    "07": {
+      "sampled_tree_RSS_MiB": 1235,
+      "seconds": 38.52,
+      "exit": 0
+    },
+    "08": {
+      "sampled_tree_RSS_MiB": 144,
+      "seconds": 2.63,
+      "exit": 0
+    },
+    "09": {
+      "sampled_tree_RSS_MiB": 135,
+      "seconds": 1.75,
+      "exit": 0
+    },
+    "10": {
+      "sampled_tree_RSS_MiB": 298,
+      "seconds": 4.78,
+      "exit": 0
+    },
+    "11": {
+      "sampled_tree_RSS_MiB": 96,
+      "seconds": 0.66,
+      "exit": 0
+    }
+  }
+}

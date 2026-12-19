@@ -1,0 +1,4 @@
+Cell_type,Lineage_level,CD45 - TRITC,CD20 - TRITC,E-Cadherin - TRITC
+CD20+ B cells,1_0_1,1,1,0
+Other CD45+ leukocytes,1_0_2,1,0,0
+E-cadherin+ epithelium,1_0_3,0,0,1

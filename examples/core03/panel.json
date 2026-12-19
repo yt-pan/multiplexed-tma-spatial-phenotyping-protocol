@@ -1,0 +1,23 @@
+{
+  "dapi_index": 0,
+  "support_index": 13,
+  "tissue_channel_indices": [
+    0,
+    5,
+    11,
+    13
+  ],
+  "measurements": [
+    "DAPI",
+    "CD45 - TRITC",
+    "CD20 - TRITC",
+    "E-Cadherin - TRITC"
+  ],
+  "signature_markers": [
+    "CD45 - TRITC",
+    "CD20 - TRITC",
+    "E-Cadherin - TRITC"
+  ],
+  "min_area_px": 34,
+  "max_area_px": 2024
+}

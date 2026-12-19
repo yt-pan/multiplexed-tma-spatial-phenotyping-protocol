@@ -1,0 +1,24 @@
+{
+  "full_bounds_xyxy": [
+    0,
+    0,
+    4433,
+    4414
+  ],
+  "crop_bounds_xyxy": [
+    650,
+    1510,
+    1610,
+    2470
+  ],
+  "crop_shape": [
+    16,
+    960,
+    960
+  ],
+  "coordinate_convention": "Zero-based full-resolution source pixel bounds, upper bounds excluded",
+  "crop_to_full_centroid_offset_xy": [
+    650,
+    1510
+  ]
+}

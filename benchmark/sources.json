@@ -1,0 +1,92 @@
+[
+  {
+    "key": "Lunaphore-Breast Cancer_NS58.tif",
+    "checksum": "md5:b8f37125c5d3e87605ae2d89e84448bc",
+    "size": 46166046
+  },
+  {
+    "key": "Lunaphore-Breast Cancer_NS22.tif",
+    "checksum": "md5:b264289650d6ff9b9fab5e881d747356",
+    "size": 46166013
+  },
+  {
+    "key": "MIBI-Breast Cancer_FOV1.tif",
+    "checksum": "md5:7761fbccc9e8045a93bad566e3baf00c",
+    "size": 335557391
+  },
+  {
+    "key": "Lunaphore-Breast Cancer_NS93.tif",
+    "checksum": "md5:f4be24fefb776596ace04f72f3f3a3eb",
+    "size": 46166052
+  },
+  {
+    "key": "MIBI-Melanoma_MM-03.tiff",
+    "checksum": "md5:2d4b254210f069e9250a199d4d4810c6",
+    "size": 6100718
+  },
+  {
+    "key": "MIBI-Melanoma_MM-01.tiff",
+    "checksum": "md5:7066d2513643fcc9b103b1c4a2b1cce3",
+    "size": 6746516
+  },
+  {
+    "key": "MIBI-Breast Cancer_FOV3.tiff",
+    "checksum": "md5:dcafe32634a1bb817b79a00a9b7c5ecc",
+    "size": 8715590
+  },
+  {
+    "key": "MIBI-Breast Cancer_FOV8.tiff",
+    "checksum": "md5:bfd3ae0104f5d7f1ff068140abf2684c",
+    "size": 7710844
+  },
+  {
+    "key": "MIBI-Melanoma_MM-02.tiff",
+    "checksum": "md5:3b4e1c26f2a6b70b7be8d0497abae9d3",
+    "size": 6555228
+  },
+  {
+    "key": "Lunaphore-Breast Cancer_NS-93_GTLabelImage.tif",
+    "checksum": "md5:2cd4c04b013115b40e56b00bea3ed818",
+    "size": 2098954
+  },
+  {
+    "key": "MIBI-Breast Cancer_FOV8_GTLabelImage.tif",
+    "checksum": "md5:35b000e3108aad018d3c0e5a9499d0f4",
+    "size": 2098990
+  },
+  {
+    "key": "Lunaphore-Breast Cancer_NS-22_GTLabelImage.tif",
+    "checksum": "md5:a9c46e132f3e5aa03c7165976673fd05",
+    "size": 2098954
+  },
+  {
+    "key": "MIBI-Melanoma_MM-01_GTLabelImage.tif",
+    "checksum": "md5:e7c704dec889698c469f0d8f90d611e6",
+    "size": 2099584
+  },
+  {
+    "key": "MIBI-Melanoma_MM-02_GTLabelImage.tif",
+    "checksum": "md5:858a634470cdb90a7ed48db427de431d",
+    "size": 2098952
+  },
+  {
+    "key": "MIBI-Breast Cancer_FOV1_GTLabelImage.tif",
+    "checksum": "md5:e290417eba45b17c7cc6f8dcbbd40da3",
+    "size": 2098990
+  },
+  {
+    "key": "MIBI-Breast Cancer_FOV3_GTLabelImage.tif",
+    "checksum": "md5:b4a6dec1d844f4a010aaf0d525888793",
+    "size": 2098991
+  },
+  {
+    "key": "Lunaphore-Breast Cancer_NS-58_GTLabelImage.tif",
+    "checksum": "md5:e46568cd3e406701bff2977bfb5f3602",
+    "size": 2098954
+  },
+  {
+    "key": "MIBI-Melanoma_MM-03_GTLabelImage.tif",
+    "checksum": "md5:86a4d874e75ce99dc91ab3c9a5c5f329",
+    "size": 2098952
+  }
+]

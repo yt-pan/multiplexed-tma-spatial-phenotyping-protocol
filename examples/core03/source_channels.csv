@@ -1,0 +1,17 @@
+index,name,ome_channel_id
+0,DAPI,Channel:0:0
+1,CK8 - TRITC,Channel:0:1
+2,VEGF - TRITC,Channel:0:2
+3,CD45RA - TRITC,Channel:0:3
+4,vimentin - TRITC,Channel:0:4
+5,E-Cadherin - TRITC,Channel:0:5
+6,CD1c - TRITC,Channel:0:6
+7,IL-10 - TRITC,Channel:0:7
+8,podoplanin - FITC,Channel:0:8
+9,FXIIIa - FITC,Channel:0:9
+10,CD66 - FITC,Channel:0:10
+11,CD20 - TRITC,Channel:0:11
+12, #945;SMA - TRITC,Channel:0:12
+13,CD45 - TRITC,Channel:0:13
+14,HepPar1 - TRITC,Channel:0:14
+15,CD206 - TRITC,Channel:0:15

@@ -1,0 +1,415 @@
+fov,mode,reference,prediction,n
+TONIC_TMA10_R1C1,raw,CD20+ B cells,E-cadherin+ epithelium,0
+TONIC_TMA10_R1C1,raw,CD20+ B cells,Other CD45+ leukocytes,0
+TONIC_TMA10_R1C1,raw,CD20+ B cells,Unknown,1
+TONIC_TMA10_R1C1,raw,E-cadherin+ epithelium,E-cadherin+ epithelium,7
+TONIC_TMA10_R1C1,raw,E-cadherin+ epithelium,Other CD45+ leukocytes,0
+TONIC_TMA10_R1C1,raw,E-cadherin+ epithelium,Unknown,812
+TONIC_TMA10_R1C1,raw,Other CD45+ leukocytes,E-cadherin+ epithelium,0
+TONIC_TMA10_R1C1,raw,Other CD45+ leukocytes,Other CD45+ leukocytes,12
+TONIC_TMA10_R1C1,raw,Other CD45+ leukocytes,Unknown,131
+TONIC_TMA10_R1C1,raw,no annotation,E-cadherin+ epithelium,0
+TONIC_TMA10_R1C1,raw,no annotation,Other CD45+ leukocytes,1
+TONIC_TMA10_R1C1,raw,no annotation,Unknown,8
+TONIC_TMA10_R1C1,raw,nonbinary,E-cadherin+ epithelium,0
+TONIC_TMA10_R1C1,raw,nonbinary,Other CD45+ leukocytes,1
+TONIC_TMA10_R1C1,raw,nonbinary,Unknown,135
+TONIC_TMA10_R1C1,raw,other binary,E-cadherin+ epithelium,0
+TONIC_TMA10_R1C1,raw,other binary,Other CD45+ leukocytes,0
+TONIC_TMA10_R1C1,raw,other binary,Unknown,571
+TONIC_TMA10_R1C1,1000,CD20+ B cells,CD20+ B cells,1
+TONIC_TMA10_R1C1,1000,CD20+ B cells,E-cadherin+ epithelium,0
+TONIC_TMA10_R1C1,1000,CD20+ B cells,Other CD45+ leukocytes,0
+TONIC_TMA10_R1C1,1000,CD20+ B cells,Unknown,0
+TONIC_TMA10_R1C1,1000,E-cadherin+ epithelium,CD20+ B cells,0
+TONIC_TMA10_R1C1,1000,E-cadherin+ epithelium,E-cadherin+ epithelium,409
+TONIC_TMA10_R1C1,1000,E-cadherin+ epithelium,Other CD45+ leukocytes,0
+TONIC_TMA10_R1C1,1000,E-cadherin+ epithelium,Unknown,410
+TONIC_TMA10_R1C1,1000,Other CD45+ leukocytes,CD20+ B cells,0
+TONIC_TMA10_R1C1,1000,Other CD45+ leukocytes,E-cadherin+ epithelium,0
+TONIC_TMA10_R1C1,1000,Other CD45+ leukocytes,Other CD45+ leukocytes,46
+TONIC_TMA10_R1C1,1000,Other CD45+ leukocytes,Unknown,97
+TONIC_TMA10_R1C1,1000,no annotation,CD20+ B cells,0
+TONIC_TMA10_R1C1,1000,no annotation,E-cadherin+ epithelium,1
+TONIC_TMA10_R1C1,1000,no annotation,Other CD45+ leukocytes,1
+TONIC_TMA10_R1C1,1000,no annotation,Unknown,7
+TONIC_TMA10_R1C1,1000,nonbinary,CD20+ B cells,0
+TONIC_TMA10_R1C1,1000,nonbinary,E-cadherin+ epithelium,3
+TONIC_TMA10_R1C1,1000,nonbinary,Other CD45+ leukocytes,5
+TONIC_TMA10_R1C1,1000,nonbinary,Unknown,128
+TONIC_TMA10_R1C1,1000,other binary,CD20+ B cells,0
+TONIC_TMA10_R1C1,1000,other binary,E-cadherin+ epithelium,5
+TONIC_TMA10_R1C1,1000,other binary,Other CD45+ leukocytes,1
+TONIC_TMA10_R1C1,1000,other binary,Unknown,565
+TONIC_TMA10_R1C1,10000,CD20+ B cells,CD20+ B cells,1
+TONIC_TMA10_R1C1,10000,CD20+ B cells,E-cadherin+ epithelium,0
+TONIC_TMA10_R1C1,10000,CD20+ B cells,Other CD45+ leukocytes,0
+TONIC_TMA10_R1C1,10000,CD20+ B cells,Unknown,0
+TONIC_TMA10_R1C1,10000,E-cadherin+ epithelium,CD20+ B cells,0
+TONIC_TMA10_R1C1,10000,E-cadherin+ epithelium,E-cadherin+ epithelium,796
+TONIC_TMA10_R1C1,10000,E-cadherin+ epithelium,Other CD45+ leukocytes,0
+TONIC_TMA10_R1C1,10000,E-cadherin+ epithelium,Unknown,23
+TONIC_TMA10_R1C1,10000,Other CD45+ leukocytes,CD20+ B cells,0
+TONIC_TMA10_R1C1,10000,Other CD45+ leukocytes,E-cadherin+ epithelium,0
+TONIC_TMA10_R1C1,10000,Other CD45+ leukocytes,Other CD45+ leukocytes,133
+TONIC_TMA10_R1C1,10000,Other CD45+ leukocytes,Unknown,10
+TONIC_TMA10_R1C1,10000,no annotation,CD20+ B cells,0
+TONIC_TMA10_R1C1,10000,no annotation,E-cadherin+ epithelium,2
+TONIC_TMA10_R1C1,10000,no annotation,Other CD45+ leukocytes,1
+TONIC_TMA10_R1C1,10000,no annotation,Unknown,6
+TONIC_TMA10_R1C1,10000,nonbinary,CD20+ B cells,1
+TONIC_TMA10_R1C1,10000,nonbinary,E-cadherin+ epithelium,26
+TONIC_TMA10_R1C1,10000,nonbinary,Other CD45+ leukocytes,58
+TONIC_TMA10_R1C1,10000,nonbinary,Unknown,51
+TONIC_TMA10_R1C1,10000,other binary,CD20+ B cells,1
+TONIC_TMA10_R1C1,10000,other binary,E-cadherin+ epithelium,8
+TONIC_TMA10_R1C1,10000,other binary,Other CD45+ leukocytes,31
+TONIC_TMA10_R1C1,10000,other binary,Unknown,531
+TONIC_TMA10_R1C1,100000,CD20+ B cells,CD20+ B cells,1
+TONIC_TMA10_R1C1,100000,CD20+ B cells,E-cadherin+ epithelium,0
+TONIC_TMA10_R1C1,100000,CD20+ B cells,Other CD45+ leukocytes,0
+TONIC_TMA10_R1C1,100000,CD20+ B cells,Unknown,0
+TONIC_TMA10_R1C1,100000,E-cadherin+ epithelium,CD20+ B cells,0
+TONIC_TMA10_R1C1,100000,E-cadherin+ epithelium,E-cadherin+ epithelium,786
+TONIC_TMA10_R1C1,100000,E-cadherin+ epithelium,Other CD45+ leukocytes,2
+TONIC_TMA10_R1C1,100000,E-cadherin+ epithelium,Unknown,31
+TONIC_TMA10_R1C1,100000,Other CD45+ leukocytes,CD20+ B cells,55
+TONIC_TMA10_R1C1,100000,Other CD45+ leukocytes,E-cadherin+ epithelium,0
+TONIC_TMA10_R1C1,100000,Other CD45+ leukocytes,Other CD45+ leukocytes,80
+TONIC_TMA10_R1C1,100000,Other CD45+ leukocytes,Unknown,8
+TONIC_TMA10_R1C1,100000,no annotation,CD20+ B cells,1
+TONIC_TMA10_R1C1,100000,no annotation,E-cadherin+ epithelium,2
+TONIC_TMA10_R1C1,100000,no annotation,Other CD45+ leukocytes,3
+TONIC_TMA10_R1C1,100000,no annotation,Unknown,3
+TONIC_TMA10_R1C1,100000,nonbinary,CD20+ B cells,40
+TONIC_TMA10_R1C1,100000,nonbinary,E-cadherin+ epithelium,19
+TONIC_TMA10_R1C1,100000,nonbinary,Other CD45+ leukocytes,53
+TONIC_TMA10_R1C1,100000,nonbinary,Unknown,24
+TONIC_TMA10_R1C1,100000,other binary,CD20+ B cells,47
+TONIC_TMA10_R1C1,100000,other binary,E-cadherin+ epithelium,3
+TONIC_TMA10_R1C1,100000,other binary,Other CD45+ leukocytes,83
+TONIC_TMA10_R1C1,100000,other binary,Unknown,438
+TONIC_TMA10_R1C1,1000000,CD20+ B cells,CD20+ B cells,1
+TONIC_TMA10_R1C1,1000000,CD20+ B cells,E-cadherin+ epithelium,0
+TONIC_TMA10_R1C1,1000000,CD20+ B cells,Other CD45+ leukocytes,0
+TONIC_TMA10_R1C1,1000000,CD20+ B cells,Unknown,0
+TONIC_TMA10_R1C1,1000000,E-cadherin+ epithelium,CD20+ B cells,5
+TONIC_TMA10_R1C1,1000000,E-cadherin+ epithelium,E-cadherin+ epithelium,768
+TONIC_TMA10_R1C1,1000000,E-cadherin+ epithelium,Other CD45+ leukocytes,4
+TONIC_TMA10_R1C1,1000000,E-cadherin+ epithelium,Unknown,42
+TONIC_TMA10_R1C1,1000000,Other CD45+ leukocytes,CD20+ B cells,100
+TONIC_TMA10_R1C1,1000000,Other CD45+ leukocytes,E-cadherin+ epithelium,0
+TONIC_TMA10_R1C1,1000000,Other CD45+ leukocytes,Other CD45+ leukocytes,41
+TONIC_TMA10_R1C1,1000000,Other CD45+ leukocytes,Unknown,2
+TONIC_TMA10_R1C1,1000000,no annotation,CD20+ B cells,2
+TONIC_TMA10_R1C1,1000000,no annotation,E-cadherin+ epithelium,1
+TONIC_TMA10_R1C1,1000000,no annotation,Other CD45+ leukocytes,2
+TONIC_TMA10_R1C1,1000000,no annotation,Unknown,4
+TONIC_TMA10_R1C1,1000000,nonbinary,CD20+ B cells,68
+TONIC_TMA10_R1C1,1000000,nonbinary,E-cadherin+ epithelium,15
+TONIC_TMA10_R1C1,1000000,nonbinary,Other CD45+ leukocytes,28
+TONIC_TMA10_R1C1,1000000,nonbinary,Unknown,25
+TONIC_TMA10_R1C1,1000000,other binary,CD20+ B cells,97
+TONIC_TMA10_R1C1,1000000,other binary,E-cadherin+ epithelium,3
+TONIC_TMA10_R1C1,1000000,other binary,Other CD45+ leukocytes,53
+TONIC_TMA10_R1C1,1000000,other binary,Unknown,418
+TONIC_TMA10_R1C1,p99,CD20+ B cells,CD20+ B cells,1
+TONIC_TMA10_R1C1,p99,CD20+ B cells,E-cadherin+ epithelium,0
+TONIC_TMA10_R1C1,p99,CD20+ B cells,Other CD45+ leukocytes,0
+TONIC_TMA10_R1C1,p99,CD20+ B cells,Unknown,0
+TONIC_TMA10_R1C1,p99,E-cadherin+ epithelium,CD20+ B cells,2
+TONIC_TMA10_R1C1,p99,E-cadherin+ epithelium,E-cadherin+ epithelium,791
+TONIC_TMA10_R1C1,p99,E-cadherin+ epithelium,Other CD45+ leukocytes,3
+TONIC_TMA10_R1C1,p99,E-cadherin+ epithelium,Unknown,23
+TONIC_TMA10_R1C1,p99,Other CD45+ leukocytes,CD20+ B cells,92
+TONIC_TMA10_R1C1,p99,Other CD45+ leukocytes,E-cadherin+ epithelium,0
+TONIC_TMA10_R1C1,p99,Other CD45+ leukocytes,Other CD45+ leukocytes,46
+TONIC_TMA10_R1C1,p99,Other CD45+ leukocytes,Unknown,5
+TONIC_TMA10_R1C1,p99,no annotation,CD20+ B cells,2
+TONIC_TMA10_R1C1,p99,no annotation,E-cadherin+ epithelium,2
+TONIC_TMA10_R1C1,p99,no annotation,Other CD45+ leukocytes,2
+TONIC_TMA10_R1C1,p99,no annotation,Unknown,3
+TONIC_TMA10_R1C1,p99,nonbinary,CD20+ B cells,64
+TONIC_TMA10_R1C1,p99,nonbinary,E-cadherin+ epithelium,21
+TONIC_TMA10_R1C1,p99,nonbinary,Other CD45+ leukocytes,27
+TONIC_TMA10_R1C1,p99,nonbinary,Unknown,24
+TONIC_TMA10_R1C1,p99,other binary,CD20+ B cells,78
+TONIC_TMA10_R1C1,p99,other binary,E-cadherin+ epithelium,4
+TONIC_TMA10_R1C1,p99,other binary,Other CD45+ leukocytes,50
+TONIC_TMA10_R1C1,p99,other binary,Unknown,439
+TONIC_TMA10_R3C6,raw,CD20+ B cells,E-cadherin+ epithelium,0
+TONIC_TMA10_R3C6,raw,CD20+ B cells,Other CD45+ leukocytes,0
+TONIC_TMA10_R3C6,raw,CD20+ B cells,Unknown,10
+TONIC_TMA10_R3C6,raw,E-cadherin+ epithelium,E-cadherin+ epithelium,7
+TONIC_TMA10_R3C6,raw,E-cadherin+ epithelium,Other CD45+ leukocytes,0
+TONIC_TMA10_R3C6,raw,E-cadherin+ epithelium,Unknown,37
+TONIC_TMA10_R3C6,raw,Other CD45+ leukocytes,E-cadherin+ epithelium,0
+TONIC_TMA10_R3C6,raw,Other CD45+ leukocytes,Other CD45+ leukocytes,8
+TONIC_TMA10_R3C6,raw,Other CD45+ leukocytes,Unknown,125
+TONIC_TMA10_R3C6,raw,no annotation,E-cadherin+ epithelium,0
+TONIC_TMA10_R3C6,raw,no annotation,Other CD45+ leukocytes,0
+TONIC_TMA10_R3C6,raw,no annotation,Unknown,8
+TONIC_TMA10_R3C6,raw,nonbinary,E-cadherin+ epithelium,0
+TONIC_TMA10_R3C6,raw,nonbinary,Other CD45+ leukocytes,0
+TONIC_TMA10_R3C6,raw,nonbinary,Unknown,88
+TONIC_TMA10_R3C6,raw,other binary,E-cadherin+ epithelium,1
+TONIC_TMA10_R3C6,raw,other binary,Other CD45+ leukocytes,0
+TONIC_TMA10_R3C6,raw,other binary,Unknown,1195
+TONIC_TMA10_R3C6,1000,CD20+ B cells,E-cadherin+ epithelium,0
+TONIC_TMA10_R3C6,1000,CD20+ B cells,Other CD45+ leukocytes,0
+TONIC_TMA10_R3C6,1000,CD20+ B cells,Unknown,10
+TONIC_TMA10_R3C6,1000,E-cadherin+ epithelium,E-cadherin+ epithelium,10
+TONIC_TMA10_R3C6,1000,E-cadherin+ epithelium,Other CD45+ leukocytes,0
+TONIC_TMA10_R3C6,1000,E-cadherin+ epithelium,Unknown,34
+TONIC_TMA10_R3C6,1000,Other CD45+ leukocytes,E-cadherin+ epithelium,0
+TONIC_TMA10_R3C6,1000,Other CD45+ leukocytes,Other CD45+ leukocytes,20
+TONIC_TMA10_R3C6,1000,Other CD45+ leukocytes,Unknown,113
+TONIC_TMA10_R3C6,1000,no annotation,E-cadherin+ epithelium,0
+TONIC_TMA10_R3C6,1000,no annotation,Other CD45+ leukocytes,0
+TONIC_TMA10_R3C6,1000,no annotation,Unknown,8
+TONIC_TMA10_R3C6,1000,nonbinary,E-cadherin+ epithelium,0
+TONIC_TMA10_R3C6,1000,nonbinary,Other CD45+ leukocytes,0
+TONIC_TMA10_R3C6,1000,nonbinary,Unknown,88
+TONIC_TMA10_R3C6,1000,other binary,E-cadherin+ epithelium,1
+TONIC_TMA10_R3C6,1000,other binary,Other CD45+ leukocytes,0
+TONIC_TMA10_R3C6,1000,other binary,Unknown,1195
+TONIC_TMA10_R3C6,10000,CD20+ B cells,CD20+ B cells,9
+TONIC_TMA10_R3C6,10000,CD20+ B cells,E-cadherin+ epithelium,0
+TONIC_TMA10_R3C6,10000,CD20+ B cells,Other CD45+ leukocytes,1
+TONIC_TMA10_R3C6,10000,CD20+ B cells,Unknown,0
+TONIC_TMA10_R3C6,10000,E-cadherin+ epithelium,CD20+ B cells,0
+TONIC_TMA10_R3C6,10000,E-cadherin+ epithelium,E-cadherin+ epithelium,44
+TONIC_TMA10_R3C6,10000,E-cadherin+ epithelium,Other CD45+ leukocytes,0
+TONIC_TMA10_R3C6,10000,E-cadherin+ epithelium,Unknown,0
+TONIC_TMA10_R3C6,10000,Other CD45+ leukocytes,CD20+ B cells,0
+TONIC_TMA10_R3C6,10000,Other CD45+ leukocytes,E-cadherin+ epithelium,0
+TONIC_TMA10_R3C6,10000,Other CD45+ leukocytes,Other CD45+ leukocytes,132
+TONIC_TMA10_R3C6,10000,Other CD45+ leukocytes,Unknown,1
+TONIC_TMA10_R3C6,10000,no annotation,CD20+ B cells,0
+TONIC_TMA10_R3C6,10000,no annotation,E-cadherin+ epithelium,0
+TONIC_TMA10_R3C6,10000,no annotation,Other CD45+ leukocytes,0
+TONIC_TMA10_R3C6,10000,no annotation,Unknown,8
+TONIC_TMA10_R3C6,10000,nonbinary,CD20+ B cells,3
+TONIC_TMA10_R3C6,10000,nonbinary,E-cadherin+ epithelium,17
+TONIC_TMA10_R3C6,10000,nonbinary,Other CD45+ leukocytes,54
+TONIC_TMA10_R3C6,10000,nonbinary,Unknown,14
+TONIC_TMA10_R3C6,10000,other binary,CD20+ B cells,3
+TONIC_TMA10_R3C6,10000,other binary,E-cadherin+ epithelium,14
+TONIC_TMA10_R3C6,10000,other binary,Other CD45+ leukocytes,58
+TONIC_TMA10_R3C6,10000,other binary,Unknown,1121
+TONIC_TMA10_R3C6,100000,CD20+ B cells,CD20+ B cells,10
+TONIC_TMA10_R3C6,100000,CD20+ B cells,E-cadherin+ epithelium,0
+TONIC_TMA10_R3C6,100000,CD20+ B cells,Other CD45+ leukocytes,0
+TONIC_TMA10_R3C6,100000,CD20+ B cells,Unknown,0
+TONIC_TMA10_R3C6,100000,E-cadherin+ epithelium,CD20+ B cells,0
+TONIC_TMA10_R3C6,100000,E-cadherin+ epithelium,E-cadherin+ epithelium,44
+TONIC_TMA10_R3C6,100000,E-cadherin+ epithelium,Other CD45+ leukocytes,0
+TONIC_TMA10_R3C6,100000,E-cadherin+ epithelium,Unknown,0
+TONIC_TMA10_R3C6,100000,Other CD45+ leukocytes,CD20+ B cells,87
+TONIC_TMA10_R3C6,100000,Other CD45+ leukocytes,E-cadherin+ epithelium,9
+TONIC_TMA10_R3C6,100000,Other CD45+ leukocytes,Other CD45+ leukocytes,36
+TONIC_TMA10_R3C6,100000,Other CD45+ leukocytes,Unknown,1
+TONIC_TMA10_R3C6,100000,no annotation,CD20+ B cells,1
+TONIC_TMA10_R3C6,100000,no annotation,E-cadherin+ epithelium,2
+TONIC_TMA10_R3C6,100000,no annotation,Other CD45+ leukocytes,0
+TONIC_TMA10_R3C6,100000,no annotation,Unknown,5
+TONIC_TMA10_R3C6,100000,nonbinary,CD20+ B cells,44
+TONIC_TMA10_R3C6,100000,nonbinary,E-cadherin+ epithelium,26
+TONIC_TMA10_R3C6,100000,nonbinary,Other CD45+ leukocytes,15
+TONIC_TMA10_R3C6,100000,nonbinary,Unknown,3
+TONIC_TMA10_R3C6,100000,other binary,CD20+ B cells,111
+TONIC_TMA10_R3C6,100000,other binary,E-cadherin+ epithelium,554
+TONIC_TMA10_R3C6,100000,other binary,Other CD45+ leukocytes,67
+TONIC_TMA10_R3C6,100000,other binary,Unknown,464
+TONIC_TMA10_R3C6,1000000,CD20+ B cells,CD20+ B cells,10
+TONIC_TMA10_R3C6,1000000,CD20+ B cells,E-cadherin+ epithelium,0
+TONIC_TMA10_R3C6,1000000,CD20+ B cells,Other CD45+ leukocytes,0
+TONIC_TMA10_R3C6,1000000,CD20+ B cells,Unknown,0
+TONIC_TMA10_R3C6,1000000,E-cadherin+ epithelium,CD20+ B cells,6
+TONIC_TMA10_R3C6,1000000,E-cadherin+ epithelium,E-cadherin+ epithelium,38
+TONIC_TMA10_R3C6,1000000,E-cadherin+ epithelium,Other CD45+ leukocytes,0
+TONIC_TMA10_R3C6,1000000,E-cadherin+ epithelium,Unknown,0
+TONIC_TMA10_R3C6,1000000,Other CD45+ leukocytes,CD20+ B cells,116
+TONIC_TMA10_R3C6,1000000,Other CD45+ leukocytes,E-cadherin+ epithelium,3
+TONIC_TMA10_R3C6,1000000,Other CD45+ leukocytes,Other CD45+ leukocytes,14
+TONIC_TMA10_R3C6,1000000,Other CD45+ leukocytes,Unknown,0
+TONIC_TMA10_R3C6,1000000,no annotation,CD20+ B cells,2
+TONIC_TMA10_R3C6,1000000,no annotation,E-cadherin+ epithelium,2
+TONIC_TMA10_R3C6,1000000,no annotation,Other CD45+ leukocytes,0
+TONIC_TMA10_R3C6,1000000,no annotation,Unknown,4
+TONIC_TMA10_R3C6,1000000,nonbinary,CD20+ B cells,65
+TONIC_TMA10_R3C6,1000000,nonbinary,E-cadherin+ epithelium,14
+TONIC_TMA10_R3C6,1000000,nonbinary,Other CD45+ leukocytes,8
+TONIC_TMA10_R3C6,1000000,nonbinary,Unknown,1
+TONIC_TMA10_R3C6,1000000,other binary,CD20+ B cells,433
+TONIC_TMA10_R3C6,1000000,other binary,E-cadherin+ epithelium,380
+TONIC_TMA10_R3C6,1000000,other binary,Other CD45+ leukocytes,181
+TONIC_TMA10_R3C6,1000000,other binary,Unknown,202
+TONIC_TMA10_R3C6,p99,CD20+ B cells,CD20+ B cells,10
+TONIC_TMA10_R3C6,p99,CD20+ B cells,E-cadherin+ epithelium,0
+TONIC_TMA10_R3C6,p99,CD20+ B cells,Other CD45+ leukocytes,0
+TONIC_TMA10_R3C6,p99,CD20+ B cells,Unknown,0
+TONIC_TMA10_R3C6,p99,E-cadherin+ epithelium,CD20+ B cells,0
+TONIC_TMA10_R3C6,p99,E-cadherin+ epithelium,E-cadherin+ epithelium,44
+TONIC_TMA10_R3C6,p99,E-cadherin+ epithelium,Other CD45+ leukocytes,0
+TONIC_TMA10_R3C6,p99,E-cadherin+ epithelium,Unknown,0
+TONIC_TMA10_R3C6,p99,Other CD45+ leukocytes,CD20+ B cells,104
+TONIC_TMA10_R3C6,p99,Other CD45+ leukocytes,E-cadherin+ epithelium,7
+TONIC_TMA10_R3C6,p99,Other CD45+ leukocytes,Other CD45+ leukocytes,21
+TONIC_TMA10_R3C6,p99,Other CD45+ leukocytes,Unknown,1
+TONIC_TMA10_R3C6,p99,no annotation,CD20+ B cells,1
+TONIC_TMA10_R3C6,p99,no annotation,E-cadherin+ epithelium,2
+TONIC_TMA10_R3C6,p99,no annotation,Other CD45+ leukocytes,0
+TONIC_TMA10_R3C6,p99,no annotation,Unknown,5
+TONIC_TMA10_R3C6,p99,nonbinary,CD20+ B cells,51
+TONIC_TMA10_R3C6,p99,nonbinary,E-cadherin+ epithelium,24
+TONIC_TMA10_R3C6,p99,nonbinary,Other CD45+ leukocytes,11
+TONIC_TMA10_R3C6,p99,nonbinary,Unknown,2
+TONIC_TMA10_R3C6,p99,other binary,CD20+ B cells,147
+TONIC_TMA10_R3C6,p99,other binary,E-cadherin+ epithelium,591
+TONIC_TMA10_R3C6,p99,other binary,Other CD45+ leukocytes,46
+TONIC_TMA10_R3C6,p99,other binary,Unknown,412
+TONIC_TMA10_R5C4,raw,CD20+ B cells,CD20+ B cells,4
+TONIC_TMA10_R5C4,raw,CD20+ B cells,E-cadherin+ epithelium,1
+TONIC_TMA10_R5C4,raw,CD20+ B cells,Other CD45+ leukocytes,44
+TONIC_TMA10_R5C4,raw,CD20+ B cells,Unknown,998
+TONIC_TMA10_R5C4,raw,E-cadherin+ epithelium,CD20+ B cells,0
+TONIC_TMA10_R5C4,raw,E-cadherin+ epithelium,E-cadherin+ epithelium,29
+TONIC_TMA10_R5C4,raw,E-cadherin+ epithelium,Other CD45+ leukocytes,0
+TONIC_TMA10_R5C4,raw,E-cadherin+ epithelium,Unknown,763
+TONIC_TMA10_R5C4,raw,Other CD45+ leukocytes,CD20+ B cells,0
+TONIC_TMA10_R5C4,raw,Other CD45+ leukocytes,E-cadherin+ epithelium,0
+TONIC_TMA10_R5C4,raw,Other CD45+ leukocytes,Other CD45+ leukocytes,21
+TONIC_TMA10_R5C4,raw,Other CD45+ leukocytes,Unknown,1592
+TONIC_TMA10_R5C4,raw,no annotation,CD20+ B cells,0
+TONIC_TMA10_R5C4,raw,no annotation,E-cadherin+ epithelium,0
+TONIC_TMA10_R5C4,raw,no annotation,Other CD45+ leukocytes,1
+TONIC_TMA10_R5C4,raw,no annotation,Unknown,24
+TONIC_TMA10_R5C4,raw,nonbinary,CD20+ B cells,0
+TONIC_TMA10_R5C4,raw,nonbinary,E-cadherin+ epithelium,1
+TONIC_TMA10_R5C4,raw,nonbinary,Other CD45+ leukocytes,10
+TONIC_TMA10_R5C4,raw,nonbinary,Unknown,461
+TONIC_TMA10_R5C4,raw,other binary,CD20+ B cells,0
+TONIC_TMA10_R5C4,raw,other binary,E-cadherin+ epithelium,4
+TONIC_TMA10_R5C4,raw,other binary,Other CD45+ leukocytes,0
+TONIC_TMA10_R5C4,raw,other binary,Unknown,957
+TONIC_TMA10_R5C4,1000,CD20+ B cells,CD20+ B cells,178
+TONIC_TMA10_R5C4,1000,CD20+ B cells,E-cadherin+ epithelium,1
+TONIC_TMA10_R5C4,1000,CD20+ B cells,Other CD45+ leukocytes,230
+TONIC_TMA10_R5C4,1000,CD20+ B cells,Unknown,638
+TONIC_TMA10_R5C4,1000,E-cadherin+ epithelium,CD20+ B cells,0
+TONIC_TMA10_R5C4,1000,E-cadherin+ epithelium,E-cadherin+ epithelium,90
+TONIC_TMA10_R5C4,1000,E-cadherin+ epithelium,Other CD45+ leukocytes,0
+TONIC_TMA10_R5C4,1000,E-cadherin+ epithelium,Unknown,702
+TONIC_TMA10_R5C4,1000,Other CD45+ leukocytes,CD20+ B cells,0
+TONIC_TMA10_R5C4,1000,Other CD45+ leukocytes,E-cadherin+ epithelium,0
+TONIC_TMA10_R5C4,1000,Other CD45+ leukocytes,Other CD45+ leukocytes,240
+TONIC_TMA10_R5C4,1000,Other CD45+ leukocytes,Unknown,1373
+TONIC_TMA10_R5C4,1000,no annotation,CD20+ B cells,0
+TONIC_TMA10_R5C4,1000,no annotation,E-cadherin+ epithelium,0
+TONIC_TMA10_R5C4,1000,no annotation,Other CD45+ leukocytes,5
+TONIC_TMA10_R5C4,1000,no annotation,Unknown,20
+TONIC_TMA10_R5C4,1000,nonbinary,CD20+ B cells,1
+TONIC_TMA10_R5C4,1000,nonbinary,E-cadherin+ epithelium,3
+TONIC_TMA10_R5C4,1000,nonbinary,Other CD45+ leukocytes,48
+TONIC_TMA10_R5C4,1000,nonbinary,Unknown,420
+TONIC_TMA10_R5C4,1000,other binary,CD20+ B cells,0
+TONIC_TMA10_R5C4,1000,other binary,E-cadherin+ epithelium,5
+TONIC_TMA10_R5C4,1000,other binary,Other CD45+ leukocytes,2
+TONIC_TMA10_R5C4,1000,other binary,Unknown,954
+TONIC_TMA10_R5C4,10000,CD20+ B cells,CD20+ B cells,934
+TONIC_TMA10_R5C4,10000,CD20+ B cells,E-cadherin+ epithelium,5
+TONIC_TMA10_R5C4,10000,CD20+ B cells,Other CD45+ leukocytes,73
+TONIC_TMA10_R5C4,10000,CD20+ B cells,Unknown,35
+TONIC_TMA10_R5C4,10000,E-cadherin+ epithelium,CD20+ B cells,0
+TONIC_TMA10_R5C4,10000,E-cadherin+ epithelium,E-cadherin+ epithelium,752
+TONIC_TMA10_R5C4,10000,E-cadherin+ epithelium,Other CD45+ leukocytes,0
+TONIC_TMA10_R5C4,10000,E-cadherin+ epithelium,Unknown,40
+TONIC_TMA10_R5C4,10000,Other CD45+ leukocytes,CD20+ B cells,73
+TONIC_TMA10_R5C4,10000,Other CD45+ leukocytes,E-cadherin+ epithelium,10
+TONIC_TMA10_R5C4,10000,Other CD45+ leukocytes,Other CD45+ leukocytes,1303
+TONIC_TMA10_R5C4,10000,Other CD45+ leukocytes,Unknown,227
+TONIC_TMA10_R5C4,10000,no annotation,CD20+ B cells,1
+TONIC_TMA10_R5C4,10000,no annotation,E-cadherin+ epithelium,1
+TONIC_TMA10_R5C4,10000,no annotation,Other CD45+ leukocytes,10
+TONIC_TMA10_R5C4,10000,no annotation,Unknown,13
+TONIC_TMA10_R5C4,10000,nonbinary,CD20+ B cells,96
+TONIC_TMA10_R5C4,10000,nonbinary,E-cadherin+ epithelium,65
+TONIC_TMA10_R5C4,10000,nonbinary,Other CD45+ leukocytes,92
+TONIC_TMA10_R5C4,10000,nonbinary,Unknown,219
+TONIC_TMA10_R5C4,10000,other binary,CD20+ B cells,5
+TONIC_TMA10_R5C4,10000,other binary,E-cadherin+ epithelium,30
+TONIC_TMA10_R5C4,10000,other binary,Other CD45+ leukocytes,10
+TONIC_TMA10_R5C4,10000,other binary,Unknown,916
+TONIC_TMA10_R5C4,100000,CD20+ B cells,CD20+ B cells,1001
+TONIC_TMA10_R5C4,100000,CD20+ B cells,E-cadherin+ epithelium,9
+TONIC_TMA10_R5C4,100000,CD20+ B cells,Other CD45+ leukocytes,23
+TONIC_TMA10_R5C4,100000,CD20+ B cells,Unknown,14
+TONIC_TMA10_R5C4,100000,E-cadherin+ epithelium,CD20+ B cells,0
+TONIC_TMA10_R5C4,100000,E-cadherin+ epithelium,E-cadherin+ epithelium,789
+TONIC_TMA10_R5C4,100000,E-cadherin+ epithelium,Other CD45+ leukocytes,0
+TONIC_TMA10_R5C4,100000,E-cadherin+ epithelium,Unknown,3
+TONIC_TMA10_R5C4,100000,Other CD45+ leukocytes,CD20+ B cells,339
+TONIC_TMA10_R5C4,100000,Other CD45+ leukocytes,E-cadherin+ epithelium,53
+TONIC_TMA10_R5C4,100000,Other CD45+ leukocytes,Other CD45+ leukocytes,1069
+TONIC_TMA10_R5C4,100000,Other CD45+ leukocytes,Unknown,152
+TONIC_TMA10_R5C4,100000,no annotation,CD20+ B cells,4
+TONIC_TMA10_R5C4,100000,no annotation,E-cadherin+ epithelium,4
+TONIC_TMA10_R5C4,100000,no annotation,Other CD45+ leukocytes,7
+TONIC_TMA10_R5C4,100000,no annotation,Unknown,10
+TONIC_TMA10_R5C4,100000,nonbinary,CD20+ B cells,168
+TONIC_TMA10_R5C4,100000,nonbinary,E-cadherin+ epithelium,90
+TONIC_TMA10_R5C4,100000,nonbinary,Other CD45+ leukocytes,66
+TONIC_TMA10_R5C4,100000,nonbinary,Unknown,148
+TONIC_TMA10_R5C4,100000,other binary,CD20+ B cells,9
+TONIC_TMA10_R5C4,100000,other binary,E-cadherin+ epithelium,126
+TONIC_TMA10_R5C4,100000,other binary,Other CD45+ leukocytes,11
+TONIC_TMA10_R5C4,100000,other binary,Unknown,815
+TONIC_TMA10_R5C4,1000000,CD20+ B cells,CD20+ B cells,1008
+TONIC_TMA10_R5C4,1000000,CD20+ B cells,E-cadherin+ epithelium,3
+TONIC_TMA10_R5C4,1000000,CD20+ B cells,Other CD45+ leukocytes,23
+TONIC_TMA10_R5C4,1000000,CD20+ B cells,Unknown,13
+TONIC_TMA10_R5C4,1000000,E-cadherin+ epithelium,CD20+ B cells,0
+TONIC_TMA10_R5C4,1000000,E-cadherin+ epithelium,E-cadherin+ epithelium,783
+TONIC_TMA10_R5C4,1000000,E-cadherin+ epithelium,Other CD45+ leukocytes,1
+TONIC_TMA10_R5C4,1000000,E-cadherin+ epithelium,Unknown,8
+TONIC_TMA10_R5C4,1000000,Other CD45+ leukocytes,CD20+ B cells,312
+TONIC_TMA10_R5C4,1000000,Other CD45+ leukocytes,E-cadherin+ epithelium,19
+TONIC_TMA10_R5C4,1000000,Other CD45+ leukocytes,Other CD45+ leukocytes,1150
+TONIC_TMA10_R5C4,1000000,Other CD45+ leukocytes,Unknown,132
+TONIC_TMA10_R5C4,1000000,no annotation,CD20+ B cells,3
+TONIC_TMA10_R5C4,1000000,no annotation,E-cadherin+ epithelium,2
+TONIC_TMA10_R5C4,1000000,no annotation,Other CD45+ leukocytes,8
+TONIC_TMA10_R5C4,1000000,no annotation,Unknown,12
+TONIC_TMA10_R5C4,1000000,nonbinary,CD20+ B cells,178
+TONIC_TMA10_R5C4,1000000,nonbinary,E-cadherin+ epithelium,69
+TONIC_TMA10_R5C4,1000000,nonbinary,Other CD45+ leukocytes,91
+TONIC_TMA10_R5C4,1000000,nonbinary,Unknown,134
+TONIC_TMA10_R5C4,1000000,other binary,CD20+ B cells,8
+TONIC_TMA10_R5C4,1000000,other binary,E-cadherin+ epithelium,76
+TONIC_TMA10_R5C4,1000000,other binary,Other CD45+ leukocytes,17
+TONIC_TMA10_R5C4,1000000,other binary,Unknown,860
+TONIC_TMA10_R5C4,p99,CD20+ B cells,CD20+ B cells,996
+TONIC_TMA10_R5C4,p99,CD20+ B cells,E-cadherin+ epithelium,11
+TONIC_TMA10_R5C4,p99,CD20+ B cells,Other CD45+ leukocytes,23
+TONIC_TMA10_R5C4,p99,CD20+ B cells,Unknown,17
+TONIC_TMA10_R5C4,p99,E-cadherin+ epithelium,CD20+ B cells,0
+TONIC_TMA10_R5C4,p99,E-cadherin+ epithelium,E-cadherin+ epithelium,789
+TONIC_TMA10_R5C4,p99,E-cadherin+ epithelium,Other CD45+ leukocytes,0
+TONIC_TMA10_R5C4,p99,E-cadherin+ epithelium,Unknown,3
+TONIC_TMA10_R5C4,p99,Other CD45+ leukocytes,CD20+ B cells,305
+TONIC_TMA10_R5C4,p99,Other CD45+ leukocytes,E-cadherin+ epithelium,55
+TONIC_TMA10_R5C4,p99,Other CD45+ leukocytes,Other CD45+ leukocytes,1085
+TONIC_TMA10_R5C4,p99,Other CD45+ leukocytes,Unknown,168
+TONIC_TMA10_R5C4,p99,no annotation,CD20+ B cells,3
+TONIC_TMA10_R5C4,p99,no annotation,E-cadherin+ epithelium,4
+TONIC_TMA10_R5C4,p99,no annotation,Other CD45+ leukocytes,8
+TONIC_TMA10_R5C4,p99,no annotation,Unknown,10
+TONIC_TMA10_R5C4,p99,nonbinary,CD20+ B cells,161
+TONIC_TMA10_R5C4,p99,nonbinary,E-cadherin+ epithelium,94
+TONIC_TMA10_R5C4,p99,nonbinary,Other CD45+ leukocytes,61
+TONIC_TMA10_R5C4,p99,nonbinary,Unknown,156
+TONIC_TMA10_R5C4,p99,other binary,CD20+ B cells,7
+TONIC_TMA10_R5C4,p99,other binary,E-cadherin+ epithelium,132
+TONIC_TMA10_R5C4,p99,other binary,Other CD45+ leukocytes,11
+TONIC_TMA10_R5C4,p99,other binary,Unknown,811

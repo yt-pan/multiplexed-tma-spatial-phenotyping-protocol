@@ -1,0 +1,61 @@
+# Worked examples
+
+Start at the Protocol root after [installation](../../docs/INSTALL.md). Keep CELLSAM_PYTHON_BIN and R_LIBS_USER set. The small input and the offline benchmark are bundled. Weights remain external. Use working directories without existing outputs.
+
+## A. Crop supplied with this release
+
+~~~bash
+python examples/core03/replay.py --output ../crop
+python examples/core03/compare.py ../crop
+~~~
+
+The 16-channel image in crop.ome.tif is a full-resolution crop of [Core03](https://zenodo.org/records/21713660), with the original plane order and 0.28 µm calibration. See download.json, input_bounds.json, source_channels.csv, panel.json and signature.csv here. Two-dimensional arrays use row then column. Pixel centroids in the export are x right, y down from (0,0). Add (650,1510) to recover source-core x and y. Multiplication by 0.28 then gives µm. No slide offset is known.
+
+## B. Reconstruct the input or use the entire core
+
+~~~bash
+python examples/core03/fetch.py ../core03.ome.tif
+python examples/core03/replay.py --source ../core03.ome.tif --output ../reconstructed
+python examples/core03/compare.py ../reconstructed
+python examples/core03/replay.py --source ../core03.ome.tif --full --output ../full
+python examples/core03/compare.py ../full
+~~~
+
+If HTTP byte ranges are unavailable, obtain COMET_ome_tiff.zip from the source record and extract COMET_ome_tiff/core03_comet.ome.tif as ../core03.ome.tif. The SHA-256 of the original member must match download.json. Regenerated OME files may have different UUIDs. Compare pixel labels and numbers in tables.
+
+## C. Lung B1 from a whole slide
+
+Obtain TMA_downstream_analysis.ome.tiff through the [Lunaphore download center](https://lunaphore.com/download-center-tma-downstream-analysis/) and place it one directory above Protocol. Follow the provider’s conditions. This is a preprocessed 21-channel file of approximately 45 GB. The coordinates in data/input/core_coordinates/TMA_downstream_analysis.csv include absent positions. B1 is the half-open rectangle x = [4325,8435), y = [9935,14045). Offset the exported local centroids before conversion to micrometres. The calibration is 0.23 µm per pixel.
+
+~~~bash
+python examples/core03/replay.py --b1 --output ../lung --source ../TMA_downstream_analysis.ome.tiff
+python examples/core03/compare.py ../lung
+~~~
+
+Use b1.json, data/input/metadata/channel_metadata.csv and data/input/celesta/celesta_signature_matrix.csv. Step 2 uses indices 0 through 20. After appending tissue at 21, index 20 (−2) is CD45. Core03 uses nuclear 0 and support 13 with tissue 16. Avoid applying a negative index across panels.
+
+## What to inspect
+
+| Step | Folder | Check |
+|---|---|---|
+| 1 | 01_input | Calibrated input. Only B1 requires whole-slide extraction. |
+| 2 | 02_tissue, 02_qc | Initial, excluded and retained regions in the NPZ. Use tissue_fraction_of_image for image coverage. |
+| 3 | 03_cellsam | Count positive IDs. Check the tile CSV and overlay. Nonconsecutive IDs are valid. |
+| 4 | 04_qc | Mask summary, overlays and per-label geometry under geometry/. Reference-based scores are calculated separately under benchmark. |
+| 5 | 05_merged, 05_qc | Original channels followed by tissue mask, tissue outline, instance mask and instance outline. Check label dtype and metadata. |
+| 6 | Optional | No calibrated pairs for either source. See the paired control in tests/regression.py. |
+| 7 | 07_features | singlecell_top_50_mean.csv before filtering. |
+| 8 | 08_qc | filtered_singlecell.csv and step08_summary.json. The normalized matrix is excluded from assignment. |
+| 9 | 09_prepared | celesta_input.csv, matched signature and marker report. One core per fit. |
+| 10 | 10_celesta | celesta_cell_assignments.csv and gmm_seeds.csv. |
+| 11 | 11_export | scope_input.csv plus the top-level spatial_phenotypes.csv and summary.json. |
+
+The runner checks original intensities, label pixels, dimensions, channel names, calibration, ID sets, areas, finite markers, coordinates and assignments. The additional compare command checks the summary against the chosen reference except timings. For the crop it checks exact masks and six tables with numeric tolerances rtol 10⁻⁹ and atol 10⁻⁸. For other inputs it checks aggregate checkpoints. Keep logs for any discrepancies.
+
+## Input safeguards
+
+Step 4 writes geometry/<method>/<relative mask path>.csv. The replay verifies Step 4 IDs and coordinates against retained rows and writes retained_geometry.csv. Each row flags disconnected components and rounded centroids outside the original label. These are review flags only. No cell is deleted. All columns are defined in [the extended guide](../../benchmark/EXTENDED.md).
+
+Pass only augmented TIFFs to Step 7. The program no longer skips images by name. Every selected TIFF needs a cell_mask channel. Review step07_feature_manifest.csv before using the output. Step 9 requires slide_id and core_id on every row, with a single complete pair. Supply real provenance from the acquisition or measurement table. Do not infer groups from underscores in composite identifiers. Use a new directory after a failed run.
+
+For exports from genuinely separate cores only, run python examples/core03/combine.py combined.csv path1/spatial_phenotypes.csv path2/spatial_phenotypes.csv. The command checks for reused cores and cell identifiers. Keep (slide_id, core_id) as a grouping key in all downstream spatial analyses. This utility does not test physical overlap of distinct acquisitions. Never pool different segmentations of the same region as separate specimens.

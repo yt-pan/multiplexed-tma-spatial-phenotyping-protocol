@@ -1,0 +1,12 @@
+{
+  "slide_id": "TMA_downstream_analysis",
+  "axes": "CYX",
+  "shape": [
+    21,
+    19825,
+    39530
+  ],
+  "pixel_size_x_um": 0.23,
+  "pixel_size_y_um": 0.23,
+  "source": "OME-XML of the public whole-slide image"
+}

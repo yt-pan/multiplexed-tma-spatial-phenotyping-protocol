@@ -1,0 +1,16 @@
+run,baseline,n,ever_changed,changed_at_least_ten,mean_fraction
+full,CD20+ B cells,12431,6785,189,0.151576703
+full,Other CD45+ leukocytes,6543,3287,2459,0.289737124
+full,E-cadherin+ epithelium,1440,356,356,0.213159722
+full,Unknown,5963,784,389,0.065554251
+full,All,26377,11212,3393,0.169763430
+crop,CD20+ B cells,661,431,392,0.397049924
+crop,Other CD45+ leukocytes,775,278,7,0.074967742
+crop,E-cadherin+ epithelium,21,2,2,0.095238095
+crop,Unknown,183,13,11,0.050273224
+crop,All,1640,724,412,0.202286585
+swap,CD20+ B cells,477,330,321,0.462997904
+swap,Other CD45+ leukocytes,662,237,8,0.063293051
+swap,E-cadherin+ epithelium,18,1,1,0.050000000
+swap,Unknown,126,5,3,0.021825397
+swap,All,1283,573,333,0.207638348

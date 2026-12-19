@@ -1,0 +1,35 @@
+# Attribution and release status
+
+COMET TMA 1.0.0-rc.4 is a review archive for Pan et al. It is derived from the authors’ [workflow](https://github.com/yt-pan/multiplexed-tma-spatial-phenotyping-protocol) and incorporates the revisions described in README.md. The authors have not specified a software license for this candidate. No new software license, permanent archive identifier or permission to relicense third-party assets is implied. Obtain the applicable permissions before redistribution.
+
+## Images and derived data
+
+- Felix Marsh-Wakefield, [An open multimodal spatial resource integrating same-tissue transcriptomics, proteomics, and histology](https://doi.org/10.5281/zenodo.21713660), v1, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See also [Duchini et al.](https://doi.org/10.64898/2026.08.17.742355). The included Core03 image is a full-resolution crop with rewritten OME metadata. Tissue masks, predicted labels, measurements, aggregate transcript checks including projected Xenium transcript locations and plots are derived analyses. Display colors and contrast were changed. Raw measurement planes in the crop retain their numeric values.
+- Mary Brown, Yuyu He, Erin Hudson, Grant Barthel, Colleen Forster, Kathryn Schwertfeger, Thomas Pengo, Mark Sanders, Alessio Giubellino and Andrew Nelson, [Images, datasets, and scripts for Benchmarking Cell Segmentation in Two Spatialomics Platforms with Open-source Software](https://doi.org/10.5281/zenodo.21892721), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [Brown et al.](https://doi.org/10.1038/s41598-026-70919-2). Selected image channels were extracted to NPZ. The six reference label TIFFs are unchanged. Model outputs, summaries, overlays, crops and display transforms are derived for this protocol.
+- Schürch et al., [colorectal CODEX data](https://doi.org/10.17632/mpjzbtfgfr.1), [original publication](https://doi.org/10.1016/j.cell.2020.07.005). The archive contains aggregate comparisons and patient-level counts for resampling. Obtain the cell table from the data provider.
+- Navikas et al., [lung COMET study](https://doi.org/10.1038/s41598-024-55387-w). The B1 branch requires the [provider’s processed TMA](https://lunaphore.com/download-center-tma-downstream-analysis/). Only coordinates, panel information, code and numerical checkpoints are supplied. No lung slide, core raster, per-cell table or weights are embedded.
+
+## Software and models
+
+Obtain [CellSAM](https://github.com/vanvalenlab/cellSAM), [Segment Anything](https://github.com/facebookresearch/segment-anything), [Cellpose](https://github.com/MouseLand/cellpose), [CELESTA](https://github.com/plevritis/CELESTA) and their dependencies under the applicable upstream terms. Source and binary locations identify the tested builds. No upstream package archive or checkpoint is included. Inclusion of a dataset or a comparison does not imply endorsement by its creators.
+## Additional derived data
+
+The label rasters, predicted calls, projected positions, quality flags and counts under benchmark/results/tonsil were generated from the Core03 tonsil of Marsh-Wakefield and colleagues, https://doi.org/10.5281/zenodo.21713660 (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Changes include subsetting features, transforming and rounding coordinates, thresholding quality and fitting segmentation and protein-based assignments. The outputs are analytic derivatives. See benchmark/PUBLIC_DESIGN.md for the marker source and limitations.
+
+
+## Fluorescence focus control
+
+We used BBBC006v1 from the Broad Bioimage Benchmark Collection (Ljosa et al., Nature Methods, 2012). Sigrun Gustafsdottir cultured the cells and Tom Hasaka acquired the images. The source describes the public-domain waiver, expert focus-plane labels and machine-derived foreground at https://bbbc.broadinstitute.org/BBBC006 . We selected 16 sites at five z positions, combined the two channels for analysis and generated masks, image-level scores and summaries. The provided machine-generated foreground was not used as a tissue reference. The archive holds derived masks and file identifiers, not the source ZIP files.
+
+Additional Core03 measurements, refit inputs, assignments and summaries are derived from the Marsh-Wakefield dataset credited above under CC BY 4.0. CODEX comparisons include aggregate class counts per coded patient for bootstrap resampling. No individual CODEX cell table is included.
+
+
+## Additional field, point and slide comparisons
+
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) applies to the indicated datasets. Changes below describe the derived files. This package does not confer rights to the authors' software or to other providers' materials.
+
+- Rumberger et al., [Nimbus](https://doi.org/10.1038/s41592-025-02826-9), [Pan-Multiplex Gold Standard](https://huggingface.co/datasets/JLrumberger/Pan-Multiplex-Gold-Standard/tree/0cad0b3231c190695ae8424fdef57d74ee0e7026). We provide aggregate inventories, signal rankings and pattern tables. Obtain the underlying images, label masks and annotation table from the authors. No Nimbus model was run.
+- Olivia Aguado, María Sangüesa, Carlos E. de Andrea and Mikel Ariz, [Annotated Multiplex Immunofluorescence Images of Human Tonsil Tissue](https://doi.org/10.5281/zenodo.22107836), CC BY 4.0. All ten crops and both label arrays are repackaged in NPZ with computed label maps. Reflected padding was removed after inference. Display transforms and outlines were added for the figure.
+- Shabaz Sultan et al., [ImmuNet training images and annotations](https://doi.org/10.5281/zenodo.15046015), CC BY 4.0, and [paper](https://doi.org/10.1093/biomethods/bpae094). The original validation point rows are reindexed by tile. We include measured object features, predicted classes and summaries. See [source evaluation code](https://github.com/jtextor/immunet/blob/142522f3f53daae5aa741e40f6e8e3c776fa9d6f/immunet/evaluation.py) for the distance convention. No source model, raw tile cache or training point table is included.
+- Agata Polejowska et al., [Tissues with Issues](https://doi.org/10.5281/zenodo.21649203), [part 2](https://doi.org/10.5281/zenodo.21643924) and [pinned examples](https://huggingface.co/datasets/computational-pathology-group/tissues-with-issues/tree/8605174ab3bd8cfb5fc9c669918facf867dd1665). The source workbooks list MSKCC PD-L1 slides under CC BY 4.0 and the HHGM lung example from Van Huizen et al. (2025) under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). We rasterized tissue and holes at the analysis resolution, computed predictions and retained bit-packed masks and metrics. The 32 public PD-L1 XML annotation files are preserved for polygon checks. No source slide images are included.
+- Madhavi Dipak Andhari, [QualIFAI](https://doi.org/10.5281/zenodo.12699470), CC BY 4.0. We supply archive integrity information and the inventory of completely readable files. Five DAPI images were averaged over blocks, segmented and summarized. The derived masks are bit packed.

@@ -1,0 +1,43 @@
+field,model,stratum,n,matched,missed,split,merge_involved
+NS22,sam,CD45 high,110,83,27,22,44
+NS22,sam,CD45 low,110,73,37,17,25
+NS22,sam,CK high,110,87,23,26,47
+NS22,sam,both below median,144,106,38,20,31
+NS22,sam,dense,110,88,22,25,46
+NS22,sam,frame,35,28,7,10,9
+NS22,sam,all,440,329,111,88,141
+NS22,cp,CD45 high,110,78,32,11,32
+NS22,cp,CD45 low,110,62,48,8,25
+NS22,cp,CK high,110,81,29,15,41
+NS22,cp,both below median,144,93,51,6,22
+NS22,cp,dense,110,84,26,14,34
+NS22,cp,frame,35,25,10,3,4
+NS22,cp,all,440,307,133,41,100
+NS58,sam,CD45 high,74,39,35,8,14
+NS58,sam,CD45 low,74,52,22,10,6
+NS58,sam,CK high,74,41,33,4,11
+NS58,sam,both below median,91,63,28,19,7
+NS58,sam,dense,74,47,27,8,17
+NS58,sam,frame,5,2,3,2,0
+NS58,sam,all,293,196,97,41,38
+NS58,cp,CD45 high,74,30,44,3,8
+NS58,cp,CD45 low,74,43,31,4,4
+NS58,cp,CK high,74,31,43,1,5
+NS58,cp,both below median,91,55,36,10,5
+NS58,cp,dense,74,40,34,4,11
+NS58,cp,frame,5,2,3,0,0
+NS58,cp,all,293,167,126,19,21
+NS93,sam,CD45 high,176,126,50,47,57
+NS93,sam,CD45 low,176,108,68,29,38
+NS93,sam,CK high,176,99,77,58,93
+NS93,sam,both below median,223,149,74,40,49
+NS93,sam,dense,176,137,39,53,92
+NS93,sam,frame,26,16,10,7,7
+NS93,sam,all,701,473,228,181,252
+NS93,cp,CD45 high,176,121,55,22,36
+NS93,cp,CD45 low,176,116,60,12,19
+NS93,cp,CK high,176,96,80,26,55
+NS93,cp,both below median,223,156,67,18,24
+NS93,cp,dense,176,128,48,24,58
+NS93,cp,frame,26,16,10,1,6
+NS93,cp,all,701,475,226,88,153

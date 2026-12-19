@@ -1,0 +1,13 @@
+run,group,multi,outside_largest_10pct,centroid_out,centroid_other,n
+full,B candidate,552,161,227,227,12431
+full,Other CD45+,241,65,97,96,6543
+full,E-cadherin+ candidate,74,28,32,32,1440
+full,Unknown,259,70,102,102,5963
+crop,B candidate,37,12,17,17,661
+crop,Other CD45+,34,10,12,12,775
+crop,E-cadherin+ candidate,0,0,0,0,21
+crop,Unknown,6,3,1,1,183
+swap,B candidate,2,0,0,0,477
+swap,Other CD45+,1,0,0,0,662
+swap,E-cadherin+ candidate,0,0,0,0,18
+swap,Unknown,1,0,0,0,126

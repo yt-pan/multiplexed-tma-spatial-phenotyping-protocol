@@ -1,0 +1,272 @@
+"""Run the documented Core03 workflow on a verified, pre-dearrayed input."""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import time
+import psutil
+import shutil
+import xml.etree.ElementTree as ET
+
+import numpy as np
+import pandas as pd
+import tifffile
+
+
+EXAMPLE = Path(__file__).resolve().parent
+ROOT = EXAMPLE.parents[1]
+SLIDE = "DUCHINI2026"
+
+
+def run(args, output, stage, command):
+    log = output / "logs" / f"{stage}.log"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    env = os.environ.copy()
+    env["PYTHON_BIN"]=Path(os.sys.executable).as_posix()
+    if env.get("CELLSAM_PYTHON_BIN"):
+        env["CELLSAM_PYTHON_BIN"]=Path(env["CELLSAM_PYTHON_BIN"]).as_posix()
+    env["PYTHONUTF8"]="1"
+    env.setdefault("MPLBACKEND", "Agg")
+    env.setdefault("OMP_NUM_THREADS", "2")
+    env.setdefault("OPENBLAS_NUM_THREADS", "2")
+    env.setdefault("MKL_NUM_THREADS", "2")
+    env["R_PROFILE_USER"] = str(EXAMPLE / "seed.R")
+    print(f"Running step {stage}: {log}", flush=True)
+    command = [str(part) for part in command]
+    with log.open("w", encoding="utf-8") as handle:
+        handle.write(json.dumps(command) + "\n")
+        handle.flush()
+        started = time.monotonic()
+        result = subprocess.Popen(command, cwd=ROOT, env=env, stdout=handle, stderr=subprocess.STDOUT)
+        proc=psutil.Process(result.pid)
+        peak=0
+        while result.poll() is None:
+            try:
+                group=[proc]+proc.children(recursive=True)
+                peak=max(peak,sum(p.memory_info().rss for p in group if p.is_running()))
+            except (psutil.NoSuchProcess,psutil.AccessDenied):
+                pass
+            time.sleep(.2)
+    report = {"sampled_tree_RSS_MiB": round(peak/2**20), "seconds": round(time.monotonic() - started, 2), "exit": result.returncode}
+    log.with_suffix(".json").write_text(json.dumps(report) + "\n", encoding="utf-8")
+    if result.returncode:
+        raise SystemExit(f"Step {stage} failed with exit code {result.returncode}. See {log}.")
+    return report
+
+
+def prepare(source, target, full):
+    provenance = json.loads((EXAMPLE / "download.json").read_text(encoding="utf-8"))
+    with source.open("rb") as handle:
+        digest = hashlib.file_digest(handle, "sha256").hexdigest()
+    if digest != provenance["sha256"]:
+        raise ValueError("Source SHA-256 disagrees with the recorded Core03 member.")
+    target.parent.mkdir(parents=True)
+    if full:
+        import shutil
+
+        shutil.copyfile(source, target)
+        return
+    bounds = json.loads((EXAMPLE / "input_bounds.json").read_text(encoding="utf-8"))["crop_bounds_xyxy"]
+    x0, y0, x1, y1 = bounds
+    with tifffile.TiffFile(source) as image:
+        series = image.series[0]
+        if series.axes != "CYX":
+            raise ValueError(f"Expected a CYX source. Found {series.axes}.")
+        pixels = ET.fromstring(image.ome_metadata).find(".//{*}Pixels")
+        names = [c.attrib["Name"] for c in pixels.findall("{*}Channel")]
+        crop = np.stack([page.asarray()[y0:y1, x0:x1].copy() for page in series.pages])
+        calibration = {f"PhysicalSize{axis}": float(pixels.attrib[f"PhysicalSize{axis}"]) for axis in "XY"}
+        for axis in "XY":
+            unit = f"PhysicalSize{axis}Unit"
+            if unit in pixels.attrib:
+                calibration[unit] = pixels.attrib[unit]
+    tifffile.imwrite(target, crop, ome=True, photometric="minisblack",
+                     metadata={"axes": "CYX", "Channel": {"Name": names}, **calibration})
+
+
+def verify(output, folders, filename, stem, panel, full, timings):
+    raw, tissue, mask, merged, features, qc, prepared, assignments = folders
+    original_labels = tifffile.imread(mask / f"{stem}_cellsam_mask.tiff")
+    counts = np.bincount(original_labels.ravel())
+    ids = np.flatnonzero(counts[1:]) + 1
+    with tifffile.TiffFile(merged / filename) as image, tifffile.TiffFile(raw / filename) as source:
+        src_pixels = ET.fromstring(source.ome_metadata).find(".//{*}Pixels")
+        dst_pixels = ET.fromstring(image.ome_metadata).find(".//{*}Pixels")
+        original_names = [node.get("Name") for node in src_pixels.findall("{*}Channel")]
+        names = [node.get("Name") for node in dst_pixels.findall("{*}Channel")]
+        expected = original_names + ["tissue_mask", "tissue_boundary", "cell_mask", "cell_boundary"]
+        if names != expected or image.series[0].shape != (len(expected), *original_labels.shape):
+            raise ValueError("Merged OME axes, dimensions, or channel names differ from expected.")
+        if any(src_pixels.get(key+"Unit","µm") != dst_pixels.get(key+"Unit","µm") or float(src_pixels.attrib[key]) != float(dst_pixels.attrib[key])
+               for key in ("PhysicalSizeX", "PhysicalSizeY")):
+            raise ValueError("Merged OME pixel size differs from the source.")
+        pages = image.series[0].pages
+        if not np.array_equal(pages[names.index("cell_mask")].asarray(), original_labels):
+            raise ValueError("Merged labels differ from the CellSAM input.")
+        for before, after in zip(source.series[0].pages, pages):
+            if not np.array_equal(before.asarray(), after.asarray()):
+                raise ValueError("An original intensity channel changed during merging.")
+        dtype = str(image.series[0].dtype)
+        tissue_pixels = int(np.count_nonzero(pages[names.index("tissue_mask")].asarray()))
+    measurements = pd.read_csv(features / "singlecell_top_50_mean.csv").sort_values("cell_id")
+    if not np.array_equal(measurements["cell_id"], ids) or not np.array_equal(measurements["cell_area"], counts[ids]):
+        raise ValueError("Step 07 instance IDs or areas differ from the original mask.")
+    if not np.isfinite(measurements[panel["measurements"]].to_numpy()).all():
+        raise ValueError("Step 07 marker features contain missing or nonfinite measurements.")
+    kept = pd.read_csv(qc / "filtered_singlecell.csv")
+    phenotypes = pd.read_csv(assignments / "celesta_cell_assignments.csv")
+    if len(kept) != len(phenotypes) or set(kept["unique_cell_id"]) != set(phenotypes["cell_id"]):
+        raise ValueError("CELESTA assignment IDs differ from the QC cohort.")
+    spatial = kept[["slide_id", "core_id", "cell_id", "unique_cell_id", "centroid_x", "centroid_y"]].merge(
+        phenotypes[["cell_id", "Final cell type"]].rename(columns={"cell_id": "unique_cell_id"}),
+        on="unique_cell_id", validate="one_to_one",
+    )
+    export=pd.read_csv(output/"11_export/scope_input.csv").set_index("CellID")
+    if not export.index.is_unique or set(export.index)!=set(spatial.unique_cell_id):
+        raise ValueError("Step 11 changed cell identity")
+    aligned=export.loc[spatial.unique_cell_id]
+    if (not np.allclose(aligned[["X","Y"]],spatial[["centroid_x","centroid_y"]],atol=1e-8,rtol=0)
+        or not np.array_equal(aligned.Celltype,spatial["Final cell type"])):
+        raise ValueError("Step 11 changed coordinates or labels")
+    geometry_file,=list((output/"04_qc/geometry/cellsam").rglob("*.csv"))
+    geometry=pd.read_csv(geometry_file).set_index("cell_id",verify_integrity=True)
+    if set(geometry.index)!=set(ids):raise ValueError("Step 4 ID mismatch")
+    retained=geometry.loc[spatial.cell_id]
+    if not np.allclose(retained[["centroid_x","centroid_y"]],spatial[["centroid_x","centroid_y"]],atol=1e-8,rtol=0):
+        raise ValueError("Step 4 and spatial coordinates disagree")
+    retained=retained.copy()
+    retained.insert(0,"unique_cell_id",spatial.unique_cell_id.to_numpy())
+    retained.to_csv(output/"retained_geometry.csv")
+    offset = [0, 0] if full else [650, 1510]
+    spatial["source_core_x_px"] = spatial["centroid_x"] + offset[0]
+    spatial["source_core_y_px"] = spatial["centroid_y"] + offset[1]
+    spatial["source_core_x_um"] = spatial["source_core_x_px"] * float(src_pixels.attrib["PhysicalSizeX"])
+    spatial["source_core_y_um"] = spatial["source_core_y_px"] * float(src_pixels.attrib["PhysicalSizeY"])
+    if panel.get("slide_origin"):
+        for i,axis in enumerate("xy"):
+            spatial[f"slide_{axis}_px"]=spatial[f"centroid_{axis}"]+panel["slide_origin"][i]
+            spatial[f"slide_{axis}_um"]=spatial[f"slide_{axis}_px"]*float(src_pixels.attrib[f"PhysicalSize{axis.upper()}"])
+    spatial.to_csv(output / "spatial_phenotypes.csv", index=False)
+    summary = {
+        "mode": "B1" if panel.get("slide_origin") else ("full" if full else "crop"), "shape_yx": list(original_labels.shape),
+        "tissue_pixels": tissue_pixels, "tissue_fraction_of_image": tissue_pixels / original_labels.size,
+        "segmented_cells": len(ids), "maximum_label": int(original_labels.max()), "merged_dtype": dtype,
+        "label_pixels_and_original_channels_verified": True, "retained_cells": len(kept),
+        "removed_cells": len(measurements) - len(kept),
+        "phenotype_counts": phenotypes["Final cell type"].value_counts().to_dict(),
+        "timings": timings,
+    }
+    (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(summary, indent=2))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", type=Path, help="Original Core03 member or lung slide. Omit to use the bundled crop.")
+    parser.add_argument("--output", type=Path, required=True, help="New run directory")
+    parser.add_argument("--b1", action="store_true", help="Start at Step 1 with the 21-channel Navikas slide")
+    parser.add_argument("--full", action="store_true", help="Run the complete source core rather than the 960 px crop")
+    parser.add_argument("--bash", default="bash", help="Bash executable")
+    parser.add_argument("--rscript", default=os.environ.get("R_SCRIPT_BIN", "Rscript"))
+    parser.add_argument("--model", default=None, help="Optional CellSAM checkpoint path")
+    args = parser.parse_args()
+    output = args.output.resolve()
+    if output.exists():
+        parser.error("--output must be a new directory to prevent reuse of stale output files")
+    if (args.b1 or args.full) and not args.source:
+        parser.error("--b1 and --full require --source")
+    if args.b1:
+        args.full=True
+    panel = json.loads((EXAMPLE / ("b1.json" if args.b1 else "panel.json")).read_text(encoding="utf-8"))
+    stem = f"{SLIDE}_core03" + ("" if args.full else "crop")
+    slide = "TMA_downstream_analysis" if args.b1 else SLIDE
+    if args.b1:
+        stem=slide+"_B1"
+    filename = stem + ".tiff"
+    raw = output / "01_input" / slide
+    tissue = output / "02_tissue" / slide
+    mask = output / "03_cellsam" / slide
+    merged = output / "05_merged" / slide
+    features, qc, prepared, assignments = (output / name for name in
+        ("07_features", "08_qc", "09_prepared", "10_celesta"))
+    timings={}
+    signature=EXAMPLE/"signature.csv"
+    if args.b1:
+        signature=ROOT/"data/input/celesta/celesta_signature_matrix.csv"
+        timings["01"]=run(args,output,"01",[args.bash,"scripts/step01_dearray/run_step01_dearray.sh",
+            "--slide_image_path",args.source.resolve(),"--dearray_coor_csv_path",ROOT/f"data/input/core_coordinates/{slide}.csv",
+            "--core","B1","--output_dir",raw.parent,"--n_workers",1])
+        with tifffile.TiffFile(raw/filename) as im:
+            pixels=ET.fromstring(im.ome_metadata).find(".//{*}Pixels")
+            if (im.series[0].shape!=(21,4110,4110) or [c.get("Name") for c in pixels.findall("{*}Channel")]!=panel["measurements"]
+                or any(abs(float(pixels.get("PhysicalSize"+k))-.23)>1e-6 for k in "XY")):
+                raise ValueError("Unexpected B1 geometry, calibration or channels")
+    elif args.source:
+        prepare(args.source.resolve(), raw / filename, args.full)
+    else:
+        bundled=EXAMPLE/"crop.ome.tif"
+        with bundled.open("rb") as f:
+            if hashlib.file_digest(f,"sha256").hexdigest()!="33e9a557aec35aa6dc6d4d340757096d76c28e6d27db5cb8419a560775fc07e9":
+                raise ValueError("Unexpected bundled crop")
+        raw.mkdir(parents=True)
+        shutil.copyfile(bundled,raw/filename)
+    select = ",".join(panel["signature_markers"])
+    weights=Path(args.model).resolve() if args.model else Path.home()/".cellsam_assets/cellsam_base_v1.1.pt"
+    with weights.open("rb") as f:
+        if hashlib.file_digest(f,"sha256").hexdigest()!="fc09b0c4ed0351fd9e61c0e12f465fd3053ea381080f1eda601984011758cce4":
+            raise ValueError("Use the tested CellSAM v1.1 checkpoint")
+    model=["--model_path",weights]
+    jobs = [
+        ("02", "tissue_segmentation/run_step02_tissue_segmentation.sh",
+         ["--input_dir", raw, "--output_dir", tissue, "--qc_dir", output / "02_qc",
+          "--dapi_index", 0, "--use_all_channels_for_tissue", "--tissue_channel_indices",
+          ",".join(map(str, panel["tissue_channel_indices"])), "--tissue_percentile_low", 1,
+          "--tissue_percentile_high", 99, "--tissue_channel_aggregation", "rms",
+          "--blur_threshold", 0.005, "--max_tissue_fraction_sauvola", 0.85, "--n_workers", 1]),
+        ("03", "cell_segmentation/run_step03_cellsam.sh",
+         ["--input_dir", tissue, "--output_dir", mask, "--nuclear_index", panel["dapi_index"],
+          "--membrane_index", panel["support_index"], "--input_has_tissue_mask_channel",
+          "--use_tissue_mask_roi", "--tissue_bbox_padding", 64, "--min_tissue_pixels", 100,
+          "--cellsam_api", "cellsam_pipeline", "--chunks", 256, "--block_size", 400, "--overlap", 56,
+          "--iou_depth", 56, "--iou_threshold", 0.5, "--bbox_threshold", 0.2, "--num_cores", 1, *model]),
+        ("04","segmentation_benchmark/run_step04_segmentation_benchmark.sh",
+          ["--mask_dir",f"cellsam={mask}","--image_dir",raw,"--output_dir",output/"04_qc"]),
+        ("05", "merge_channels/run_step05_merge_channels.sh",
+         ["--raw_core_dir", raw, "--tissue_dir", tissue, "--cell_mask_dir", mask,
+          "--output_dir", merged, "--qc_dir", output / "05_qc", "--dye_map_json",
+          ROOT / "data/input/metadata/dye_map_none.json", "--n_workers", 1]),
+        ("07", "single_cell_features/run_step07_single_cell_features.sh",
+         ["--input_dir", merged, "--file_pattern", filename, "--output_dir", features,
+          "--dye_channels", ",".join(panel["measurements"]), "--protein_channels=",
+          "--aggregations", "top_50_mean", "--n_workers", 1]),
+        ("08", "cell_qc_normalization/run_step08_cell_qc_normalization.sh",
+         ["--input_csv", features / "singlecell_top_50_mean.csv", "--output_dir", qc,
+          "--marker_columns", select, "--min_area", panel["min_area_px"], "--max_area", panel["max_area_px"],
+          "--max_marker_missing_fraction", 0.5]),
+        ("09", "prepare_celesta/run_step09_prepare_celesta.sh",
+         ["--singlecell_csv", qc / "filtered_singlecell.csv", "--signature_matrix", signature,
+          "--output_dir", prepared]),
+    ]
+    timings["06"]={"status":"skipped, no calibrated pairs"}
+    for stage, wrapper, options in jobs:
+        timings[stage] = run(args, output, stage, [args.bash, f"scripts/step{stage}_{wrapper}", *options])
+    timings["10"] = run(args, output, "10", [args.rscript, "scripts/step10_celesta/run_celesta.R",
+        "--input_table", prepared / "celesta_input.csv", "--signature_matrix", prepared / "celesta_signature_matrix.csv",
+        "--output_dir", assignments, "--project_title", stem, "--max_iteration", 10,
+        "--cell_change_threshold", 0.01])
+    cohort=pd.read_csv(qc/"filtered_singlecell.csv",dtype={"core_id":str,"slide_id":str})
+    cohort["unique_core_id"]=cohort.slide_id+"_"+cohort.core_id
+    cohort.to_csv(qc/"for_export.csv",index=False)
+    timings["11"]=run(args,output,"11",[args.rscript,"scripts/step11_scope_analysis/prepare_scope_input.R",
+        "--cell_assignment_csv",assignments/"celesta_cell_assignments.csv","--singlecell_csv",qc/"for_export.csv",
+        "--output_dir",output/"11_export","--assignment_cell_id_col","cell_id","--feature_cell_id_col","unique_cell_id",
+        "--image_col","unique_core_id","--phenotype_col","Final cell type","--x_col","centroid_x","--y_col","centroid_y"])
+    verify(output, (raw, tissue, mask, merged, features, qc, prepared, assignments), filename, stem,
+           panel, args.full, timings)
+
+
+if __name__ == "__main__":
+    main()

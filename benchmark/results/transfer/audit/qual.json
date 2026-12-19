@@ -1,0 +1,10 @@
+{
+  "archive": "Lunaphore_dataset.tar.gz",
+  "size": 12485349376,
+  "md5": "733c12420230f68c81e02925c8b809a1",
+  "complete": false,
+  "interrupted_member": "images/COMET01_R03_V01_COMET_ND_S0_Cy5.tiff",
+  "error_type": "EOFError",
+  "message": "Compressed file ended before the end-of-stream marker was reached",
+  "members_read": 9
+}

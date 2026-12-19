@@ -1,0 +1,22 @@
+{
+  "CD31": "TRITC",
+  "CD4": "Cy5",
+  "CD45RO": "Cy5",
+  "FOXP3": "Cy5",
+  "Ki67": "TRITC",
+  "CD86": "Cy5",
+  "GZMB": "Cy5",
+  "CD8a": "Cy5",
+  "CD11c": "Cy5",
+  "CD66b": "TRITC",
+  "CD74": "Cy5",
+  "CD11b": "TRITC",
+  "CD20": "Cy5",
+  "CD163": "Cy5",
+  "CD68": "Cy5",
+  "CD56": "Cy5",
+  "CD16": "Cy5",
+  "HLADR": "Cy5",
+  "CD21": "Cy5",
+  "CD45": "Cy5"
+}

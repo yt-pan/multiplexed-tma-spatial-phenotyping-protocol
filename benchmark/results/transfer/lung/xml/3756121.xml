@@ -1,0 +1,570 @@
+<?xml version="1.0"?>
+<ASAP_Annotations>
+	<Annotations>
+		<Annotation Name="Annotation 0" Type="Polygon" PartOfGroup="tissue" Color="#00E0F9">
+			<Coordinates>
+				<Coordinate Order="0" X="28265.7637" Y="17780.3027" />
+				<Coordinate Order="1" X="28191.4688" Y="17761.2324" />
+				<Coordinate Order="2" X="28107.4902" Y="17784.3223" />
+				<Coordinate Order="3" X="28133.6914" Y="17876.2852" />
+				<Coordinate Order="4" X="28288.9551" Y="18033.7891" />
+				<Coordinate Order="5" X="28370.8203" Y="18014.7207" />
+				<Coordinate Order="6" X="28317.7129" Y="17836.3574" />
+			</Coordinates>
+		</Annotation>
+		<Annotation Name="Annotation 1" Type="Polygon" PartOfGroup="tissue" Color="#00E0F9">
+			<Coordinates>
+				<Coordinate Order="0" X="50578.3516" Y="15938.2773" />
+				<Coordinate Order="1" X="50549.6133" Y="15976.4551" />
+				<Coordinate Order="2" X="50533.1289" Y="16037.2373" />
+				<Coordinate Order="3" X="50590.1133" Y="16060.6641" />
+				<Coordinate Order="4" X="50649.9688" Y="15977.8525" />
+			</Coordinates>
+		</Annotation>
+		<Annotation Name="Annotation 2" Type="Polygon" PartOfGroup="tissue" Color="#00E0F9">
+			<Coordinates>
+				<Coordinate Order="0" X="47715.1367" Y="15800.8926" />
+				<Coordinate Order="1" X="47561.4102" Y="15847.6855" />
+				<Coordinate Order="2" X="47473.3047" Y="15927.8945" />
+				<Coordinate Order="3" X="47432.6719" Y="16107.2422" />
+				<Coordinate Order="4" X="47407.5781" Y="16198.4844" />
+				<Coordinate Order="5" X="47446.2734" Y="16273.8301" />
+				<Coordinate Order="6" X="47826.0742" Y="16622.1777" />
+				<Coordinate Order="7" X="47899.4531" Y="16634.0352" />
+				<Coordinate Order="8" X="48045.0742" Y="16669.6992" />
+				<Coordinate Order="9" X="48115.3477" Y="16552.418" />
+				<Coordinate Order="10" X="48201.832" Y="16587.6602" />
+				<Coordinate Order="11" X="48328.5234" Y="16560.3145" />
+				<Coordinate Order="12" X="48334.6953" Y="16447.8945" />
+				<Coordinate Order="13" X="48278.5898" Y="16370.9307" />
+				<Coordinate Order="14" X="47921.832" Y="16010.4121" />
+				<Coordinate Order="15" X="47851.9766" Y="15850.9277" />
+			</Coordinates>
+		</Annotation>
+		<Annotation Name="Annotation 3" Type="Polygon" PartOfGroup="tissue" Color="#00E0F9">
+			<Coordinates>
+				<Coordinate Order="0" X="22459.7285" Y="15605.2881" />
+				<Coordinate Order="1" X="22380.6094" Y="15628.4062" />
+				<Coordinate Order="2" X="22300.9473" Y="15730.0996" />
+				<Coordinate Order="3" X="22307.8613" Y="15900.4756" />
+				<Coordinate Order="4" X="22400.543" Y="15945.2881" />
+				<Coordinate Order="5" X="22454.7812" Y="15926.7812" />
+				<Coordinate Order="6" X="22542.9863" Y="15877.0186" />
+				<Coordinate Order="7" X="22655.8672" Y="15829.8984" />
+				<Coordinate Order="8" X="22675.0527" Y="15689.5586" />
+			</Coordinates>
+		</Annotation>
+		<Annotation Name="Annotation 7" Type="Polygon" PartOfGroup="tissue" Color="#00E0F9">
+			<Coordinates>
+				<Coordinate Order="0" X="4290.15234" Y="14534.8535" />
+				<Coordinate Order="1" X="4251.2373" Y="14684.7041" />
+				<Coordinate Order="2" X="4266.04883" Y="14810.417" />
+				<Coordinate Order="3" X="4477.26367" Y="14899.7354" />
+				<Coordinate Order="4" X="4663.68652" Y="14949.7344" />
+				<Coordinate Order="5" X="4670.37061" Y="14814.8994" />
+				<Coordinate Order="6" X="4639.47559" Y="14672.1074" />
+				<Coordinate Order="7" X="4547.94775" Y="14639" />
+				<Coordinate Order="8" X="4465.10645" Y="14676.3691" />
+				<Coordinate Order="9" X="4419.84326" Y="14641.5293" />
+			</Coordinates>
+		</Annotation>
+		<Annotation Name="Annotation 8" Type="Polygon" PartOfGroup="tissue" Color="#00E0F9">
+			<Coordinates>
+				<Coordinate Order="0" X="4005.4729" Y="14267.1582" />
+				<Coordinate Order="1" X="3968.42017" Y="14390.6846" />
+				<Coordinate Order="2" X="4081.7356" Y="14470.3662" />
+				<Coordinate Order="3" X="4146.84082" Y="14545" />
+				<Coordinate Order="4" X="4218.63184" Y="14540.9463" />
+				<Coordinate Order="5" X="4291.21191" Y="14450.5234" />
+				<Coordinate Order="6" X="4183.68652" Y="14352.4199" />
+				<Coordinate Order="7" X="4110.57959" Y="14365.6846" />
+				<Coordinate Order="8" X="4067.84302" Y="14298.9463" />
+			</Coordinates>
+		</Annotation>
+		<Annotation Name="Annotation 12" Type="Polygon" PartOfGroup="tissue" Color="#00E0F9">
+			<Coordinates>
+				<Coordinate Order="0" X="64459.5039" Y="11880.5918" />
+				<Coordinate Order="1" X="64086.3867" Y="11803.1523" />
+				<Coordinate Order="2" X="64121.2539" Y="11537.0508" />
+				<Coordinate Order="3" X="64148.7891" Y="11474.0176" />
+				<Coordinate Order="4" X="64305.3984" Y="11543.2637" />
+				<Coordinate Order="5" X="64552.875" Y="11680.041" />
+				<Coordinate Order="6" X="64602.9805" Y="11868.6855" />
+			</Coordinates>
+		</Annotation>
+		<Annotation Name="Annotation 13" Type="Polygon" PartOfGroup="tissue" Color="#00E0F9">
+			<Coordinates>
+				<Coordinate Order="0" X="64686.3359" Y="11132.4043" />
+				<Coordinate Order="1" X="64303.875" Y="11326.0234" />
+				<Coordinate Order="2" X="64588.7461" Y="11532.6299" />
+				<Coordinate Order="3" X="65179.5859" Y="11712.7432" />
+				<Coordinate Order="4" X="65018.4688" Y="11137.1826" />
+			</Coordinates>
+		</Annotation>
+		<Annotation Name="Annotation 15" Type="Polygon" PartOfGroup="tissue" Color="#00E0F9">
+			<Coordinates>
+				<Coordinate Order="0" X="63747.0469" Y="10634.1582" />
+				<Coordinate Order="1" X="63896.9062" Y="10757.5488" />
+				<Coordinate Order="2" X="63972.8516" Y="10832.6992" />
+				<Coordinate Order="3" X="64025.7812" Y="10866.1611" />
+				<Coordinate Order="4" X="64106.0156" Y="10859.543" />
+				<Coordinate Order="5" X="64646.4883" Y="10801.8516" />
+				<Coordinate Order="6" X="64553.793" Y="10596.1318" />
+				<Coordinate Order="7" X="63890.3242" Y="10379.4951" />
+			</Coordinates>
+		</Annotation>
+		<Annotation Name="Annotation 17" Type="Polygon" PartOfGroup="tissue" Color="#00E0F9">
+			<Coordinates>
+				<Coordinate Order="0" X="60176" Y="8384" />
+				<Coordinate Order="1" X="59736" Y="8504" />
+				<Coordinate Order="2" X="59544" Y="8696" />
+				<Coordinate Order="3" X="59368" Y="8808" />
+				<Coordinate Order="4" X="59240" Y="8808" />
+				<Coordinate Order="5" X="59008" Y="8880" />
+				<Coordinate Order="6" X="58888" Y="8944" />
+				<Coordinate Order="7" X="58584" Y="9008" />
+				<Coordinate Order="8" X="58448" Y="9088" />
+				<Coordinate Order="9" X="58336" Y="9120" />
+				<Coordinate Order="10" X="58264" Y="9176" />
+				<Coordinate Order="11" X="58168" Y="9152" />
+				<Coordinate Order="12" X="57928" Y="9192" />
+				<Coordinate Order="13" X="57840" Y="9184" />
+				<Coordinate Order="14" X="57648" Y="9248" />
+				<Coordinate Order="15" X="57536" Y="9336" />
+				<Coordinate Order="16" X="57336" Y="9432" />
+				<Coordinate Order="17" X="57104" Y="9744" />
+				<Coordinate Order="18" X="57064" Y="9736" />
+				<Coordinate Order="19" X="56968" Y="9640" />
+				<Coordinate Order="20" X="56848" Y="9704" />
+				<Coordinate Order="21" X="56648" Y="9712" />
+				<Coordinate Order="22" X="56448" Y="9800" />
+				<Coordinate Order="23" X="56208" Y="9928" />
+				<Coordinate Order="24" X="56096" Y="10056" />
+				<Coordinate Order="25" X="55960" Y="10128" />
+				<Coordinate Order="26" X="55832" Y="10160" />
+				<Coordinate Order="27" X="55640" Y="10296" />
+				<Coordinate Order="28" X="55440" Y="10520" />
+				<Coordinate Order="29" X="55184" Y="10608" />
+				<Coordinate Order="30" X="54992" Y="10784" />
+				<Coordinate Order="31" X="54488" Y="11104" />
+				<Coordinate Order="32" X="54168" Y="11192" />
+				<Coordinate Order="33" X="53904" Y="11208" />
+				<Coordinate Order="34" X="53704" Y="11288" />
+				<Coordinate Order="35" X="53576" Y="11408" />
+				<Coordinate Order="36" X="53424" Y="11384" />
+				<Coordinate Order="37" X="53216" Y="11408" />
+				<Coordinate Order="38" X="53048" Y="11496" />
+				<Coordinate Order="39" X="52920" Y="11512" />
+				<Coordinate Order="40" X="52848" Y="11552" />
+				<Coordinate Order="41" X="52600" Y="11744" />
+				<Coordinate Order="42" X="52568" Y="11856" />
+				<Coordinate Order="43" X="52536" Y="11888" />
+				<Coordinate Order="44" X="52480" Y="11888" />
+				<Coordinate Order="45" X="52368" Y="11832" />
+				<Coordinate Order="46" X="52168" Y="12008" />
+				<Coordinate Order="47" X="52136" Y="12168" />
+				<Coordinate Order="48" X="52008" Y="12456" />
+				<Coordinate Order="49" X="51968" Y="12512" />
+				<Coordinate Order="50" X="51840" Y="12592" />
+				<Coordinate Order="51" X="51712" Y="12864" />
+				<Coordinate Order="52" X="51584" Y="12976" />
+				<Coordinate Order="53" X="51376" Y="13000" />
+				<Coordinate Order="54" X="51280" Y="13120" />
+				<Coordinate Order="55" X="51072" Y="13248" />
+				<Coordinate Order="56" X="50872" Y="13496" />
+				<Coordinate Order="57" X="50848" Y="13600" />
+				<Coordinate Order="58" X="50776" Y="13696" />
+				<Coordinate Order="59" X="50760" Y="13896" />
+				<Coordinate Order="60" X="50792" Y="14104" />
+				<Coordinate Order="61" X="50656" Y="14232" />
+				<Coordinate Order="62" X="50632" Y="14320" />
+				<Coordinate Order="63" X="50792" Y="14456" />
+				<Coordinate Order="64" X="50808" Y="14584" />
+				<Coordinate Order="65" X="50728" Y="14696" />
+				<Coordinate Order="66" X="50728" Y="14792" />
+				<Coordinate Order="67" X="50688" Y="14872" />
+				<Coordinate Order="68" X="50696" Y="15064" />
+				<Coordinate Order="69" X="50592" Y="15136" />
+				<Coordinate Order="70" X="50568" Y="15200" />
+				<Coordinate Order="71" X="50592" Y="15392" />
+				<Coordinate Order="72" X="50488" Y="15560" />
+				<Coordinate Order="73" X="50469.4258" Y="15649.0068" />
+				<Coordinate Order="74" X="50489.0977" Y="15738.6113" />
+				<Coordinate Order="75" X="50455.6211" Y="15775.248" />
+				<Coordinate Order="76" X="50455.2461" Y="15848.5586" />
+				<Coordinate Order="77" X="50508.6484" Y="15877.957" />
+				<Coordinate Order="78" X="50600" Y="15840" />
+				<Coordinate Order="79" X="50649.1172" Y="15880.375" />
+				<Coordinate Order="80" X="50721.1172" Y="15879.8164" />
+				<Coordinate Order="81" X="50800" Y="15832" />
+				<Coordinate Order="82" X="50840" Y="15784" />
+				<Coordinate Order="83" X="50864" Y="15688" />
+				<Coordinate Order="84" X="50976" Y="15600" />
+				<Coordinate Order="85" X="51136" Y="15416" />
+				<Coordinate Order="86" X="51488" Y="15120" />
+				<Coordinate Order="87" X="51536" Y="15000" />
+				<Coordinate Order="88" X="51608" Y="14920" />
+				<Coordinate Order="89" X="51624" Y="14808" />
+				<Coordinate Order="90" X="51680" Y="14688" />
+				<Coordinate Order="91" X="51816" Y="14560" />
+				<Coordinate Order="92" X="51792" Y="14520" />
+				<Coordinate Order="93" X="51696" Y="14504" />
+				<Coordinate Order="94" X="51656" Y="14472" />
+				<Coordinate Order="95" X="51656" Y="14344" />
+				<Coordinate Order="96" X="51680" Y="14320" />
+				<Coordinate Order="97" X="51784" Y="14256" />
+				<Coordinate Order="98" X="52016" Y="14208" />
+				<Coordinate Order="99" X="52072" Y="14224" />
+				<Coordinate Order="100" X="52096" Y="14280" />
+				<Coordinate Order="101" X="52024" Y="14344" />
+				<Coordinate Order="102" X="51964.125" Y="14418.9688" />
+				<Coordinate Order="103" X="52136" Y="14456.9062" />
+				<Coordinate Order="104" X="52400" Y="14288" />
+				<Coordinate Order="105" X="52472" Y="14216" />
+				<Coordinate Order="106" X="52504" Y="14096" />
+				<Coordinate Order="107" X="52576" Y="14024" />
+				<Coordinate Order="108" X="52640" Y="14024" />
+				<Coordinate Order="109" X="52736" Y="14072" />
+				<Coordinate Order="110" X="52864" Y="14040" />
+				<Coordinate Order="111" X="52920" Y="13960" />
+				<Coordinate Order="112" X="52928" Y="13896" />
+				<Coordinate Order="113" X="52872" Y="13800" />
+				<Coordinate Order="114" X="52744" Y="13696" />
+				<Coordinate Order="115" X="52744" Y="13632" />
+				<Coordinate Order="116" X="52792" Y="13568" />
+				<Coordinate Order="117" X="52832" Y="13544" />
+				<Coordinate Order="118" X="52896" Y="13552" />
+				<Coordinate Order="119" X="53000" Y="13480" />
+				<Coordinate Order="120" X="53336" Y="13408" />
+				<Coordinate Order="121" X="53584" Y="13304" />
+				<Coordinate Order="122" X="53704" Y="13296" />
+				<Coordinate Order="123" X="53792" Y="13256" />
+				<Coordinate Order="124" X="53896" Y="13264" />
+				<Coordinate Order="125" X="54192" Y="13080" />
+				<Coordinate Order="126" X="54248" Y="13016" />
+				<Coordinate Order="127" X="54256" Y="12920" />
+				<Coordinate Order="128" X="54504" Y="12760" />
+				<Coordinate Order="129" X="54704" Y="12728" />
+				<Coordinate Order="130" X="54816" Y="12680" />
+				<Coordinate Order="131" X="54952" Y="12688" />
+				<Coordinate Order="132" X="55104" Y="12632" />
+				<Coordinate Order="133" X="55176" Y="12560" />
+				<Coordinate Order="134" X="55184" Y="12464" />
+				<Coordinate Order="135" X="55208" Y="12440" />
+				<Coordinate Order="136" X="55568" Y="12272" />
+				<Coordinate Order="137" X="55648" Y="12192" />
+				<Coordinate Order="138" X="55744" Y="12152" />
+				<Coordinate Order="139" X="55888" Y="12000" />
+				<Coordinate Order="140" X="56008" Y="11952" />
+				<Coordinate Order="141" X="56024" Y="11872" />
+				<Coordinate Order="142" X="56000" Y="11840" />
+				<Coordinate Order="143" X="55888" Y="11856" />
+				<Coordinate Order="144" X="55792" Y="11824" />
+				<Coordinate Order="145" X="55768" Y="11760" />
+				<Coordinate Order="146" X="55792" Y="11704" />
+				<Coordinate Order="147" X="56016" Y="11512" />
+				<Coordinate Order="148" X="56128" Y="11376" />
+				<Coordinate Order="149" X="56216" Y="11336" />
+				<Coordinate Order="150" X="56360" Y="11320" />
+				<Coordinate Order="151" X="56520" Y="11424" />
+				<Coordinate Order="152" X="56648" Y="11392" />
+				<Coordinate Order="153" X="56688" Y="11288" />
+				<Coordinate Order="154" X="56776" Y="11248" />
+				<Coordinate Order="155" X="56848" Y="11168" />
+				<Coordinate Order="156" X="57072" Y="11064" />
+				<Coordinate Order="157" X="57360" Y="10864" />
+				<Coordinate Order="158" X="57640" Y="10728" />
+				<Coordinate Order="159" X="58024" Y="10448" />
+				<Coordinate Order="160" X="58112" Y="10432" />
+				<Coordinate Order="161" X="58136" Y="10368" />
+				<Coordinate Order="162" X="58208" Y="10296" />
+				<Coordinate Order="163" X="58320" Y="10232" />
+				<Coordinate Order="164" X="58432" Y="10208" />
+				<Coordinate Order="165" X="58568" Y="10232" />
+				<Coordinate Order="166" X="58608" Y="10168" />
+				<Coordinate Order="167" X="58720" Y="10136" />
+				<Coordinate Order="168" X="58824" Y="10056" />
+				<Coordinate Order="169" X="59000" Y="9976" />
+				<Coordinate Order="170" X="59560" Y="9976" />
+				<Coordinate Order="171" X="59680" Y="9944" />
+				<Coordinate Order="172" X="59792" Y="9960" />
+				<Coordinate Order="173" X="59976" Y="9912" />
+				<Coordinate Order="174" X="60072" Y="9840" />
+				<Coordinate Order="175" X="60176" Y="9824" />
+				<Coordinate Order="176" X="60216" Y="9872" />
+				<Coordinate Order="177" X="60216" Y="9960" />
+				<Coordinate Order="178" X="60272" Y="10024" />
+				<Coordinate Order="179" X="60680" Y="10104" />
+				<Coordinate Order="180" X="60896" Y="10208" />
+				<Coordinate Order="181" X="60992" Y="10160" />
+				<Coordinate Order="182" X="61176" Y="10168" />
+				<Coordinate Order="183" X="61312" Y="10296" />
+				<Coordinate Order="184" X="61472" Y="10344" />
+				<Coordinate Order="185" X="61888" Y="10344" />
+				<Coordinate Order="186" X="62048" Y="10304" />
+				<Coordinate Order="187" X="62184.5117" Y="10371.4062" />
+				<Coordinate Order="188" X="62144" Y="10256" />
+				<Coordinate Order="189" X="62176" Y="10216" />
+				<Coordinate Order="190" X="62232" Y="10208" />
+				<Coordinate Order="191" X="62304" Y="10256" />
+				<Coordinate Order="192" X="62416" Y="10264" />
+				<Coordinate Order="193" X="62824" Y="10400" />
+				<Coordinate Order="194" X="63040" Y="10424" />
+				<Coordinate Order="195" X="63160" Y="10472" />
+				<Coordinate Order="196" X="63248" Y="10456" />
+				<Coordinate Order="197" X="63344" Y="10368" />
+				<Coordinate Order="198" X="63352" Y="10272" />
+				<Coordinate Order="199" X="63264" Y="10088" />
+				<Coordinate Order="200" X="63288" Y="9864" />
+				<Coordinate Order="201" X="63240" Y="9736" />
+				<Coordinate Order="202" X="63304" Y="9624" />
+				<Coordinate Order="203" X="63304" Y="9544" />
+				<Coordinate Order="204" X="63200" Y="9336" />
+				<Coordinate Order="205" X="63144" Y="9288" />
+				<Coordinate Order="206" X="63096" Y="9264" />
+				<Coordinate Order="207" X="62816" Y="9264" />
+				<Coordinate Order="208" X="62520" Y="9136" />
+				<Coordinate Order="209" X="62232" Y="9128" />
+				<Coordinate Order="210" X="62056" Y="9144" />
+				<Coordinate Order="211" X="61856" Y="9200" />
+				<Coordinate Order="212" X="61776" Y="9296" />
+				<Coordinate Order="213" X="61760" Y="9432" />
+				<Coordinate Order="214" X="61704" Y="9480" />
+				<Coordinate Order="215" X="61376" Y="9424" />
+				<Coordinate Order="216" X="61240" Y="9448" />
+				<Coordinate Order="217" X="61136" Y="9408" />
+				<Coordinate Order="218" X="60944" Y="9448" />
+				<Coordinate Order="219" X="60776" Y="9448" />
+				<Coordinate Order="220" X="60736" Y="9400" />
+				<Coordinate Order="221" X="60744" Y="9184" />
+				<Coordinate Order="222" X="60600" Y="8976" />
+				<Coordinate Order="223" X="60552" Y="8784" />
+				<Coordinate Order="224" X="60552" Y="8632" />
+				<Coordinate Order="225" X="60488" Y="8488" />
+				<Coordinate Order="226" X="60376" Y="8408" />
+			</Coordinates>
+		</Annotation>
+		<Annotation Name="Annotation 19" Type="Polygon" PartOfGroup="tissue" Color="#00E0F9">
+			<Coordinates>
+				<Coordinate Order="0" X="7768" Y="4648" />
+				<Coordinate Order="1" X="7456" Y="4712" />
+				<Coordinate Order="2" X="7288" Y="4712" />
+				<Coordinate Order="3" X="7200" Y="4736" />
+				<Coordinate Order="4" X="7088" Y="4808" />
+				<Coordinate Order="5" X="6920" Y="4720" />
+				<Coordinate Order="6" X="6416" Y="4768" />
+				<Coordinate Order="7" X="6272" Y="4800" />
+				<Coordinate Order="8" X="6128" Y="4912" />
+				<Coordinate Order="9" X="5552" Y="4952" />
+				<Coordinate Order="10" X="5224" Y="5064" />
+				<Coordinate Order="11" X="5016" Y="5176" />
+				<Coordinate Order="12" X="4808" Y="5216" />
+				<Coordinate Order="13" X="4656" Y="5160" />
+				<Coordinate Order="14" X="4520" Y="5160" />
+				<Coordinate Order="15" X="4424" Y="5056" />
+				<Coordinate Order="16" X="4304" Y="5032" />
+				<Coordinate Order="17" X="4208" Y="4968" />
+				<Coordinate Order="18" X="4144" Y="4968" />
+				<Coordinate Order="19" X="4112" Y="5008" />
+				<Coordinate Order="20" X="4160" Y="5144" />
+				<Coordinate Order="21" X="3552" Y="5720" />
+				<Coordinate Order="22" X="3552" Y="5792" />
+				<Coordinate Order="23" X="3440" Y="5920" />
+				<Coordinate Order="24" X="3256" Y="6224" />
+				<Coordinate Order="25" X="3032" Y="6456" />
+				<Coordinate Order="26" X="2952" Y="6480" />
+				<Coordinate Order="27" X="2912" Y="6576" />
+				<Coordinate Order="28" X="2816" Y="6680" />
+				<Coordinate Order="29" X="2792" Y="6760" />
+				<Coordinate Order="30" X="2688" Y="6816" />
+				<Coordinate Order="31" X="2576" Y="6976" />
+				<Coordinate Order="32" X="2408" Y="7088" />
+				<Coordinate Order="33" X="2376" Y="7152" />
+				<Coordinate Order="34" X="2368" Y="7280" />
+				<Coordinate Order="35" X="2336" Y="7296" />
+				<Coordinate Order="36" X="2264" Y="7248" />
+				<Coordinate Order="37" X="2128" Y="7264" />
+				<Coordinate Order="38" X="2040" Y="7328" />
+				<Coordinate Order="39" X="1952" Y="7480" />
+				<Coordinate Order="40" X="1952" Y="7568" />
+				<Coordinate Order="41" X="2112" Y="7816" />
+				<Coordinate Order="42" X="2096" Y="8072" />
+				<Coordinate Order="43" X="2032" Y="8200" />
+				<Coordinate Order="44" X="2040" Y="8304" />
+				<Coordinate Order="45" X="2160" Y="8448" />
+				<Coordinate Order="46" X="2200" Y="8568" />
+				<Coordinate Order="47" X="2288" Y="8696" />
+				<Coordinate Order="48" X="2416" Y="9064" />
+				<Coordinate Order="49" X="2568" Y="9160" />
+				<Coordinate Order="50" X="2664" Y="9328" />
+				<Coordinate Order="51" X="2688" Y="9376" />
+				<Coordinate Order="52" X="2664" Y="9504" />
+				<Coordinate Order="53" X="2808" Y="9568" />
+				<Coordinate Order="54" X="2800" Y="9728" />
+				<Coordinate Order="55" X="2864" Y="9784" />
+				<Coordinate Order="56" X="2904" Y="9936" />
+				<Coordinate Order="57" X="3024" Y="10072" />
+				<Coordinate Order="58" X="2984" Y="10176" />
+				<Coordinate Order="59" X="3008" Y="10304" />
+				<Coordinate Order="60" X="3120" Y="10416" />
+				<Coordinate Order="61" X="3112" Y="10488" />
+				<Coordinate Order="62" X="3224" Y="10600" />
+				<Coordinate Order="63" X="3256" Y="10728" />
+				<Coordinate Order="64" X="3344" Y="10848" />
+				<Coordinate Order="65" X="3336" Y="10952" />
+				<Coordinate Order="66" X="3520" Y="11128" />
+				<Coordinate Order="67" X="3472" Y="11216" />
+				<Coordinate Order="68" X="3472" Y="11360" />
+				<Coordinate Order="69" X="3528" Y="11424" />
+				<Coordinate Order="70" X="3560" Y="11616" />
+				<Coordinate Order="71" X="3472" Y="11720" />
+				<Coordinate Order="72" X="3496" Y="11904" />
+				<Coordinate Order="73" X="3344" Y="12032" />
+				<Coordinate Order="74" X="3304" Y="12208" />
+				<Coordinate Order="75" X="3384" Y="12408" />
+				<Coordinate Order="76" X="3536" Y="12496" />
+				<Coordinate Order="77" X="3568" Y="12544" />
+				<Coordinate Order="78" X="3576" Y="12632" />
+				<Coordinate Order="79" X="3528" Y="12704" />
+				<Coordinate Order="80" X="3504" Y="12864" />
+				<Coordinate Order="81" X="3576" Y="12960" />
+				<Coordinate Order="82" X="3592" Y="13176" />
+				<Coordinate Order="83" X="3720" Y="13472" />
+				<Coordinate Order="84" X="3816" Y="13576" />
+				<Coordinate Order="85" X="3920" Y="13608" />
+				<Coordinate Order="86" X="4008" Y="13672" />
+				<Coordinate Order="87" X="4184" Y="13936" />
+				<Coordinate Order="88" X="4192" Y="14120" />
+				<Coordinate Order="89" X="4296" Y="14144" />
+				<Coordinate Order="90" X="4400" Y="14112" />
+				<Coordinate Order="91" X="4552" Y="14168" />
+				<Coordinate Order="92" X="4576" Y="14200" />
+				<Coordinate Order="93" X="4568" Y="14296" />
+				<Coordinate Order="94" X="4632" Y="14400" />
+				<Coordinate Order="95" X="4792" Y="14376" />
+				<Coordinate Order="96" X="5048" Y="14488" />
+				<Coordinate Order="97" X="5248" Y="14504" />
+				<Coordinate Order="98" X="5320" Y="14664" />
+				<Coordinate Order="99" X="5288" Y="14800" />
+				<Coordinate Order="100" X="5320.31348" Y="14887.6836" />
+				<Coordinate Order="101" X="5448.77295" Y="14901.626" />
+				<Coordinate Order="102" X="5520" Y="14848" />
+				<Coordinate Order="103" X="5568" Y="14872" />
+				<Coordinate Order="104" X="5680" Y="14872" />
+				<Coordinate Order="105" X="5832" Y="14792" />
+				<Coordinate Order="106" X="6120" Y="14728" />
+				<Coordinate Order="107" X="6832" Y="14728" />
+				<Coordinate Order="108" X="7032" Y="14696" />
+				<Coordinate Order="109" X="7136" Y="14712" />
+				<Coordinate Order="110" X="7232" Y="14608" />
+				<Coordinate Order="111" X="7264" Y="14464" />
+				<Coordinate Order="112" X="7408" Y="14320" />
+				<Coordinate Order="113" X="7512" Y="14296" />
+				<Coordinate Order="114" X="7752" Y="14456" />
+				<Coordinate Order="115" X="7944" Y="14456" />
+				<Coordinate Order="116" X="8032" Y="14496" />
+				<Coordinate Order="117" X="8152" Y="14472" />
+				<Coordinate Order="118" X="8544" Y="14472" />
+				<Coordinate Order="119" X="8592" Y="14424" />
+				<Coordinate Order="120" X="8656" Y="14416" />
+				<Coordinate Order="121" X="8840" Y="14432" />
+				<Coordinate Order="122" X="8976" Y="14496" />
+				<Coordinate Order="123" X="9080" Y="14512" />
+				<Coordinate Order="124" X="9216" Y="14416" />
+				<Coordinate Order="125" X="9304" Y="14496" />
+				<Coordinate Order="126" X="9384" Y="14512" />
+				<Coordinate Order="127" X="9432" Y="14456" />
+				<Coordinate Order="128" X="9440" Y="14360" />
+				<Coordinate Order="129" X="9528" Y="14200" />
+				<Coordinate Order="130" X="10080" Y="13984" />
+				<Coordinate Order="131" X="10168" Y="13992" />
+				<Coordinate Order="132" X="10296" Y="13952" />
+				<Coordinate Order="133" X="10344" Y="13920" />
+				<Coordinate Order="134" X="10416" Y="13776" />
+				<Coordinate Order="135" X="10368" Y="13640" />
+				<Coordinate Order="136" X="10368" Y="13376" />
+				<Coordinate Order="137" X="10336" Y="13288" />
+				<Coordinate Order="138" X="10352" Y="13160" />
+				<Coordinate Order="139" X="10328" Y="12984" />
+				<Coordinate Order="140" X="10352" Y="12864" />
+				<Coordinate Order="141" X="10272" Y="12768" />
+				<Coordinate Order="142" X="10208" Y="12600" />
+				<Coordinate Order="143" X="10232" Y="12336" />
+				<Coordinate Order="144" X="10168" Y="12216" />
+				<Coordinate Order="145" X="10112" Y="12024" />
+				<Coordinate Order="146" X="10112" Y="11608" />
+				<Coordinate Order="147" X="10048" Y="11488" />
+				<Coordinate Order="148" X="10048" Y="11296" />
+				<Coordinate Order="149" X="10176" Y="11168" />
+				<Coordinate Order="150" X="10192" Y="11096" />
+				<Coordinate Order="151" X="10176" Y="11072" />
+				<Coordinate Order="152" X="10128" Y="11072" />
+				<Coordinate Order="153" X="9968" Y="11144" />
+				<Coordinate Order="154" X="9904" Y="11088" />
+				<Coordinate Order="155" X="9856" Y="10624" />
+				<Coordinate Order="156" X="9816" Y="10536" />
+				<Coordinate Order="157" X="9816" Y="10392" />
+				<Coordinate Order="158" X="9624" Y="10096" />
+				<Coordinate Order="159" X="9552" Y="9896" />
+				<Coordinate Order="160" X="9576" Y="9776" />
+				<Coordinate Order="161" X="9504" Y="9696" />
+				<Coordinate Order="162" X="9520" Y="9616" />
+				<Coordinate Order="163" X="9456" Y="9328" />
+				<Coordinate Order="164" X="9472" Y="9144" />
+				<Coordinate Order="165" X="9408" Y="9064" />
+				<Coordinate Order="166" X="9240" Y="9048" />
+				<Coordinate Order="167" X="9120" Y="8920" />
+				<Coordinate Order="168" X="9152" Y="8864" />
+				<Coordinate Order="169" X="9256" Y="8936" />
+				<Coordinate Order="170" X="9304" Y="8896" />
+				<Coordinate Order="171" X="9312" Y="8776" />
+				<Coordinate Order="172" X="9280" Y="8576" />
+				<Coordinate Order="173" X="9296" Y="8288" />
+				<Coordinate Order="174" X="9232" Y="8016" />
+				<Coordinate Order="175" X="9072" Y="7736" />
+				<Coordinate Order="176" X="8936" Y="7728" />
+				<Coordinate Order="177" X="8912" Y="7704" />
+				<Coordinate Order="178" X="8832" Y="7496" />
+				<Coordinate Order="179" X="8744" Y="7352" />
+				<Coordinate Order="180" X="8736" Y="7176" />
+				<Coordinate Order="181" X="8768" Y="7088" />
+				<Coordinate Order="182" X="8752" Y="6904" />
+				<Coordinate Order="183" X="8776" Y="6840" />
+				<Coordinate Order="184" X="8776" Y="6704" />
+				<Coordinate Order="185" X="8976" Y="6328" />
+				<Coordinate Order="186" X="8968" Y="6016" />
+				<Coordinate Order="187" X="8888" Y="5920" />
+				<Coordinate Order="188" X="8856" Y="5832" />
+				<Coordinate Order="189" X="8880" Y="5776" />
+				<Coordinate Order="190" X="8880" Y="5648" />
+				<Coordinate Order="191" X="8848" Y="5520" />
+				<Coordinate Order="192" X="8856" Y="5304" />
+				<Coordinate Order="193" X="8824" Y="5128" />
+				<Coordinate Order="194" X="8728" Y="4952" />
+				<Coordinate Order="195" X="8704" Y="4824" />
+				<Coordinate Order="196" X="8648" Y="4792" />
+				<Coordinate Order="197" X="8568" Y="4784" />
+				<Coordinate Order="198" X="8496" Y="4744" />
+				<Coordinate Order="199" X="8280" Y="4736" />
+				<Coordinate Order="200" X="8112" Y="4664" />
+			</Coordinates>
+		</Annotation>
+		<Annotation Name="Annotation 20" Type="Polygon" PartOfGroup="tissue" Color="#00E0F9">
+			<Coordinates>
+				<Coordinate Order="0" X="16050.6377" Y="1322.92627" />
+				<Coordinate Order="1" X="15917.5088" Y="1569.05847" />
+				<Coordinate Order="2" X="15878.2812" Y="1640.71582" />
+				<Coordinate Order="3" X="15950.2285" Y="1670.41235" />
+				<Coordinate Order="4" X="16146.8711" Y="1574.84814" />
+				<Coordinate Order="5" X="16157.7002" Y="1513.15186" />
+				<Coordinate Order="6" X="16206.0732" Y="1395.54883" />
+				<Coordinate Order="7" X="16083.2588" Y="1289.83569" />
+			</Coordinates>
+		</Annotation>
+	</Annotations>
+	<AnnotationGroups>
+		<Group Name="tissue" PartOfGroup="None" Color="#00E0F9">
+			<Attributes />
+		</Group>
+	</AnnotationGroups>
+</ASAP_Annotations>

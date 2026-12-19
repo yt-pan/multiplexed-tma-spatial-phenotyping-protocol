@@ -1,0 +1,19 @@
+{
+  "keypoints": 30,
+  "keypoint_median_px": 0.9271898668108483,
+  "keypoint_max_px": 6.593133046353846,
+  "matched_polygons": 25430,
+  "median_max_vertex_discrepancy": 4.547473508864641e-13,
+  "p99_max_vertex_discrepancy": 9.094947017729282e-13,
+  "transcript_sha256": "64352602942778998d3ea850ac10eb8595ef8b12dc059ffd99dc7ced8e7e99a2",
+  "input_transcripts": 8874307,
+  "genes": {
+    "MS4A1": 80471,
+    "CD79A": 22345,
+    "CD3E": 21133,
+    "CD8A": 7409,
+    "CD68": 2209,
+    "EPCAM": 224,
+    "CDH1": 1235
+  }
+}

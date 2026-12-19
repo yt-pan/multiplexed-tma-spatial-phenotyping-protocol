@@ -1,0 +1,253 @@
+run,permutation_seed,baseline,CD20+ B cells,Other CD45+ leukocytes,E-cadherin+ epithelium,Unknown
+full,0,CD20+ B cells,12431,0,0,0
+full,0,Other CD45+ leukocytes,0,6543,0,0
+full,0,E-cadherin+ epithelium,0,0,1440,0
+full,0,Unknown,0,0,0,5963
+full,1001,CD20+ B cells,10582,1701,50,98
+full,1001,Other CD45+ leukocytes,585,4602,13,1343
+full,1001,E-cadherin+ epithelium,103,52,1129,156
+full,1001,Unknown,51,319,12,5581
+full,1002,CD20+ B cells,10594,1699,37,101
+full,1002,Other CD45+ leukocytes,590,4619,10,1324
+full,1002,E-cadherin+ epithelium,99,54,1131,156
+full,1002,Unknown,46,338,11,5568
+full,1003,CD20+ B cells,10565,1738,45,83
+full,1003,Other CD45+ leukocytes,598,4640,9,1296
+full,1003,E-cadherin+ epithelium,112,47,1132,149
+full,1003,Unknown,49,332,7,5575
+full,1004,CD20+ B cells,10571,1726,40,94
+full,1004,Other CD45+ leukocytes,598,4641,8,1296
+full,1004,E-cadherin+ epithelium,109,48,1137,146
+full,1004,Unknown,52,340,8,5563
+full,1005,CD20+ B cells,10511,1797,38,85
+full,1005,Other CD45+ leukocytes,567,4704,10,1262
+full,1005,E-cadherin+ epithelium,102,57,1128,153
+full,1005,Unknown,44,332,7,5580
+full,1006,CD20+ B cells,10529,1777,40,85
+full,1006,Other CD45+ leukocytes,595,4612,6,1330
+full,1006,E-cadherin+ epithelium,101,53,1123,163
+full,1006,Unknown,50,333,7,5573
+full,1007,CD20+ B cells,10569,1747,36,79
+full,1007,Other CD45+ leukocytes,593,4656,11,1283
+full,1007,E-cadherin+ epithelium,90,68,1135,147
+full,1007,Unknown,52,330,10,5571
+full,1008,CD20+ B cells,10567,1725,50,89
+full,1008,Other CD45+ leukocytes,577,4619,10,1337
+full,1008,E-cadherin+ epithelium,104,56,1136,144
+full,1008,Unknown,51,323,13,5576
+full,1009,CD20+ B cells,10508,1780,36,107
+full,1009,Other CD45+ leukocytes,578,4708,9,1248
+full,1009,E-cadherin+ epithelium,103,43,1150,144
+full,1009,Unknown,51,328,4,5580
+full,1010,CD20+ B cells,10562,1722,49,98
+full,1010,Other CD45+ leukocytes,589,4617,14,1323
+full,1010,E-cadherin+ epithelium,100,55,1146,139
+full,1010,Unknown,54,322,10,5577
+full,1011,CD20+ B cells,10578,1711,50,92
+full,1011,Other CD45+ leukocytes,579,4608,11,1345
+full,1011,E-cadherin+ epithelium,103,49,1134,154
+full,1011,Unknown,46,337,12,5568
+full,1012,CD20+ B cells,10507,1778,43,103
+full,1012,Other CD45+ leukocytes,575,4658,8,1302
+full,1012,E-cadherin+ epithelium,109,59,1127,145
+full,1012,Unknown,44,367,8,5544
+full,1013,CD20+ B cells,10563,1742,28,98
+full,1013,Other CD45+ leukocytes,586,4586,11,1360
+full,1013,E-cadherin+ epithelium,101,46,1131,162
+full,1013,Unknown,45,336,13,5569
+full,1014,CD20+ B cells,10591,1707,38,95
+full,1014,Other CD45+ leukocytes,599,4665,8,1271
+full,1014,E-cadherin+ epithelium,102,56,1125,157
+full,1014,Unknown,47,353,7,5556
+full,1015,CD20+ B cells,10511,1776,34,110
+full,1015,Other CD45+ leukocytes,564,4669,13,1297
+full,1015,E-cadherin+ epithelium,101,56,1125,158
+full,1015,Unknown,44,338,14,5567
+full,1016,CD20+ B cells,10550,1765,43,73
+full,1016,Other CD45+ leukocytes,566,4700,16,1261
+full,1016,E-cadherin+ epithelium,108,55,1127,150
+full,1016,Unknown,45,312,11,5595
+full,1017,CD20+ B cells,10474,1796,47,114
+full,1017,Other CD45+ leukocytes,559,4655,15,1314
+full,1017,E-cadherin+ epithelium,106,56,1136,142
+full,1017,Unknown,52,325,9,5577
+full,1018,CD20+ B cells,10537,1747,43,104
+full,1018,Other CD45+ leukocytes,580,4655,14,1294
+full,1018,E-cadherin+ epithelium,106,49,1130,155
+full,1018,Unknown,45,349,11,5558
+full,1019,CD20+ B cells,10540,1766,38,87
+full,1019,Other CD45+ leukocytes,579,4649,9,1306
+full,1019,E-cadherin+ epithelium,100,56,1144,140
+full,1019,Unknown,53,318,7,5585
+full,1020,CD20+ B cells,10526,1742,58,105
+full,1020,Other CD45+ leukocytes,562,4682,8,1291
+full,1020,E-cadherin+ epithelium,100,62,1135,143
+full,1020,Unknown,42,338,4,5579
+crop,0,CD20+ B cells,661,0,0,0
+crop,0,Other CD45+ leukocytes,0,775,0,0
+crop,0,E-cadherin+ epithelium,0,0,21,0
+crop,0,Unknown,0,0,0,183
+crop,1001,CD20+ B cells,402,258,1,0
+crop,1001,Other CD45+ leukocytes,19,719,0,37
+crop,1001,E-cadherin+ epithelium,0,1,19,1
+crop,1001,Unknown,0,10,0,173
+crop,1002,CD20+ B cells,388,272,0,1
+crop,1002,Other CD45+ leukocytes,29,712,0,34
+crop,1002,E-cadherin+ epithelium,0,1,19,1
+crop,1002,Unknown,1,10,0,172
+crop,1003,CD20+ B cells,391,270,0,0
+crop,1003,Other CD45+ leukocytes,20,715,0,40
+crop,1003,E-cadherin+ epithelium,0,1,19,1
+crop,1003,Unknown,0,10,0,173
+crop,1004,CD20+ B cells,391,270,0,0
+crop,1004,Other CD45+ leukocytes,23,721,0,31
+crop,1004,E-cadherin+ epithelium,1,0,19,1
+crop,1004,Unknown,1,9,0,173
+crop,1005,CD20+ B cells,413,248,0,0
+crop,1005,Other CD45+ leukocytes,20,721,0,34
+crop,1005,E-cadherin+ epithelium,0,1,19,1
+crop,1005,Unknown,0,7,0,176
+crop,1006,CD20+ B cells,403,258,0,0
+crop,1006,Other CD45+ leukocytes,28,695,0,52
+crop,1006,E-cadherin+ epithelium,1,0,19,1
+crop,1006,Unknown,0,9,0,174
+crop,1007,CD20+ B cells,395,266,0,0
+crop,1007,Other CD45+ leukocytes,32,712,0,31
+crop,1007,E-cadherin+ epithelium,1,0,19,1
+crop,1007,Unknown,0,10,0,173
+crop,1008,CD20+ B cells,397,264,0,0
+crop,1008,Other CD45+ leukocytes,23,722,0,30
+crop,1008,E-cadherin+ epithelium,0,1,19,1
+crop,1008,Unknown,0,9,0,174
+crop,1009,CD20+ B cells,375,283,1,2
+crop,1009,Other CD45+ leukocytes,24,724,0,27
+crop,1009,E-cadherin+ epithelium,0,1,19,1
+crop,1009,Unknown,1,6,0,176
+crop,1010,CD20+ B cells,391,269,1,0
+crop,1010,Other CD45+ leukocytes,28,708,0,39
+crop,1010,E-cadherin+ epithelium,0,1,19,1
+crop,1010,Unknown,0,9,0,174
+crop,1011,CD20+ B cells,383,277,1,0
+crop,1011,Other CD45+ leukocytes,22,725,0,28
+crop,1011,E-cadherin+ epithelium,0,1,19,1
+crop,1011,Unknown,0,9,0,174
+crop,1012,CD20+ B cells,415,246,0,0
+crop,1012,Other CD45+ leukocytes,19,724,0,32
+crop,1012,E-cadherin+ epithelium,0,1,19,1
+crop,1012,Unknown,1,9,0,173
+crop,1013,CD20+ B cells,417,243,1,0
+crop,1013,Other CD45+ leukocytes,20,715,0,40
+crop,1013,E-cadherin+ epithelium,0,1,19,1
+crop,1013,Unknown,1,9,0,173
+crop,1014,CD20+ B cells,406,255,0,0
+crop,1014,Other CD45+ leukocytes,24,719,0,32
+crop,1014,E-cadherin+ epithelium,1,0,19,1
+crop,1014,Unknown,1,6,1,175
+crop,1015,CD20+ B cells,405,255,0,1
+crop,1015,Other CD45+ leukocytes,24,714,0,37
+crop,1015,E-cadherin+ epithelium,0,1,19,1
+crop,1015,Unknown,0,9,1,173
+crop,1016,CD20+ B cells,402,258,0,1
+crop,1016,Other CD45+ leukocytes,24,720,0,31
+crop,1016,E-cadherin+ epithelium,0,1,19,1
+crop,1016,Unknown,1,6,0,176
+crop,1017,CD20+ B cells,394,267,0,0
+crop,1017,Other CD45+ leukocytes,26,715,0,34
+crop,1017,E-cadherin+ epithelium,1,0,19,1
+crop,1017,Unknown,0,11,0,172
+crop,1018,CD20+ B cells,412,248,0,1
+crop,1018,Other CD45+ leukocytes,19,718,0,38
+crop,1018,E-cadherin+ epithelium,0,1,19,1
+crop,1018,Unknown,0,9,0,174
+crop,1019,CD20+ B cells,406,255,0,0
+crop,1019,Other CD45+ leukocytes,23,713,0,39
+crop,1019,E-cadherin+ epithelium,1,0,19,1
+crop,1019,Unknown,0,10,0,173
+crop,1020,CD20+ B cells,385,276,0,0
+crop,1020,Other CD45+ leukocytes,20,726,1,28
+crop,1020,E-cadherin+ epithelium,0,1,19,1
+crop,1020,Unknown,1,7,0,175
+swap,0,CD20+ B cells,477,0,0,0
+swap,0,Other CD45+ leukocytes,0,662,0,0
+swap,0,E-cadherin+ epithelium,0,0,18,0
+swap,0,Unknown,0,0,0,126
+swap,1001,CD20+ B cells,254,223,0,0
+swap,1001,Other CD45+ leukocytes,24,614,0,24
+swap,1001,E-cadherin+ epithelium,0,1,17,0
+swap,1001,Unknown,0,2,0,124
+swap,1002,CD20+ B cells,261,216,0,0
+swap,1002,Other CD45+ leukocytes,20,626,0,16
+swap,1002,E-cadherin+ epithelium,0,1,17,0
+swap,1002,Unknown,0,3,1,122
+swap,1003,CD20+ B cells,252,224,1,0
+swap,1003,Other CD45+ leukocytes,21,624,0,17
+swap,1003,E-cadherin+ epithelium,0,1,17,0
+swap,1003,Unknown,0,1,0,125
+swap,1004,CD20+ B cells,255,222,0,0
+swap,1004,Other CD45+ leukocytes,24,625,0,13
+swap,1004,E-cadherin+ epithelium,0,1,17,0
+swap,1004,Unknown,0,3,0,123
+swap,1005,CD20+ B cells,254,223,0,0
+swap,1005,Other CD45+ leukocytes,27,614,0,21
+swap,1005,E-cadherin+ epithelium,0,1,17,0
+swap,1005,Unknown,0,3,0,123
+swap,1006,CD20+ B cells,256,221,0,0
+swap,1006,Other CD45+ leukocytes,17,615,0,30
+swap,1006,E-cadherin+ epithelium,0,0,18,0
+swap,1006,Unknown,0,2,1,123
+swap,1007,CD20+ B cells,249,228,0,0
+swap,1007,Other CD45+ leukocytes,11,634,0,17
+swap,1007,E-cadherin+ epithelium,0,1,17,0
+swap,1007,Unknown,0,3,0,123
+swap,1008,CD20+ B cells,240,237,0,0
+swap,1008,Other CD45+ leukocytes,27,620,0,15
+swap,1008,E-cadherin+ epithelium,0,1,17,0
+swap,1008,Unknown,0,3,0,123
+swap,1009,CD20+ B cells,248,228,1,0
+swap,1009,Other CD45+ leukocytes,23,624,0,15
+swap,1009,E-cadherin+ epithelium,0,1,17,0
+swap,1009,Unknown,0,3,0,123
+swap,1010,CD20+ B cells,247,230,0,0
+swap,1010,Other CD45+ leukocytes,20,619,0,23
+swap,1010,E-cadherin+ epithelium,0,1,17,0
+swap,1010,Unknown,0,3,0,123
+swap,1011,CD20+ B cells,265,212,0,0
+swap,1011,Other CD45+ leukocytes,22,617,0,23
+swap,1011,E-cadherin+ epithelium,0,1,17,0
+swap,1011,Unknown,0,2,0,124
+swap,1012,CD20+ B cells,252,224,1,0
+swap,1012,Other CD45+ leukocytes,22,621,0,19
+swap,1012,E-cadherin+ epithelium,0,1,17,0
+swap,1012,Unknown,0,3,0,123
+swap,1013,CD20+ B cells,264,213,0,0
+swap,1013,Other CD45+ leukocytes,24,612,0,26
+swap,1013,E-cadherin+ epithelium,0,1,17,0
+swap,1013,Unknown,0,3,0,123
+swap,1014,CD20+ B cells,256,220,0,1
+swap,1014,Other CD45+ leukocytes,23,617,0,22
+swap,1014,E-cadherin+ epithelium,0,1,17,0
+swap,1014,Unknown,0,3,0,123
+swap,1015,CD20+ B cells,264,213,0,0
+swap,1015,Other CD45+ leukocytes,28,614,0,20
+swap,1015,E-cadherin+ epithelium,0,1,17,0
+swap,1015,Unknown,0,3,0,123
+swap,1016,CD20+ B cells,249,226,1,1
+swap,1016,Other CD45+ leukocytes,17,630,0,15
+swap,1016,E-cadherin+ epithelium,0,1,17,0
+swap,1016,Unknown,0,2,0,124
+swap,1017,CD20+ B cells,261,216,0,0
+swap,1017,Other CD45+ leukocytes,23,623,0,16
+swap,1017,E-cadherin+ epithelium,0,1,17,0
+swap,1017,Unknown,0,2,0,124
+swap,1018,CD20+ B cells,272,204,1,0
+swap,1018,Other CD45+ leukocytes,20,620,0,22
+swap,1018,E-cadherin+ epithelium,0,0,18,0
+swap,1018,Unknown,0,3,0,123
+swap,1019,CD20+ B cells,265,211,0,1
+swap,1019,Other CD45+ leukocytes,20,624,0,18
+swap,1019,E-cadherin+ epithelium,0,1,17,0
+swap,1019,Unknown,0,2,1,123
+swap,1020,CD20+ B cells,259,216,2,0
+swap,1020,Other CD45+ leukocytes,25,609,0,28
+swap,1020,E-cadherin+ epithelium,0,1,17,0
+swap,1020,Unknown,0,3,0,123

@@ -1,0 +1,30 @@
+original,B,Epithelium,Leukocyte,Unknown
+B cells,8597,152,2326,1968
+CD11b+ monocytes,41,57,138,579
+CD11b+CD68+ macrophages,31,173,709,587
+CD11c+ DCs,21,5,60,314
+CD163+ macrophages,8,2,2,26
+CD3+ T cells,20,0,166,3
+CD4+ T cells,587,21,1193,502
+CD4+ T cells CD45RO+,1734,1133,6846,6948
+CD4+ T cells GATA3+,2,0,50,15
+CD68+ macrophages,51,189,639,1229
+CD68+ macrophages GzmB+,4,8,54,117
+CD68+CD163+ macrophages,1798,2078,12258,23462
+CD8+ T cells,1605,665,10798,3607
+NK cells,1,3,51,268
+Tregs,99,126,1107,1459
+adipocytes,115,110,257,1329
+dirt,163,1027,717,5450
+granulocytes,641,2611,5522,13370
+immune cells,86,59,975,2007
+immune cells / vasculature,474,137,774,768
+lymphatics,36,18,48,226
+nerves,19,46,96,498
+plasma cells,283,200,3730,4297
+smooth muscle,882,1611,3872,21452
+stroma,599,1037,4663,13840
+tumor cells,333,19668,2196,25405
+tumor cells / immune cells,35,153,71,1538
+undefined,214,1042,1716,3552
+vasculature,307,714,1761,8943

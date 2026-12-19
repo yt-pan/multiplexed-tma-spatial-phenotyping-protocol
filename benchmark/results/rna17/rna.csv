@@ -1,0 +1,17 @@
+core,phenotype,n,B_RNA,T_myeloid_RNA,Epithelial_RNA
+core01,CD20+ B cells,3532,306,1134,1549
+core01,E-cadherin+ epithelium,2492,71,392,2241
+core01,Other CD45+ leukocytes,946,26,485,90
+core01,Unknown,1313,21,229,220
+core02,CD20+ B cells,2715,48,427,230
+core02,E-cadherin+ epithelium,2271,21,186,522
+core02,Other CD45+ leukocytes,24,0,8,1
+core02,Unknown,573,6,76,36
+core03,CD20+ B cells,11045,9730,3445,486
+core03,E-cadherin+ epithelium,917,338,165,151
+core03,Other CD45+ leukocytes,6255,1903,4501,164
+core03,Unknown,7193,3398,3892,321
+core04,CD20+ B cells,4615,80,157,107
+core04,E-cadherin+ epithelium,1364,59,71,70
+core04,Other CD45+ leukocytes,18,0,0,0
+core04,Unknown,730,12,18,18

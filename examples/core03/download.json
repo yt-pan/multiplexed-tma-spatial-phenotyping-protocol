@@ -1,0 +1,13 @@
+{
+  "url": "https://zenodo.org/records/21713660/files/COMET_ome_tiff.zip?download=1",
+  "doi": "10.5281/zenodo.21713660",
+  "version": "v1",
+  "license": "CC BY 4.0",
+  "archive_bytes": 1543161923,
+  "archive_md5_reported": "fa68e63f269005e8d8d7e6c6d8fde44a",
+  "member": "COMET_ome_tiff/core03_comet.ome.tif",
+  "member_bytes": 365840753,
+  "zip_crc32": "48e3cf3d",
+  "sha256": "2f3820a9d97a46c93615968ad2285a84e831090396c4e9d8a62e6db5e7a0b4ee",
+  "transported_zip_member_bytes": 365088527
+}
