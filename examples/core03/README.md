@@ -40,8 +40,8 @@ Use b1.json, data/input/metadata/channel_metadata.csv and data/input/celesta/cel
 |---|---|---|
 | 1 | 01_input | Calibrated input. Only B1 requires whole-slide extraction. |
 | 2 | 02_tissue, 02_qc | Initial, excluded and retained regions in the NPZ. Use tissue_fraction_of_image for image coverage. |
-| 3 | 03_cellsam | Count positive IDs. Check the tile CSV and overlay. Nonconsecutive IDs are valid. |
-| 4 | 04_qc | Mask summary, overlays and per-label geometry under geometry/. Reference-based scores are calculated separately under benchmark. |
+| 3 | 03_benchmark | Optional multi-method benchmark. The manifest records selected inputs, methods, versions, checkpoint hashes and metric status. |
+| 4 | 04_cells, 04_qc | Final selected mask under the method folder, followed by mask summary, overlays and per-label geometry. A complete Step 3 result is reused and a partial result is completed. |
 | 5 | 05_merged, 05_qc | Original channels followed by tissue mask, tissue outline, instance mask and instance outline. Check label dtype and metadata. |
 | 6 | Optional | No calibrated pairs for either source. See the paired control in tests/regression.py. |
 | 7 | 07_features | singlecell_top_50_mean.csv before filtering. |
@@ -54,7 +54,7 @@ The runner checks original intensities, label pixels, dimensions, channel names,
 
 ## Input safeguards
 
-Step 4 writes geometry/<method>/<relative mask path>.csv. The replay verifies Step 4 IDs and coordinates against retained rows and writes retained_geometry.csv. Each row flags disconnected components and rounded centroids outside the original label. These are review flags only. No cell is deleted. All columns are defined in [the extended guide](../../benchmark/EXTENDED.md).
+Step 4 writes geometry/<method>/<relative mask path>.csv. The replay verifies Step 4 IDs and coordinates against retained rows and writes retained_geometry.csv. Each row flags disconnected components and rounded centroids outside the original label. These are review flags only. No cell is deleted. All columns are defined in [the extended guide](../../benchmark/EXTENDED.md). See [the segmentation benchmark guide](../../docs/SEGMENTATION_BENCHMARK.md) for selecting methods and reference-free evaluation.
 
 Pass only augmented TIFFs to Step 7. The program no longer skips images by name. Every selected TIFF needs a cell_mask channel. Review step07_feature_manifest.csv before using the output. Step 9 requires slide_id and core_id on every row, with a single complete pair. Supply real provenance from the acquisition or measurement table. Do not infer groups from underscores in composite identifiers. Use a new directory after a failed run.
 

@@ -52,3 +52,8 @@ The new Step 9 option is opt-in. The default preserves raw values. The Core03 an
 * The 32-slide tissue test is brightfield, and a second example is rendered HHGM. Five DAPI images support only a downsampling check. Never equate prediction consistency, fluorescence focus discrimination, tissue Dice and artifact detection.
 
 The same workstation was used for all replays. GPU results and mixture assignments can depend on software and hardware. Preserve the input axes, marker order, numerical units, mask settings, seeds, weights and runtime versions before comparing a new installation. The comparison code retains unknown calls and reports missed annotations. The design note records the panel correction and the post hoc slide-coordinate audit.
+
+
+## rc.5 scope
+
+Step 3 now provides an optional multi-method cell-segmentation benchmark. It supports deterministic subsets or full input, records package and checkpoint identities, computes instance metrics when ground truth is supplied, and can call the retained CellSegmentationEvaluator adapter. Step 4 reuses complete matching Step 3 masks and computes only missing inputs for a partial benchmark. The audited Core03 crop replay with the default CellSAM path remains exactly equal to the retained tissue map, instance map and six reference tables.

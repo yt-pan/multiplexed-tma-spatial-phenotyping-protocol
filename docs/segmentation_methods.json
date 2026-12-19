@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "description": "The method identities and execution records used by the optional Step 3 benchmark.",
+  "methods": {
+    "cellsam": {
+      "display_name": "CellSAM",
+      "backend": "cellsam",
+      "environment": "cellsam",
+      "package": "cellSAM==0.0.dev1",
+      "source_commit": "b7ece01ca2a3b6110dc459ce28605fc3b84a3d1d",
+      "checkpoint": "cellsam_base_v1.1.pt",
+      "checkpoint_sha256": "fc09b0c4ed0351fd9e61c0e12f465fd3053ea381080f1eda601984011758cce4",
+      "citation": "Marks et al., Nature Methods 22, 2585-2593 (2025)",
+      "status": "tested_in_rc5"
+    },
+    "cellpose_sam": {
+      "display_name": "Cellpose-SAM",
+      "backend": "cellpose_sam",
+      "environment": "cellpose",
+      "package": "cellpose==4.0.2",
+      "checkpoint": "cpsam",
+      "checkpoint_sha256": "e1440429eb384f95afe32bcba6510f90d518eaedc917ede549bed6804004abe2",
+      "citation": "Pachitariu et al., bioRxiv 2025.04.28.651001",
+      "status": "tested_in_rc5"
+    },
+    "stardist": {
+      "display_name": "StarDist",
+      "backend": "stardist",
+      "environment": "stardist",
+      "package": "stardist==0.9.1",
+      "checkpoint": "2D_versatile_fluo",
+      "checkpoint_sha256": "42202bd269c8106782316f1a2c75afbf3f5ffa65e525c2e155ee0ced3a95da349",
+      "thresholds_sha256": "5cd6aac6e923f8659b63a9e297485920d45a59dad35371ddb8b6ae4be398d805",
+      "citation": "Schmidt et al., MICCAI 2018, Cell Detection with Star-convex Polygons",
+      "status": "historical_method_and_local_environment"
+    },
+    "mediar": {
+      "display_name": "MEDIAR",
+      "backend": "mediar",
+      "environment": "mediar-napari",
+      "package": "mediar==0.0.1",
+      "checkpoint": "main_model.pth + sub_model.pth",
+      "checkpoint_sha256": {
+        "main_model.pth": "0543d61542e5da206ba4f028e7863900493df890a7a44a1e0d5af98cfb401b50",
+        "sub_model.pth": "5dece9d89973e11519e01ef442e19f5880dcb04bc98eb5f316a9c908f5b3bf76"
+      },
+      "source_path_recorded_locally": "local MEDIAR source tree retained during development",
+      "citation": "Lee et al., PMLR 212, 1-16 (2023)",
+      "status": "historical_method_and_local_environment"
+    },
+    "mesmer": {
+      "display_name": "Mesmer",
+      "backend": "mesmer",
+      "environment": "deepcell",
+      "package": "DeepCell==0.12.10",
+      "checkpoint": "Mesmer application weights downloaded by DeepCell",
+      "checkpoint_sha256": null,
+      "citation": "Greenwald et al., Nature Biotechnology 40, 1847-1856 (2022)",
+      "status": "optional_backend"
+    },
+    "instanseg": {
+      "display_name": "InstanSeg",
+      "backend": "instanseg",
+      "environment": "user_supplied",
+      "package": "InstanSeg environment retained locally, model package version 0.1.1",
+      "checkpoint": "fluorescence_nuclei_and_cells/0.1.1/instanseg.pt",
+      "checkpoint_sha256": "636833d26b5afcc03bde1357b3e669cf015e91dd1edda863aa51c19eee986562",
+      "citation": "InstanSeg software and model documentation",
+      "status": "optional_backend"
+    },
+    "cellotype": {
+      "display_name": "CelloType",
+      "backend": "command",
+      "environment": "user_supplied",
+      "package": "record the installed CelloType distribution before running",
+      "checkpoint": "record the CelloType checkpoint path before running",
+      "checkpoint_sha256": null,
+      "citation": "Pang et al., Nature Methods 22, 348-357 (2025)",
+      "status": "external_command_backend"
+    },
+    "watershed": {
+      "display_name": "Seeded watershed",
+      "backend": "watershed",
+      "environment": "image",
+      "package": "scikit-image version recorded by the image inventory",
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "citation": "Protocol baseline using scikit-image watershed",
+      "status": "tested_in_rc5"
+    }
+  },
+  "historical_note": "The archive records package versions for the environments that were retained. A missing checkpoint hash is explicit and causes the run manifest to record the supplied path and observed hash when a user provides one. It must not be replaced by an inferred value."
+}

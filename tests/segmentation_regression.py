@@ -1,0 +1,101 @@
+"""Fast tests for the optional Step 3 and Step 4 segmentation orchestration."""
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+import importlib.util
+
+import numpy as np
+import tifffile
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT_ROOT = ROOT / "scripts" / "step03_cell_segmentation" / "scripts"
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+methods = load("segmentation_methods", SCRIPT_ROOT / "segmentation_methods.py")
+
+
+class SegmentationChecks(unittest.TestCase):
+    def test_method_aliases_and_registry(self):
+        self.assertEqual(methods.resolve_methods("instansag"), ["instanseg"])
+        self.assertEqual(methods.resolve_methods("cellpose"), ["cellpose_sam"])
+        self.assertEqual(methods.resolve_methods("all"), list(methods.DEFAULT_METHODS))
+        registry = methods.load_registry()["methods"]
+        for name in ["mediar", "stardist", "mesmer", "instanseg", "cellotype"]:
+            self.assertIn(name, registry)
+            self.assertTrue(registry[name]["package"])
+            self.assertIn("checkpoint", registry[name])
+
+    def test_instance_metrics(self):
+        ref = np.zeros((12, 12), dtype=np.uint32)
+        pred = np.zeros_like(ref)
+        ref[1:5, 1:5] = 8
+        ref[7:10, 7:10] = 9
+        pred[1:5, 1:5] = 3
+        pred[7:10, 7:9] = 4
+        got = methods.instance_metrics(ref, pred)
+        self.assertEqual(got["tp"], 2)
+        self.assertEqual(got["fn"], 0)
+        self.assertEqual(got["fp"], 0)
+        self.assertGreater(got["f1"], 0.99)
+        self.assertLess(got["iou"], 1.0)
+
+    def test_mask_stats_and_validation(self):
+        mask = np.zeros((5, 6), dtype=np.uint32)
+        mask[1:3, 1:4] = 9
+        self.assertEqual(methods.mask_stats(mask)["cell_count"], 1)
+        np.testing.assert_array_equal(methods.validate_mask(mask, mask.shape), mask)
+        with self.assertRaises(ValueError):
+            methods.validate_mask(np.ones((3, 4), dtype=np.uint32), mask.shape)
+
+    def test_channel_axis_is_taken_from_tiff_series(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "cyx.ome.tiff"
+            expected = np.arange(3 * 8 * 9, dtype=np.uint16).reshape(3, 8, 9)
+            tifffile.imwrite(path, expected, ome=True, metadata={"axes": "CYX"})
+            nuclear, support, channels = methods.load_image(path, 0, 2)
+            np.testing.assert_array_equal(nuclear, expected[0])
+            np.testing.assert_array_equal(support, expected[2])
+            np.testing.assert_array_equal(channels, expected)
+
+    def test_provenance_file_is_valid_json(self):
+        data = json.loads((ROOT / "docs" / "segmentation_methods.json").read_text(encoding="utf-8"))
+        self.assertEqual(data["schema_version"], 1)
+        self.assertEqual(data["methods"]["cellsam"]["checkpoint_sha256"],
+                         "fc09b0c4ed0351fd9e61c0e12f465fd3053ea381080f1eda601984011758cce4")
+
+    def test_partial_benchmark_then_final_completion(self):
+        import subprocess, sys
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            inp, gt, bench, final = (root / x for x in ["input", "gt", "bench", "final"])
+            inp.mkdir(); gt.mkdir()
+            for i in range(3):
+                y, x = np.ogrid[:64, :64]
+                image = np.stack([((y - 20) ** 2 + (x - 20) ** 2 < 10 ** 2) * 50000,
+                                  ((y - 20) ** 2 + (x - 20) ** 2 < 14 ** 2) * 40000]).astype(np.uint16)
+                reference = (((y - 20) ** 2 + (x - 20) ** 2 < 10 ** 2) * 3).astype(np.uint32)
+                tifffile.imwrite(inp / f"f{i}.tiff", image, metadata={"axes": "CYX"})
+                tifffile.imwrite(gt / f"f{i}.tiff", reference)
+            runner = SCRIPT_ROOT / "run_segmentation_benchmark.py"
+            subprocess.run([sys.executable, str(runner), "--input-dir", str(inp), "--output-dir", str(bench),
+                            "--methods", "watershed", "--sample-size", "1", "--seed", "17",
+                            "--ground-truth-dir", str(gt), "--metrics", "ground_truth"], check=True)
+            subprocess.run([sys.executable, str(runner), "--mode", "final", "--input-dir", str(inp), "--output-dir", str(final),
+                            "--final-method", "watershed", "--reuse-from", str(bench), "--metrics", "none"], check=True)
+            manifest = (final / "segmentation_manifest.csv").read_text(encoding="utf-8")
+            self.assertEqual(sum("reused_from_step03" in line for line in manifest.splitlines()), 1)
+            summary = json.loads((final / "step03_or_step04_summary.json").read_text(encoding="utf-8"))
+            self.assertEqual(summary["ok"], 3)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

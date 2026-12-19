@@ -18,7 +18,7 @@ for k,v in expected.items():
 print("Counts, class distribution, image shape and label verification agree.")
 if summary["mode"]=="crop":
     ref_mask=tif.imread(ref/"instances.tiff")
-    mask=tif.imread(next((d/"03_cellsam").rglob("*_cellsam_mask.tiff")))
+    mask=tif.imread(next((d/"04_cells/cellsam").rglob("*_cellsam_cell_mask.tiff")))
     if mask.dtype!=ref_mask.dtype or not np.array_equal(mask,ref_mask):
         raise ValueError("CellSAM label maps differ")
     with np.load(ref/"mask_stages.npz") as u,np.load(next((d/"02_qc").glob("*.npz"))) as v:

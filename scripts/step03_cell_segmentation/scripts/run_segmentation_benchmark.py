@@ -1,0 +1,299 @@
+"""Optional Step 3 benchmark and Step 4 final cell segmentation planner.
+
+Step 3 can process a deterministic subset or every input with any selected methods.
+Step 4 can reuse complete Step 3 masks and only compute the missing remainder.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import tifffile
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from segmentation_methods import (  # noqa: E402
+    DEFAULT_METHODS, command_backend, copy_mask, file_sha256_or_none, instance_metrics,
+    load_image, load_registry, mask_stats, python_for, resolve_methods, sha256, write_csv,
+)
+
+
+def parse_key_values(values: list[str] | None) -> dict[str, str]:
+    result = {}
+    for value in values or []:
+        if "=" not in value:
+            raise ValueError(f"Expected method=value, found {value}")
+        key, val = value.split("=", 1)
+        result[key.casefold()] = val
+    return result
+
+
+def discover(root: Path, pattern: str) -> list[Path]:
+    files = []
+    for path in sorted(root.rglob(pattern)):
+        if not path.is_file() or path.name.endswith(("_mask.tiff", "_mask.tif", "_cellsam_mask.tiff", "_cell_mask.tiff")):
+            continue
+        files.append(path)
+    if not files:
+        raise ValueError(f"No input TIFF files found under {root} with {pattern}")
+    return files
+
+
+def choose(files: list[Path], sample_size: int | None, sample_fraction: float | None, seed: int) -> tuple[list[Path], str]:
+    if sample_size is None and sample_fraction is None:
+        return files, "full"
+    if sample_size is not None and sample_fraction is not None:
+        raise ValueError("Choose --sample-size or --sample-fraction, not both")
+    n = sample_size if sample_size is not None else max(1, int(round(len(files) * sample_fraction)))
+    if n < 1 or n > len(files):
+        raise ValueError(f"Sample size {n} is outside 1..{len(files)}")
+    rng = np.random.default_rng(seed)
+    selected = sorted(rng.choice(files, size=n, replace=False).tolist())
+    return selected, "partial" if n < len(files) else "full"
+
+
+def find_matching(root: Path | None, source: Path, input_root: Path) -> Path | None:
+    if root is None:
+        return None
+    rel = source.relative_to(input_root)
+    candidates = [root / rel, root / rel.with_suffix(".tif"), root / rel.with_suffix(".tiff")]
+    stem = source.stem
+    candidates.extend(root.rglob(f"{stem}*.tif*"))
+    for path in candidates:
+        if path.exists() and path.is_file():
+            return path
+    return None
+
+
+def method_output(root: Path, method: str, source: Path, input_root: Path, suffix: str = "_mask.tiff") -> Path:
+    rel = source.relative_to(input_root)
+    return root / method / rel.parent / f"{source.stem}_{method}{suffix}"
+
+
+def load_existing_manifest(path: Path) -> dict[tuple[str, str], dict]:
+    if not path.exists():
+        return {}
+    import csv
+    with path.open(encoding="utf-8", newline="") as handle:
+        return {(row.get("method", ""), row.get("relative_path", "")): row for row in csv.DictReader(handle)}
+
+
+def run_builtin(method: str, source: Path, target: Path, args, method_python: dict[str, str], method_checkpoints: dict[str, str], registry: dict) -> dict:
+    python = python_for(method, method_python)
+    worker = HERE / "segmentation_method_worker.py"
+    model_name = args.model_name
+    if method == "stardist":
+        model_name = args.stardist_model_name
+    elif method == "instanseg":
+        model_name = args.instanseg_model_name
+    checkpoint = method_checkpoints.get(method)
+    if method == "cellsam" and not checkpoint:
+        checkpoint = args.checkpoint
+    command = [python, str(worker), "--method", method, "--input", str(source), "--output", str(target),
+               "--nuclear-index", str(args.nuclear_index), "--support-index", str(args.support_index),
+               "--device", args.device, "--pixel-size", str(args.pixel_size), "--model-name", model_name]
+    if checkpoint:
+        command.extend(["--checkpoint", checkpoint])
+    if args.mediar_root:
+        command.extend(["--mediar-root", str(args.mediar_root)])
+    if args.input_has_tissue_mask:
+        command.extend(["--input-has-tissue-mask", "--tissue-mask-index", str(args.tissue_mask_index),
+                        "--tissue-bbox-padding", str(args.tissue_bbox_padding), "--min-tissue-pixels", str(args.min_tissue_pixels)])
+    started = time.perf_counter()
+    result = subprocess.run(command, capture_output=True, text=True)
+    if result.returncode:
+        raise RuntimeError(f"{method} failed for {source.name} using {python}: {result.stderr[-2000:]}")
+    if not target.exists():
+        raise RuntimeError(f"{method} returned successfully without creating {target}")
+    return {"seconds": round(time.perf_counter() - started, 3), "python": python, "stdout_tail": result.stdout[-500:]}
+
+
+def run_one(method: str, source: Path, target: Path, args, method_python: dict[str, str], method_checkpoints: dict[str, str], method_commands: dict[str, str], precomputed: dict[str, str], registry: dict) -> dict:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if method in precomputed:
+        source_mask = Path(precomputed[method]) / source.relative_to(args.input_dir)
+        if not source_mask.exists():
+            matches = list(Path(precomputed[method]).rglob(f"{source.stem}*.tif*"))
+            if not matches:
+                raise FileNotFoundError(f"No precomputed {method} mask for {source}")
+            source_mask = matches[0]
+        copy_mask(source_mask, target)
+        return {"backend_status": "precomputed", "source_mask": str(source_mask)}
+    if method in method_commands:
+        command_backend(method_commands[method], source, target, method)
+        return {"backend_status": "external_command"}
+    if registry[method]["backend"] == "command":
+        raise RuntimeError(f"{method} requires --method-command {method}=... or --precomputed {method}=...")
+    return {"backend_status": "built_in", **run_builtin(method, source, target, args, method_python, method_checkpoints, registry)}
+
+
+def run_cse(source: Path, mask: Path, nucleus: Path | None, args, output: Path) -> dict:
+    if not args.evaluator_python:
+        raise RuntimeError("Reference-free metrics require --evaluator-python pointing to CellSegmentationEvaluator")
+    worker = HERE / "cellsegmentationevaluator_worker.py"
+    command = [args.evaluator_python, str(worker), "--image", str(source), "--cell-mask", str(mask), "--output", str(output),
+               "--pixel-size", str(args.pixel_size)]
+    if nucleus:
+        command.extend(["--nucleus-mask", str(nucleus)])
+    result = subprocess.run(command, capture_output=True, text=True)
+    if result.returncode:
+        raise RuntimeError(f"CellSegmentationEvaluator failed for {source.name}: {result.stderr[-2000:]}")
+    return json.loads(output.read_text(encoding="utf-8"))
+
+
+def load_gt(path: Path) -> np.ndarray:
+    arr = np.squeeze(tifffile.imread(path))
+    if arr.ndim != 2 or arr.dtype.kind not in "iu":
+        raise ValueError(f"Ground truth must be a 2-D integer label image: {path}")
+    return arr
+
+
+def flatten_metrics(value: dict, prefix: str = "") -> dict:
+    flat = {}
+    for key, item in value.items():
+        name = f"{prefix}.{key}" if prefix else str(key)
+        if isinstance(item, dict):
+            flat.update(flatten_metrics(item, name))
+        elif isinstance(item, (str, int, float, bool)) or item is None:
+            flat[name] = item
+    return flat
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.ArgumentDefaultsHelpFormatter)
+    p.add_argument("--mode", choices=["benchmark", "final"], default="benchmark")
+    p.add_argument("--input-dir", type=Path, required=True)
+    p.add_argument("--output-dir", type=Path, required=True)
+    p.add_argument("--methods", default="all", help="Comma-separated method IDs or all")
+    p.add_argument("--final-method", help="One method used for final Step 4 masks")
+    p.add_argument("--reuse-from", type=Path, help="Step 3 output to reuse in final mode")
+    p.add_argument("--ground-truth-dir", type=Path)
+    p.add_argument("--metrics", choices=["auto", "ground_truth", "cse", "internal", "both", "none"], default="auto")
+    p.add_argument("--evaluator-python", help="Python interpreter containing CellSegmentationEvaluator")
+    p.add_argument("--nucleus-mask-dir", type=Path, help="Optional matching nucleus label masks for CellSegmentationEvaluator")
+    p.add_argument("--sample-size", type=int)
+    p.add_argument("--sample-fraction", type=float)
+    p.add_argument("--seed", type=int, default=17)
+    p.add_argument("--file-pattern", default="*.tif*")
+    p.add_argument("--nuclear-index", type=int, default=0)
+    p.add_argument("--support-index", type=int, default=1)
+    p.add_argument("--device", default="cpu")
+    p.add_argument("--pixel-size", type=float, default=0.28)
+    p.add_argument("--model-name", default="2D_versatile_fluo")
+    p.add_argument("--stardist-model-name", default="2D_versatile_fluo")
+    p.add_argument("--instanseg-model-name", default="fluorescence_nuclei_and_cells")
+    p.add_argument("--checkpoint")
+    p.add_argument("--mediar-root", type=Path)
+    p.add_argument("--input-has-tissue-mask", action="store_true")
+    p.add_argument("--tissue-mask-index", type=int, default=-1)
+    p.add_argument("--tissue-bbox-padding", type=int, default=64)
+    p.add_argument("--min-tissue-pixels", type=int, default=100)
+    p.add_argument("--method-python", action="append")
+    p.add_argument("--method-checkpoint", action="append")
+    p.add_argument("--method-command", action="append")
+    p.add_argument("--precomputed", action="append", help="method=directory of already generated masks")
+    p.add_argument("--overwrite", action="store_true")
+    p.add_argument("--continue-on-error", action="store_true", help="Record unavailable methods and continue the screen")
+    args = p.parse_args()
+    args.input_dir = args.input_dir.resolve(); args.output_dir = args.output_dir.resolve()
+    if not args.input_dir.is_dir():
+        raise ValueError(f"Input directory does not exist: {args.input_dir}")
+    if args.output_dir.exists() and any(args.output_dir.iterdir()) and not args.overwrite:
+        raise ValueError(f"Output directory is nonempty. Use a new directory or pass --overwrite: {args.output_dir}")
+    registry = load_registry()["methods"]
+    methods = resolve_methods(args.final_method if args.mode == "final" and args.final_method else args.methods)
+    if args.mode == "final" and len(methods) != 1:
+        raise ValueError("Final mode requires exactly one --final-method")
+    if args.metrics == "ground_truth" and not args.ground_truth_dir:
+        raise ValueError("--metrics ground_truth requires --ground-truth-dir")
+    if args.metrics in {"cse", "both"} and not args.evaluator_python:
+        raise ValueError(f"--metrics {args.metrics} requires --evaluator-python")
+    method_python = parse_key_values(args.method_python)
+    method_checkpoints = parse_key_values(args.method_checkpoint)
+    method_commands = parse_key_values(args.method_command)
+    precomputed = parse_key_values(args.precomputed)
+    source_files = discover(args.input_dir, args.file_pattern)
+    selected, coverage = choose(source_files, args.sample_size, args.sample_fraction, args.seed)
+    if args.mode == "final":
+        selected, coverage = source_files, "full"
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    manifest_path = args.output_dir / "segmentation_manifest.csv"
+    previous = load_existing_manifest(manifest_path)
+    rows, metric_rows = [], []
+    reuse_root = args.reuse_from.resolve() if args.reuse_from else None
+    reuse_manifest = load_existing_manifest(reuse_root / "segmentation_manifest.csv") if reuse_root else {}
+    for method in methods:
+        for source in selected:
+            rel = str(source.relative_to(args.input_dir))
+            output_path = method_output(args.output_dir, method, source, args.input_dir,
+                                        suffix="_cell_mask.tiff" if args.mode == "final" else "_mask.tiff")
+            source_hash = sha256(source)
+            reused = False
+            reused_from = None
+            if args.mode == "final" and reuse_root:
+                old = reuse_manifest.get((method, rel))
+                if old and old.get("source_sha256") == source_hash and old.get("status") == "ok" and Path(old.get("mask_path", "")).exists():
+                    copy_mask(Path(old["mask_path"]), output_path)
+                    reused = True; reused_from = old["mask_path"]
+            try:
+                if not reused:
+                    info = run_one(method, source, output_path, args, method_python, method_checkpoints, method_commands, precomputed, registry)
+                else:
+                    info = {"backend_status": "reused_from_step03", "reused_from": reused_from}
+                mask = np.squeeze(tifffile.imread(output_path))
+                if mask.ndim != 2:
+                    raise ValueError(f"Generated mask is not 2-D: {mask.shape}")
+                row = {"method": method, "relative_path": rel, "input_path": str(source), "mask_path": str(output_path),
+                       "source_sha256": source_hash, "mask_sha256": sha256(output_path), "coverage": coverage,
+                       "mode": args.mode, "status": "ok", "reused": reused, **mask_stats(mask), **info}
+                gt = find_matching(args.ground_truth_dir.resolve() if args.ground_truth_dir else None, source, args.input_dir)
+                try:
+                    if gt and args.metrics in {"auto", "ground_truth", "both"}:
+                        metrics = instance_metrics(load_gt(gt), mask)
+                        metric_rows.append({"method": method, "relative_path": rel, "metric_source": "ground_truth", "metric_status": "ok", **metrics})
+                    if args.metrics in {"cse", "both"} or (not gt and args.metrics == "auto"):
+                        nucleus = find_matching(args.nucleus_mask_dir.resolve() if args.nucleus_mask_dir else None, source, args.input_dir)
+                        cse_path = args.output_dir / "cse" / method / (source.stem + "_cse.json")
+                        cse = run_cse(source, output_path, nucleus, args, cse_path)
+                        metric_rows.append({"method": method, "relative_path": rel, "metric_source": "CellSegmentationEvaluator",
+                                            "metric_status": "ok", "nucleus_source": str(nucleus) if nucleus else "cell-mask fallback", **flatten_metrics(cse)})
+                except Exception as metric_exc:
+                    row["metric_status"] = "failed"
+                    row["metric_error"] = repr(metric_exc)
+                    metric_rows.append({"method": method, "relative_path": rel, "metric_source": "CellSegmentationEvaluator" if (args.metrics in {"cse", "both"} or not gt) else "ground_truth",
+                                        "metric_status": "failed", "error": repr(metric_exc)})
+                rows.append(row)
+            except Exception as exc:
+                rows.append({"method": method, "relative_path": rel, "input_path": str(source), "source_sha256": source_hash,
+                             "coverage": coverage, "mode": args.mode, "status": "failed", "error": repr(exc)})
+                if not args.continue_on_error:
+                    raise
+    write_csv(manifest_path, rows)
+    write_csv(args.output_dir / "metrics.csv", metric_rows)
+    provenance = {
+        "schema_version": 2, "mode": args.mode, "methods": methods, "coverage": coverage,
+        "source_count": len(source_files), "selected_count": len(selected), "seed": args.seed,
+        "metrics": args.metrics, "ground_truth_dir": str(args.ground_truth_dir.resolve()) if args.ground_truth_dir else None,
+        "registry": {method: registry[method] for method in methods},
+        "method_python": method_python, "method_checkpoints": method_checkpoints,
+        "method_checkpoint_sha256": {method: file_sha256_or_none(path) for method, path in method_checkpoints.items()},
+        "method_commands": method_commands,
+        "checkpoint_path": args.checkpoint, "checkpoint_sha256": file_sha256_or_none(args.checkpoint),
+    }
+    (args.output_dir / "segmentation_provenance.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
+    summary = {"mode": args.mode, "methods": methods, "rows": len(rows), "ok": sum(r.get("status") == "ok" for r in rows),
+               "failed": sum(r.get("status") == "failed" for r in rows), "metrics": len(metric_rows), "coverage": coverage}
+    (args.output_dir / "step03_or_step04_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(summary, indent=2))
+
+
+if __name__ == "__main__":
+    main()

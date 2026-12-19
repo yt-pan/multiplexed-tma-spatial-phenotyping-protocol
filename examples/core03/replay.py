@@ -89,7 +89,7 @@ def prepare(source, target, full):
 
 def verify(output, folders, filename, stem, panel, full, timings):
     raw, tissue, mask, merged, features, qc, prepared, assignments = folders
-    original_labels = tifffile.imread(mask / f"{stem}_cellsam_mask.tiff")
+    original_labels = tifffile.imread(mask / f"{stem}_cellsam_cell_mask.tiff")
     counts = np.bincount(original_labels.ravel())
     ids = np.flatnonzero(counts[1:]) + 1
     with tifffile.TiffFile(merged / filename) as image, tifffile.TiffFile(raw / filename) as source:
@@ -172,6 +172,14 @@ def main():
     parser.add_argument("--bash", default="bash", help="Bash executable")
     parser.add_argument("--rscript", default=os.environ.get("R_SCRIPT_BIN", "Rscript"))
     parser.add_argument("--model", default=None, help="Optional CellSAM checkpoint path")
+    parser.add_argument("--benchmark-methods", default=None,
+                        help="Optional Step 3 methods, for example cellsam,cellpose_sam,stardist,mediar")
+    parser.add_argument("--benchmark-sample-size", type=int, default=None)
+    parser.add_argument("--benchmark-sample-fraction", type=float, default=None)
+    parser.add_argument("--benchmark-ground-truth-dir", type=Path, default=None)
+    parser.add_argument("--benchmark-evaluator-python", default=None)
+    parser.add_argument("--benchmark-method-python", action="append", default=[])
+    parser.add_argument("--benchmark-metrics", choices=["auto", "ground_truth", "cse", "both", "none"], default="auto")
     args = parser.parse_args()
     output = args.output.resolve()
     if output.exists():
@@ -188,7 +196,8 @@ def main():
     filename = stem + ".tiff"
     raw = output / "01_input" / slide
     tissue = output / "02_tissue" / slide
-    mask = output / "03_cellsam" / slide
+    benchmark = output / "03_benchmark"
+    mask = output / "04_cells" / "cellsam"
     merged = output / "05_merged" / slide
     features, qc, prepared, assignments = (output / name for name in
         ("07_features", "08_qc", "09_prepared", "10_celesta"))
@@ -219,24 +228,40 @@ def main():
         if hashlib.file_digest(f,"sha256").hexdigest()!="fc09b0c4ed0351fd9e61c0e12f465fd3053ea381080f1eda601984011758cce4":
             raise ValueError("Use the tested CellSAM v1.1 checkpoint")
     model=["--model_path",weights]
-    jobs = [
-        ("02", "tissue_segmentation/run_step02_tissue_segmentation.sh",
-         ["--input_dir", raw, "--output_dir", tissue, "--qc_dir", output / "02_qc",
-          "--dapi_index", 0, "--use_all_channels_for_tissue", "--tissue_channel_indices",
-          ",".join(map(str, panel["tissue_channel_indices"])), "--tissue_percentile_low", 1,
-          "--tissue_percentile_high", 99, "--tissue_channel_aggregation", "rms",
-          "--blur_threshold", 0.005, "--max_tissue_fraction_sauvola", 0.85, "--n_workers", 1]),
-        ("03", "cell_segmentation/run_step03_cellsam.sh",
-         ["--input_dir", tissue, "--output_dir", mask, "--nuclear_index", panel["dapi_index"],
-          "--membrane_index", panel["support_index"], "--input_has_tissue_mask_channel",
-          "--use_tissue_mask_roi", "--tissue_bbox_padding", 64, "--min_tissue_pixels", 100,
-          "--cellsam_api", "cellsam_pipeline", "--chunks", 256, "--block_size", 400, "--overlap", 56,
-          "--iou_depth", 56, "--iou_threshold", 0.5, "--bbox_threshold", 0.2, "--num_cores", 1, *model]),
-        ("04","segmentation_benchmark/run_step04_segmentation_benchmark.sh",
-          ["--mask_dir",f"cellsam={mask}","--image_dir",raw,"--output_dir",output/"04_qc"]),
+    jobs = [("02", "tissue_segmentation/run_step02_tissue_segmentation.sh",
+             ["--input_dir", raw, "--output_dir", tissue, "--qc_dir", output / "02_qc",
+              "--dapi_index", 0, "--use_all_channels_for_tissue", "--tissue_channel_indices",
+              ",".join(map(str, panel["tissue_channel_indices"])), "--tissue_percentile_low", 1,
+              "--tissue_percentile_high", 99, "--tissue_channel_aggregation", "rms",
+              "--blur_threshold", 0.005, "--max_tissue_fraction_sauvola", 0.85, "--n_workers", 1])]
+    if args.benchmark_methods:
+        benchmark_options = ["--input-dir", tissue, "--output-dir", benchmark, "--methods", args.benchmark_methods,
+                             "--metrics", args.benchmark_metrics, "--input-has-tissue-mask", "--nuclear-index", panel["dapi_index"],
+                             "--support-index", panel["support_index"], "--tissue-mask-index", -1, "--continue-on-error"]
+        if args.benchmark_sample_size is not None:
+            benchmark_options += ["--sample-size", args.benchmark_sample_size]
+        if args.benchmark_sample_fraction is not None:
+            benchmark_options += ["--sample-fraction", args.benchmark_sample_fraction]
+        if args.benchmark_ground_truth_dir:
+            benchmark_options += ["--ground-truth-dir", args.benchmark_ground_truth_dir]
+        if args.benchmark_evaluator_python:
+            benchmark_options += ["--evaluator-python", args.benchmark_evaluator_python]
+        for item in args.benchmark_method_python:
+            benchmark_options += ["--method-python", item]
+        jobs.append(("03", "cell_segmentation/run_step03_segmentation_benchmark.sh", benchmark_options))
+    final_options = ["--input-dir", tissue, "--output-dir", output / "04_cells", "--final-method", "cellsam",
+                     "--metrics", "none", "--input-has-tissue-mask", "--nuclear-index", panel["dapi_index"],
+                     "--support-index", panel["support_index"], "--tissue-mask-index", -1]
+    if args.benchmark_methods:
+        final_options += ["--reuse-from", benchmark]
+    final_options += ["--checkpoint", weights]
+    if os.environ.get("CELLSAM_PYTHON_BIN"):
+        final_options += ["--method-python", f"cellsam={os.environ['CELLSAM_PYTHON_BIN']}"]
+    jobs += [("04", "segmentation_benchmark/run_step04_cell_segmentation.sh", final_options)]
+    jobs += [
         ("05", "merge_channels/run_step05_merge_channels.sh",
          ["--raw_core_dir", raw, "--tissue_dir", tissue, "--cell_mask_dir", mask,
-          "--output_dir", merged, "--qc_dir", output / "05_qc", "--dye_map_json",
+          "--cell_mask_suffix", "cellsam_cell_mask.tiff", "--output_dir", merged, "--qc_dir", output / "05_qc", "--dye_map_json",
           ROOT / "data/input/metadata/dye_map_none.json", "--n_workers", 1]),
         ("07", "single_cell_features/run_step07_single_cell_features.sh",
          ["--input_dir", merged, "--file_pattern", filename, "--output_dir", features,
@@ -253,6 +278,8 @@ def main():
     timings["06"]={"status":"skipped, no calibrated pairs"}
     for stage, wrapper, options in jobs:
         timings[stage] = run(args, output, stage, [args.bash, f"scripts/step{stage}_{wrapper}", *options])
+    timings["04_qc"] = run(args, output, "04_qc", [args.bash, "scripts/step04_segmentation_benchmark/run_step04_segmentation_benchmark.sh",
+        "--mask_dir", f"cellsam={mask}", "--image_dir", raw, "--output_dir", output / "04_qc"])
     timings["10"] = run(args, output, "10", [args.rscript, "scripts/step10_celesta/run_celesta.R",
         "--input_table", prepared / "celesta_input.csv", "--signature_matrix", prepared / "celesta_signature_matrix.csv",
         "--output_dir", assignments, "--project_title", stem, "--max_iteration", 10,

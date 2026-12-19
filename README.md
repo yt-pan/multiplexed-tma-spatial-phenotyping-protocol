@@ -1,4 +1,4 @@
-# COMET TMA · 1.0.0-rc.4
+# COMET TMA · 1.0.0-rc.5
     
 The primary example is public COMET Core03. The three annotated COMET breast fields provide a separate boundary reference. See [study design](benchmark/PUBLIC_DESIGN.md) for selection, exclusions and interpretation. Lung B1 is an optional execution record.
 
@@ -22,7 +22,7 @@ Companion to *Protocol for spatial phenotyping of multiplexed COMET tissue micro
 ## Start here
 
 1. Extract the entire Protocol folder and open Git Bash there. Keep the folder structure intact. Verify its files with `sha256sum -c SHA256SUMS.txt` before running anything.
-2. Follow [installation](docs/INSTALL.md). The offline benchmark uses the image environment alone. The regression suite also uses Rscript. Image-to-table inference requires CellSAM, the matching weights and R with CELESTA.
+2. Follow [installation](docs/INSTALL.md). The offline benchmark uses the image environment alone. The regression suite also uses Rscript. Image-to-table inference requires CellSAM, the matching weights and R with CELESTA. The optional multi-method segmentation benchmark has separate environments listed in [the segmentation guide](docs/SEGMENTATION_BENCHMARK.md).
 3. Use [the worked examples](examples/core03/README.md) for small, full-core and whole-slide runs. Use the [benchmark instructions](benchmark/README.md) to rerun predictions and phenotype checks.
 
 ~~~bash
@@ -48,8 +48,9 @@ B1 also has 1,025 matches to the explicit signature row “Unknown cells”. The
 - [Reproducibility and limits](docs/REPRODUCIBILITY.md) describes supported inputs, controls and measured behavior.
 - [Source attribution and permissions](NOTICE.md) identifies the data and model providers. A public release DOI and a new software license have not been assigned.
 - The entry point in examples/core03/replay.py defines the supported command sequence. Its JSON configurations, signature CSVs, coordinate table and metadata maps are part of the release. The scripts under scripts/ expose individual operations using --help for Python commands. Step 9 uses Python. Steps 10 and 11 use R.
-- The benchmark scripts and manuscript replace earlier instructions mentioning scVI, UMAP, clustering, exposure-time scaling or a separate CellSegmentationEvaluator installation. None enters these analyses.
-- Version 1.0.0-rc.4 adds an optional per-marker scale at Step 9 and external comparisons with public image and annotation pairs. See [transfer checks](benchmark/transfer/README.md) for the two-class signature, limitations and rerun commands.
+- Step 3 is the optional cell-segmentation benchmark. Step 4 is final cell segmentation. The selected methods, environments, checkpoint records, ground-truth metrics and CellSegmentationEvaluator adapter are documented in [the segmentation guide](docs/SEGMENTATION_BENCHMARK.md).
+- Version 1.0.0-rc.4 added an optional per-marker scale at Step 9 and external comparisons with public image and annotation pairs. See [transfer checks](benchmark/transfer/README.md) for the two-class signature, limitations and rerun commands.
+- Version 1.0.0-rc.5 adds the optional Step 3 multi-method cell-segmentation benchmark, ground-truth and CellSegmentationEvaluator metrics, method-specific provenance, and Step 4 reuse or completion of benchmark masks.
 - Version 1.0.0-rc.3 added mandatory core identifiers, file accounting, geometric checks and spatial sensitivity analyses. The public extraction test and RNA cross-tabulations remain available. The previous candidate added streamed dearraying, explicit panel choices, tissue selection snapshots, checked CellSAM tile handling, label-preserving merges, strict cohort joins, seeded mixture fitting, immutable reference tables and offline evaluation. The upstream [project](https://github.com/yt-pan/multiplexed-tma-spatial-phenotyping-protocol) predates this archive. Use the included files for this revision.
 
 ## Using another input

@@ -1,6 +1,6 @@
-# COMET TMA 1.0.0-rc.4
+# COMET TMA 1.0.0-rc.5
 
-This tag publishes the audited COMET-TMA-1.0.0-rc.4 protocol source and its reproducibility evidence.
+This tag publishes the audited COMET-TMA-1.0.0-rc.5 protocol source and its reproducibility evidence.
 
 ## Start here
 
@@ -30,7 +30,7 @@ python examples/core03/replay.py --output ../crop --bash "C:/Program Files/Git/b
 python examples/core03/compare.py ../crop
 ```
 
-The release archive is [COMET-TMA-1.0.0-rc.4.zip](release-assets/COMET-TMA-1.0.0-rc.4.zip). Its SHA-256 is recorded in [COMET-TMA-1.0.0-rc.4.sha256](release-assets/COMET-TMA-1.0.0-rc.4.sha256). The review bundle, manuscript files and internal author checklist remain in the submission workspace and are not part of this public code repository.
+The release archive is [COMET-TMA-1.0.0-rc.5.zip](release-assets/COMET-TMA-1.0.0-rc.5.zip). Its SHA-256 is recorded in [COMET-TMA-1.0.0-rc.5.sha256](release-assets/COMET-TMA-1.0.0-rc.5.sha256). The review bundle, manuscript files and internal author checklist remain in the submission workspace and are not part of this public code repository.
 
 ## Scope
 
