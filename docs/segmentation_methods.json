@@ -29,9 +29,9 @@
       "environment": "cellpose-legacy",
       "package": "cellpose==3.1.1.1",
       "checkpoint": "cyto3",
-      "checkpoint_sha256": null,
+      "checkpoint_sha256": "2dc308a8abd7da46d1ab0ddd5824639933cc3ff63b382af3fa1939a392db93c",
       "citation": "Stringer et al., Nature Methods 18, 100-106 (2021)",
-      "status": "supported_backend_requires_cellpose_3"
+      "status": "tested_in_rc6"
     },
     "stardist": {
       "display_name": "StarDist",
