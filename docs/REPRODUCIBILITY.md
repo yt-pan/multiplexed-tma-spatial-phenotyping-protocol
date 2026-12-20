@@ -2,7 +2,7 @@
 
 ## Scope
 
-The end-to-end runs used preprocessed COMET images on one Windows workstation. The small example and full Core03 are nested regions of the same tonsil. The lung slide provides a distinct whole-slide test. The annotated breast and melanoma fields evaluate instance segmentation only. The colorectal CODEX and paired protein/RNA data evaluate assignment on existing measurements. No external user, unseen laboratory, clinical endpoint or prospective deployment was tested.
+The release-level analyses use public COMET images and public reference tables. The small example and full Core03 are nested regions of the same tonsil. The lung slide provides a distinct whole-slide test. The annotated breast and melanoma fields evaluate instance segmentation only. The colorectal CODEX and paired protein/RNA data evaluate assignment on existing measurements. No external user, unseen laboratory, clinical endpoint or prospective deployment was tested.
 
 ## Controls and checkpoints
 
@@ -13,12 +13,12 @@ The end-to-end runs used preprocessed COMET images on one Windows workstation. T
 | Lung B1 | 21 original channels, 22 after Step 2 and 25 after Step 5, maximum ID 10,285, 69 small and 4 large objects removed |
 | ID continuity | Every original intensity and instance pixel preserved in the merge. Areas and positive IDs matched to features. Exactly one assignment per retained ID |
 | No-proposal tiles | Full tonsil 27/144, B1 10/72. Inspect signal counts. Unexpected exceptions must halt inference |
-| Annotated fields | 15 CellSAM and 6 Cellpose-SAM predictions with identical TIFFs after independent Python environment rebuilds on the test workstation |
+| Annotated fields | 15 CellSAM and 6 Cellpose-SAM predictions with identical TIFFs after independent Python environment rebuilds |
 | R reconstruction | Exact assignment files for all three example tables with the restored package library |
 | CODEX | All 140 region-level assignment files agreed between two fresh installations from R-sources.csv. Only mapped records count in the bootstrap |
 | Mixture sensitivity | 23 successful fits and two exhausted initializations on Core04. Failure is recorded explicitly |
 
-The original local R installation had the same reported versions but different binary builds. Its two repeats agreed with each other. Compared with the rebuilt library, nine of 258,385 assignments changed across nine regions despite identical inputs and mixture seeds. The archived build gave 72,563 agreements among 91,912 named calls in 178,075 mapped records. The earlier build gave 72,565 agreements among 91,915 named calls. Both yielded 40.7% overall agreement. We use the rebuilt results for the article. No specific library is implicated by this comparison.
+Two builds with the same recorded R package versions can differ in compiled dependencies. Re-run the package checks and retain the exact environment specification with any regenerated assignment tables. The article uses the archived tables and the package versions recorded in `docs/R-packages.csv`.
 
 Each summary in examples/core03/reference contains per-stage seconds and sampled process-tree RSS in MiB. Memory is sampled every 0.2 s, can include shared pages more than once and excludes GPU allocation. Input fetching, preparation of an isolated core and final readback are excluded. Concurrent processes affect timing. GPU allocation in benchmark runtime files covers the active PyTorch process. Output sizes vary with metadata and compression.
 
@@ -33,7 +33,7 @@ Use registered CYX, one time and z plane, uint16 intensity images with distinct 
 5. Fit each core separately and use unique slide/core/label combinations. Inspect nearly constant markers and all-zero rows before refitting. Do not silently discard a failed core, retry to optimize agreement or treat an unknown category as marker-negative without checking the signature.
 
 ~~~bash
-python tests/regression.py Checks.test_uint32_and_background
+"$IM" tests/regression.py Checks.test_uint32_and_background
 ~~~
 
 The 22 regression tests cover marker scaling, sparse point matching, tied signal rankings, file accounting, coordinate errors, high IDs, clipped subtraction, empty and ambiguous matches, sector summaries, area limits, input axes, no-proposal tiles versus exceptions, mixed cores and export joins. One group independently checks sparse instance matching against a Hungarian assignment on 100 random pairs. Use the [offline audit](../benchmark/README.md) for public-field results.
@@ -51,7 +51,7 @@ The new Step 9 option is opt-in. The default preserves raw values. The Core03 an
 * A fixed-mask marker evaluation covers all 15 Pan-M fields. Only the separate ImmuNet comparison uses T and B points as references. It includes all 98 CD20 tiles. Ten CD56 tiles contribute only to localization. The trial tests two classes and sparse annotation positions.
 * The 32-slide tissue test is brightfield, and a second example is rendered HHGM. Five DAPI images support only a downsampling check. Never equate prediction consistency, fluorescence focus discrimination, tissue Dice and artifact detection.
 
-The same workstation was used for all replays. GPU results and mixture assignments can depend on software and hardware. Preserve the input axes, marker order, numerical units, mask settings, seeds, weights and runtime versions before comparing a new installation. The comparison code retains unknown calls and reports missed annotations. The design note records the panel correction and the post hoc slide-coordinate audit.
+GPU results and mixture assignments can depend on software and hardware. Preserve the input axes, marker order, numerical units, mask settings, seeds, weights and runtime versions before comparing a new installation. The comparison code retains unknown calls and reports missed annotations. The design note records the panel correction and the post hoc slide-coordinate audit.
 
 
 ## rc.6 scope

@@ -148,15 +148,33 @@ def instance_metrics(reference: np.ndarray, prediction: np.ndarray, iou_threshol
     ref_binary, pred_binary = reference > 0, prediction > 0
     inter = int(np.count_nonzero(ref_binary & pred_binary))
     union = int(np.count_nonzero(ref_binary | pred_binary))
+    split_links = {}
+    merge_links = {}
+    for (r, p), value in overlap.items():
+        if value * 10 >= ref_area[r]:
+            split_links[r] = split_links.get(r, 0) + 1
+        if value * 10 >= pred_area[p]:
+            merge_links[p] = merge_links.get(p, 0) + 1
+    split_ref = sum(value >= 2 for value in split_links.values())
+    merged_pred = sum(value >= 2 for value in merge_links.values())
+    iou_sum = float(sum(ious))
+    foreground_iou = inter / union if union else None
     return {
         "nref": nref, "npred": npred, "tp": tp, "fp": npred - tp, "fn": nref - tp,
         "precision": tp / npred if npred else None,
         "recall": tp / nref if nref else None,
         "f1": 2 * tp / (npred + nref) if npred + nref else None,
-        "pq": 2 * sum(ious) / (npred + nref) if npred + nref else None,
+        "pq": 2 * iou_sum / (npred + nref) if npred + nref else None,
         "dice": 2 * inter / (int(ref_binary.sum()) + int(pred_binary.sum())) if ref_binary.sum() + pred_binary.sum() else None,
-        "iou": inter / union if union else None,
+        "iou": foreground_iou,
+        "foreground_iou": foreground_iou,
         "matched_iou_mean": float(np.mean(ious)) if ious else None,
+        "mean_iou": float(np.mean(ious)) if ious else None,
+        "iou_sum": iou_sum,
+        "intersection": inter,
+        "area_sum": int(ref_binary.sum()) + int(pred_binary.sum()),
+        "split_ref": split_ref,
+        "merged_pred": merged_pred,
         "iou_threshold": iou_threshold,
     }
 

@@ -8,6 +8,7 @@ Usage: scripts/install_segmentation_envs.sh [options]
 Options:
   --methods LIST              Comma-separated method IDs or all
   --env-root PATH             Environment root
+  --manager NAME              auto, mamba or venv (default: auto)
   --python310 PATH            Python 3.10 executable for venvs
   --mediar-source PATH        Existing MEDIAR git checkout
   --mediar-commit SHA         Expected MEDIAR source commit
@@ -20,7 +21,8 @@ EOF
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROTOCOL_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-ENV_ROOT="${ENV_ROOT:-$(cd "$PROTOCOL_ROOT/.." && pwd)/comet-env}"
+ENV_ROOT="${ENV_ROOT:-${COMET_TMA_ENV_ROOT:-$HOME/.cache/comet-tma/envs}}"
+MANAGER="${MANAGER:-auto}"
 PYTHON310="${PYTHON310:-python3.10}"
 MEDIAR_SOURCE="${MEDIAR_SOURCE:-}"
 MEDIAR_COMMIT="${MEDIAR_COMMIT:-0c936141292f76b54cfec9936b8936814b055029}"
@@ -34,6 +36,7 @@ while (($#)); do
     case "$1" in
         --methods) METHODS="$2"; shift 2 ;;
         --env-root) ENV_ROOT="$2"; shift 2 ;;
+        --manager) MANAGER="$2"; shift 2 ;;
         --python310) PYTHON310="$2"; shift 2 ;;
         --mediar-source) MEDIAR_SOURCE="$2"; shift 2 ;;
         --mediar-commit) MEDIAR_COMMIT="$2"; shift 2 ;;
@@ -44,6 +47,18 @@ while (($#)); do
         *) echo "Unknown option: $1" >&2; usage >&2; exit 2 ;;
     esac
 done
+
+case "${MANAGER,,}" in
+    auto)
+        if command -v mamba >/dev/null 2>&1; then MANAGER="mamba"; else MANAGER="venv"; fi
+        ;;
+    mamba|venv) MANAGER="${MANAGER,,}" ;;
+    *) echo "Unknown manager '$MANAGER'. Choose auto, mamba or venv." >&2; exit 2 ;;
+esac
+if [[ "$MANAGER" == "mamba" ]] && ! command -v mamba >/dev/null 2>&1; then
+    echo "The mamba manager was requested, but 'mamba' is not on PATH." >&2
+    exit 1
+fi
 
 VALID=(cellsam cellpose-sam cellpose stardist mediar instanseg evaluator cellotype)
 IFS=',' read -r -a REQUESTED <<< "$METHODS"
@@ -63,16 +78,23 @@ done
 
 mkdir -p "$ENV_ROOT"
 
-new_venv() {
+new_environment() {
     local name="$1"
     local path="$ENV_ROOT/$name"
     if [[ ! -x "$path/bin/python" ]]; then
-        if ! "$PYTHON310" -m venv "$path" >/dev/null 2>&1; then
-            rm -rf "$path"
-            echo "python -m venv is unavailable. Using a user-installed virtualenv for $path." >&2
-            "$PYTHON310" -m pip install --user virtualenv >&2
-            "$PYTHON310" -m virtualenv "$path" >&2
-        fi
+        case "$MANAGER" in
+            mamba)
+                mamba create --yes --prefix "$path" python=3.10 pip
+                ;;
+            venv)
+                if ! "$PYTHON310" -m venv "$path" >/dev/null 2>&1; then
+                    rm -rf "$path"
+                    echo "python -m venv is unavailable. Using a user-installed virtualenv for $path." >&2
+                    "$PYTHON310" -m pip install --user virtualenv >&2
+                    "$PYTHON310" -m virtualenv "$path" >&2
+                fi
+                ;;
+        esac
     fi
     printf '%s\n' "$path/bin/python"
 }
@@ -81,7 +103,7 @@ install_requirements() {
     local name="$1"
     local requirements="$2"
     local python
-    python="$(new_venv "$name")"
+    python="$(new_environment "$name")"
     "$python" -m pip install --upgrade pip
     "$python" -m pip install -r "$PROTOCOL_ROOT/$requirements"
     echo "Installed $name in $python"
@@ -90,7 +112,7 @@ install_requirements() {
 for method in "${SELECTED[@]}"; do
     case "$method" in
         cellsam)
-            python="$(new_venv cellsam)"
+            python="$(new_environment cellsam)"
             "$python" -m pip install --upgrade pip
             "$python" -m pip install -r "$PROTOCOL_ROOT/docs/requirements-cellsam-python310.txt"
             "$python" -m pip install --no-deps --index-url https://download.pytorch.org/whl/cu128 torch==2.7.0+cu128 torchvision==0.22.0+cu128
@@ -98,7 +120,7 @@ for method in "${SELECTED[@]}"; do
             echo "Installed CellSAM. Obtain cellsam_base_v1.1.pt separately."
             ;;
         cellpose-sam)
-            python="$(new_venv cellpose)"
+            python="$(new_environment cellpose)"
             "$python" -m pip install --upgrade pip
             "$python" -m pip install --no-deps -r "$PROTOCOL_ROOT/docs/requirements-cellpose-python310.txt"
             "$python" -m pip install --no-deps --index-url https://download.pytorch.org/whl/cu126 torch==2.7.0+cu126 torchvision==0.22.0+cu126
@@ -121,7 +143,7 @@ for method in "${SELECTED[@]}"; do
             actual_commit="$(git -C "$MEDIAR_SOURCE" rev-parse HEAD)"
             [[ "$actual_commit" == "$MEDIAR_COMMIT" ]] || { echo "MEDIAR source commit mismatch. Expected $MEDIAR_COMMIT, found $actual_commit" >&2; exit 1; }
             [[ -f "$MEDIAR_SOURCE/requirements.txt" ]] || { echo "MEDIAR requirements.txt is missing" >&2; exit 1; }
-            python="$(new_venv mediar)"
+            python="$(new_environment mediar)"
             "$python" -m pip install --upgrade pip
             "$python" -m pip install -r "$MEDIAR_SOURCE/requirements.txt"
             "$python" -m pip install napari napari-plugin-engine PyQt5

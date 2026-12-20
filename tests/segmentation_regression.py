@@ -48,6 +48,10 @@ class SegmentationChecks(unittest.TestCase):
         self.assertEqual(got["fp"], 0)
         self.assertGreater(got["f1"], 0.99)
         self.assertLess(got["iou"], 1.0)
+        self.assertEqual(got["mean_iou"], got["matched_iou_mean"])
+        self.assertEqual(got["foreground_iou"], got["iou"])
+        self.assertIn("split_ref", got)
+        self.assertIn("merged_pred", got)
 
     def test_mask_stats_and_validation(self):
         mask = np.zeros((5, 6), dtype=np.uint32)

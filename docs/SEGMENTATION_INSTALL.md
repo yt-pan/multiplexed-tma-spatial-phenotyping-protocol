@@ -1,103 +1,94 @@
 # Selective installation for segmentation methods
 
-Run these commands from a Bash shell on Ubuntu or WSL2 Ubuntu. The selector
-creates isolated environments only for the methods you choose and keeps pip's
-download cache disabled to limit disk use. It does not copy the protocol or
-the input data into the WSL filesystem.
+This guide is for users who want to compare several segmentation backends. Run
+it from the extracted `Protocol` directory in Bash. Mamba creates one isolated
+prefix for each method and the selector installs only the methods requested by
+the user. Model weights remain under the upstream providers' terms.
 
-The segmentation benchmark does not require every model environment. The main
-workflow needs the image environment and CellSAM. Install only the comparators
-you intend to run. The package does not download large model weights by
-default.
+## Choose the environments
 
-## Install the main workflow
-
-Use the existing image, CellSAM, R and CELESTA instructions in
-[`INSTALL.md`](INSTALL.md). The optional method environments can be added with
-the selector script.
+Set a user-owned root once. The same root is used by the benchmark commands.
 
 ```bash
-bash scripts/install_segmentation_envs.sh \
-  --methods cellsam \
-  --python310 python3.10
+export COMET_TMA_ENV_ROOT="${COMET_TMA_ENV_ROOT:-$HOME/.cache/comet-tma/envs}"
+mkdir -p "$COMET_TMA_ENV_ROOT"
 ```
 
-## Install selected comparators
+The selector accepts the following method IDs.
 
-Each method is isolated because the model APIs and dependency versions differ.
-
-```bash
-bash scripts/install_segmentation_envs.sh \
-  --methods cellpose-sam,cellpose,stardist \
-  --python310 python3.10
-```
-
-The selector creates the following environments under `EnvRoot`.
-
-If `python -m venv` reports that `ensurepip` is unavailable, the selector
-installs `virtualenv` in the user site and uses it for the requested method.
-
-| Selection | Environment | Package or model | Weight behavior |
+| Method ID | Environment prefix | Recorded package or model | Weight behavior |
 |---|---|---|---|
-| `cellsam` | `cellsam` | CellSAM source commit `b7ece01...` | Obtain the v1.1 checkpoint separately |
-| `cellpose-sam` | `cellpose` | `cellpose==4.0.2`, `cpsam` | Obtained on first use |
-| `cellpose` | `cellpose-legacy` | `cellpose==3.1.1.1`, `cyto3` | Obtained on first use |
-| `stardist` | `stardist` | `numpy<2`, `tensorflow==2.15.1`, `stardist==0.9.1` | `2D_versatile_fluo` obtained on first use |
-| `mediar` | `mediar` | official `joonkeekim/mediar-napari` source plus its `requirements.txt` | Supply the retained MEDIAR model directory |
-| `instanseg` | `instanseg` | `instanseg-torch==0.1.2` | Selected model obtained on first use |
-| `evaluator` | `cellsegmentationevaluator` | `CellSegmentationEvaluator==1.5.17` | No model weights |
-| `cellotype` | platform-specific | official CelloType package | Download selected checkpoint only |
+| `cellsam` | `cellsam` | CellSAM source `b7ece01...` | Supply the v1.1 checkpoint |
+| `cellpose-sam` | `cellpose-sam` | `cellpose==4.0.2`, `cpsam` | Downloaded on first use |
+| `cellpose` | `cellpose-legacy` | `cellpose==3.1.1.1`, `cyto3` | Downloaded on first use |
+| `stardist` | `stardist` | `numpy<2`, `tensorflow==2.15.1`, `stardist==0.9.1` | `2D_versatile_fluo` on first use |
+| `mediar` | `mediar` | MEDIAR source commit `0c936141...` | Supply the recorded model files |
+| `instanseg` | `instanseg` | `instanseg-torch==0.1.2` | Selected model on first use |
+| `evaluator` | `cellsegmentationevaluator` | `CellSegmentationEvaluator==1.5.17` | No weights |
+| `cellotype` | official environment | CelloType with Detectron2 and MaskDINO | Select and download a checkpoint |
 
-## Install all package-managed environments
+The complete versions, source revisions, checkpoint names and hashes are in
+[`segmentation_methods.json`](segmentation_methods.json).
 
-This creates the CellSAM, Cellpose-SAM, ordinary Cellpose, StarDist, MEDIAR,
-InstanSeg and evaluator environments. It still does not download their model
-weights.
+## Install selected methods with Mamba
 
 ```bash
 bash scripts/install_segmentation_envs.sh \
-  --methods all \
-  --python310 python3.10
+  --manager mamba \
+  --env-root "$COMET_TMA_ENV_ROOT" \
+  --methods cellpose-sam,cellpose,stardist,mediar,instanseg,evaluator
 ```
 
-CelloType is included in the method registry, but its official environment is
-Python 3.8 with Detectron2, MaskDINO and compiled CUDA operators. The current
-upstream instructions target Linux. The selector therefore prints the
-platform-specific instructions instead of treating a generic venv as a
-compatible CelloType environment.
-
-MEDIAR is also installed from its public source repository because it is not
-published as a PyPI distribution. The selector clones the repository into
-`EnvRoot/mediar-source` when `--mediar-source` is omitted and checks out source
-commit `0c936141292f76b54cfec9936b8936814b055029`. To use a retained local
-checkout and the corresponding weights, pass its path explicitly with
-`--mediar-source`. The local checkout must be at the same commit.
+Install every package-managed method with the following command.
 
 ```bash
 bash scripts/install_segmentation_envs.sh \
+  --manager mamba \
+  --env-root "$COMET_TMA_ENV_ROOT" \
+  --methods all
+```
+
+The selector creates the Python executable at
+`$COMET_TMA_ENV_ROOT/<method>/bin/python`. It checks every external command and
+stops on an installation failure. Use `--manager venv` when Mamba is not
+available. The same method-specific requirements are then installed in Python
+3.10 virtual environments.
+
+## MEDIAR
+
+MEDIAR is installed from its public source repository because it is not a PyPI
+distribution. The selector checks out the pinned source commit. A retained
+checkout can be supplied explicitly.
+
+```bash
+bash scripts/install_segmentation_envs.sh \
+  --manager mamba \
+  --env-root "$COMET_TMA_ENV_ROOT" \
   --methods mediar \
-  --mediar-source "$HOME/software/mediar-napari" \
-  --python310 python3.10
+  --mediar-source "$HOME/software/mediar-napari"
 ```
 
-To download a selected CelloType checkpoint through the same selector, add
-`--download-cellotype`. This downloads only the filenames provided through
-`--cellotype-files` and verifies them using the official asset table.
+The checkout must be at commit
+`0c936141292f76b54cfec9936b8936814b055029`. Keep the supplied `main_model.pth`
+and `sub_model.pth` files and record their hashes in the output provenance.
+
+## CelloType
+
+CelloType's official inference environment has a different dependency stack.
+The selector can download and verify public checkpoints without installing
+Detectron2 or MaskDINO.
 
 ```bash
 bash scripts/install_segmentation_envs.sh \
+  --manager mamba \
+  --env-root "$COMET_TMA_ENV_ROOT" \
   --methods cellotype \
   --cellotype-python python3.8 \
   --download-cellotype \
   --cellotype-files tissuenet_model_0019999.pth
 ```
 
-## Download CelloType weights
-
-The official CelloType repository provides a verified downloader. It downloads
-the checkpoint files from the public Zenodo record and checks their SHA-256
-digests. The downloader itself only needs Python and does not require the
-CelloType machine-learning dependencies.
+The official downloader can also be used directly.
 
 ```bash
 git clone https://github.com/maxpmx/CelloType.git
@@ -106,59 +97,110 @@ python download.py --list
 python download.py tissuenet_model_0019999.pth
 ```
 
-Other available checkpoints include `crc_model_0005999.pth`,
-`xenium_model_0001499.pth` and `cellpose_model_0001999.pth`. Use a checkpoint
-whose training data and channel contract match the intended benchmark. The
-download script stores files under `models/` and records the hashes in its
-asset table.
+Other public checkpoints include `crc_model_0005999.pth`,
+`xenium_model_0001499.pth` and `cellpose_model_0001999.pth`. Select a checkpoint
+whose training data, input channels and output class vocabulary match the
+analysis. A downloaded checkpoint alone does not make an arbitrary panel a
+valid CelloType input. Use `--method-command` or `--precomputed` and retain the
+channel mapping, checkpoint hash and output mask in `segmentation_provenance.json`.
 
-CelloType is exposed in the COMET runner through `--method-command` or
-`--precomputed` because its model choice determines both the expected image
-channels and the class vocabulary. A downloaded checkpoint alone does not
-make an arbitrary COMET panel a valid CelloType input. Record the exact
-checkpoint, configuration file, channel mapping and output mask in
-`segmentation_provenance.json`.
+## Run the benchmark
 
-## Run only the methods that were installed
-
-For example, this runs the two Cellpose variants and StarDist. The remaining
-methods do not need to be installed.
+The benchmark accepts any subset of the installed methods. It can run on a
+sample or the complete input directory. The example below requests every
+registered backend and continues when an optional backend has not been
+configured.
 
 ```bash
 bash scripts/step03_cell_segmentation/run_step03_segmentation_benchmark.sh \
   --input-dir ../run/02_tissue/Slide \
   --output-dir ../run/03_benchmark \
-  --methods cellpose_sam,cellpose,stardist \
-  --method-python cellpose_sam="$ENVROOT/cellpose/bin/python" \
-  --method-python cellpose="$ENVROOT/cellpose-legacy/bin/python" \
-  --method-python stardist="$ENVROOT/stardist/bin/python" \
-  --metrics none
+  --methods all \
+  --sample-fraction 0.10 \
+  --ground-truth-dir ../annotations \
+  --metrics both \
+  --method-python cellsam="$COMET_TMA_ENV_ROOT/cellsam/bin/python" \
+  --method-python cellpose_sam="$COMET_TMA_ENV_ROOT/cellpose-sam/bin/python" \
+  --method-python cellpose="$COMET_TMA_ENV_ROOT/cellpose-legacy/bin/python" \
+  --method-python stardist="$COMET_TMA_ENV_ROOT/stardist/bin/python" \
+  --evaluator-python "$COMET_TMA_ENV_ROOT/cellsegmentationevaluator/bin/python" \
+  --continue-on-error
 ```
 
-If a selected environment or checkpoint is unavailable, omit that method or
-use `--continue-on-error` to record the failure while retaining the successful
-method outputs. Do not interpret an unavailable backend as a negative
-benchmark result.
+For a complete run, omit `--sample-fraction`. If no ground-truth directory is
+available, use `--metrics cse` and provide `--evaluator-python`. If ground truth
+is available, `--metrics both` writes both annotation-based and reference-free
+metrics. `--nucleus-mask-dir` adds paired nucleus masks to the evaluator call.
 
-## Installation and runtime checks
+## Metrics written for every method
 
-The release candidate was checked with fresh, package-managed environments and
-with the retained model environments. The runtime check used a real 256 by 256
-crop from `202505/2_DAPI_CD45_label.tiff` where the backend supported that
-input. The count is a smoke-test output and is not a biological result.
+`metrics.csv` is long-format. Each successful method and input contributes a
+row for each requested metric source.
 
-| Selection | Installation check | Runtime check | Result |
-|---|---|---|---|
-| `cellpose` | Fresh Python 3.10 venv, `cellpose==3.1.1.1` | `cyto3` on a real crop | Passed, 43 instances |
-| `stardist` | Fresh Python 3.10 venv with `numpy<2`, `tensorflow==2.15.1`, `stardist==0.9.1` | `2D_versatile_fluo` on a real crop | Passed after the NumPy and TensorFlow pins were added |
-| `mediar` | Requirements install completed in the retained MEDIAR environment | MEDIAR worker on a real crop with recorded `main_model.pth` and `sub_model.pth` | Passed |
-| `instanseg` | Requirements install and model package import | `fluorescence_nuclei_and_cells`, model version `0.1.1`, on a real crop | Passed |
-| `evaluator` | `CellSegmentationEvaluator==1.5.17` import | Synthetic evaluator regression and metric generation | Passed |
-| `cellotype` | Official repository clone and `download.py --list` | Full model inference | Download table passed. Full inference remains platform-specific and requires the official Python 3.8/Linux Detectron2 and MaskDINO environment plus a selected checkpoint |
+| Metric group | Columns or fields | When it is produced |
+|---|---|---|
+| Instance matching | `precision`, `recall`, `f1`, `mean_iou` | Ground-truth labels are supplied |
+| Boundary and region overlap | `pq`, `dice`, `foreground_iou` | Ground-truth labels are supplied |
+| Error structure | `split_ref`, `merged_pred`, `tp`, `fp`, `fn` | Ground-truth labels are supplied |
+| Reference-free evaluation | All scalar fields returned by `CellSegmentationEvaluator` | `--metrics cse` or `--metrics both` |
+| Run accounting | `method`, `relative_path`, `metric_source`, `metric_status` | Every requested method |
 
-The Bash selector resolves all requirement files relative to the release tree,
-checks the exit code of every external command and uses a separate
-`--cellotype-python` argument for the official CelloType Python 3.8 downloader.
-This allows the script to be called from outside the package directory and
-prevents a failed pip or git command from being reported as a successful
-installation. The PowerShell selector remains for legacy Windows users.
+A failed optional backend is retained as a row in
+`segmentation_manifest.csv` with `status=failed`. It must not be interpreted
+as a low score. The provenance file records the selected methods, interpreters,
+checkpoints and source hashes.
+
+## Frozen public comparison
+
+The release includes a six-field COMET breast comparison with 1,434 annotated
+cells. These are the precomputed public masks and all metrics retained for the
+frozen comparison.
+
+| Method | Precision | Recall | Instance F1 | Panoptic quality | Foreground Dice |
+|---|---:|---:|---:|---:|---:|
+| CellSAM-CD45 | 0.460 | 0.696 | 0.554 | 0.368 | 0.761 |
+| CellSAM-CK | 0.473 | 0.748 | 0.579 | 0.398 | 0.817 |
+| CellSAM-ECAD | 0.451 | 0.727 | 0.557 | 0.379 | 0.823 |
+| CellSAM-zero | 0.461 | 0.694 | 0.554 | 0.369 | 0.765 |
+| Cellpose-SAM | 0.584 | 0.662 | 0.621 | 0.416 | 0.729 |
+| Seeded watershed | 0.396 | 0.438 | 0.416 | 0.271 | 0.764 |
+
+![Pooled COMET breast segmentation metrics](figures/segmentation_benchmark_metrics.png)
+
+These frozen rows cover the public masks distributed with the comparison. The
+other registered methods receive the same metric columns when the user runs
+them on selected inputs through Step 3.
+
+Expected summary shape
+
+```json
+{
+  "mode": "benchmark",
+  "methods": ["cellsam", "cellpose_sam", "cellpose", "stardist", "mediar", "instanseg", "cellotype", "watershed"],
+  "rows": "number of inputs multiplied by number of methods",
+  "ok": "successful masks",
+  "failed": "optional backends that were unavailable",
+  "metrics": "number of metric rows",
+  "coverage": "partial or full"
+}
+```
+
+## Step 4 and reuse
+
+Step 4 uses a selected final method. A complete Step 3 run can be reused
+without recomputing its masks. A partial Step 3 run is used where available and
+Step 4 computes the missing inputs.
+
+```bash
+bash scripts/step04_segmentation_benchmark/run_step04_cell_segmentation.sh \
+  --input-dir ../run/02_tissue/Slide \
+  --output-dir ../run/04_cells \
+  --final-method cellsam \
+  --reuse-from ../run/03_benchmark \
+  --method-python cellsam="$COMET_TMA_ENV_ROOT/cellsam/bin/python" \
+  --checkpoint "$HOME/.cellsam_assets/cellsam_base_v1.1.pt"
+```
+
+Inspect `segmentation_manifest.csv` before Step 5. Rows with
+`backend_status=reused_from_step03` came from a matching complete benchmark
+mask. The source and mask SHA-256 values document the handoff.
