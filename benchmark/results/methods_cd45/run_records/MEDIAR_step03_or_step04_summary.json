@@ -1,0 +1,12 @@
+{
+  "mode": "benchmark",
+  "methods": [
+    "mediar"
+  ],
+  "rows": 3,
+  "ok": 3,
+  "failed": 0,
+  "metrics": 0,
+  "paired_masks": 0,
+  "coverage": "full"
+}

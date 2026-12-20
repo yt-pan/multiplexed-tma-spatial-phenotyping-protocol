@@ -1,0 +1,10 @@
+area_median,area_p05,area_p95,backend_status,cell_count,coverage,coverage_fraction,foreground_pixels,input_path,mask_pair_status,mask_path,mask_sha256,method,mode,nuclear_index,nucleus_mask_path,python,relative_path,reused,seconds,source_sha256,status,stdout_tail,support_index
+490.0,226.75,960.0,built_in,536,full,0.2727689743041992,286019,benchmark/results/fields/NS22.npz,available,methods_cd45/InstanSeg/NS22.tif,942e4f9167cd9296e7dd9251469e2e8b845ca5f53e1eeb50e70ed054535df4f2,instanseg,benchmark,0,methods_cd45/InstanSeg/nuclei/NS22.tif,<instanseg-environment>/bin/python,NS22.tif,False,12.153,036bca6e0b851c8b98659b3848855f0004bcff1b05a28b4d14467ec5f25afdeb,ok,"Model fluorescence_nuclei_and_cells version 0.1.1 already downloaded in <local-path>, loading
+Model fluorescence_nuclei_and_cells version 0.1.1 already downloaded in <local-path>, loading
+",1
+813.5,242.8,1974.549999999999,built_in,490,full,0.42802906036376953,448821,benchmark/results/fields/NS58.npz,available,methods_cd45/InstanSeg/NS58.tif,44c5aea1d7e37821bf86f9b5db2c55de67bfa96d9cbfb6a95ce7fdbd1ed18357,instanseg,benchmark,0,methods_cd45/InstanSeg/nuclei/NS58.tif,<instanseg-environment>/bin/python,NS58.tif,False,11.342,c11161f98817c2872eb2b20a65a7368198431709fdd8944d2016f3b7fb96bafc,ok,"Model fluorescence_nuclei_and_cells version 0.1.1 already downloaded in <local-path>, loading
+Model fluorescence_nuclei_and_cells version 0.1.1 already downloaded in <local-path>, loading
+",1
+482.5,205.5,1094.25,built_in,806,full,0.4202089309692383,440621,benchmark/results/fields/NS93.npz,available,methods_cd45/InstanSeg/NS93.tif,d414fdca7a2af9a1b0153c3323d3eb1283e0524f31c88eb5ed7e4e24df9c820e,instanseg,benchmark,0,methods_cd45/InstanSeg/nuclei/NS93.tif,<instanseg-environment>/bin/python,NS93.tif,False,11.881,71e4883bab9f584b22924451ae860dd4cceed333c2117e949994ab1c04ef0c4e,ok,"Model fluorescence_nuclei_and_cells version 0.1.1 already downloaded in <local-path>, loading
+Model fluorescence_nuclei_and_cells version 0.1.1 already downloaded in <local-path>, loading
+",1

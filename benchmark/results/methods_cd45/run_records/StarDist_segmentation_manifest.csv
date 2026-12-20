@@ -1,0 +1,16 @@
+area_median,area_p05,area_p95,backend_status,cell_count,coverage,coverage_fraction,foreground_pixels,input_path,mask_pair_status,mask_path,mask_sha256,method,mode,nuclear_index,nucleus_mask_path,python,relative_path,reused,seconds,source_sha256,status,stdout_tail,support_index
+325.0,95.9,566.3999999999999,built_in,499,full,0.15379905700683594,161270,benchmark/results/fields/NS22.npz,missing,methods_cd45/StarDist/NS22.tif,eca66cd9be5515459e063421ecfb6ce1345ac0ae31958372681e73b78e8c9c3c,stardist,benchmark,0,,<stardist-environment>/bin/python,NS22.tif,False,8.93,036bca6e0b851c8b98659b3848855f0004bcff1b05a28b4d14467ec5f25afdeb,ok,"Found model '2D_versatile_fluo' for 'StarDist2D'.
+Loading network weights from 'weights_best.h5'.
+Loading thresholds from 'thresholds.json'.
+Using default values: prob_thresh=0.479071, nms_thresh=0.3.
+",1
+452.0,85.0,968.0,built_in,401,full,0.1786794662475586,187359,benchmark/results/fields/NS58.npz,missing,methods_cd45/StarDist/NS58.tif,376b0848822f27ec48f5112e4f5c354e85924a2e9f3bc6079910cb16bd381b07,stardist,benchmark,0,,<stardist-environment>/bin/python,NS58.tif,False,5.85,c11161f98817c2872eb2b20a65a7368198431709fdd8944d2016f3b7fb96bafc,ok,"Found model '2D_versatile_fluo' for 'StarDist2D'.
+Loading network weights from 'weights_best.h5'.
+Loading thresholds from 'thresholds.json'.
+Using default values: prob_thresh=0.479071, nms_thresh=0.3.
+",1
+247.5,78.65,686.3999999999996,built_in,874,full,0.2551870346069336,267583,benchmark/results/fields/NS93.npz,missing,methods_cd45/StarDist/NS93.tif,07182583e3900fd9f6c5250a171c265ff3f055d7feaf47bd7abff56afb9acde2,stardist,benchmark,0,,<stardist-environment>/bin/python,NS93.tif,False,5.29,71e4883bab9f584b22924451ae860dd4cceed333c2117e949994ab1c04ef0c4e,ok,"Found model '2D_versatile_fluo' for 'StarDist2D'.
+Loading network weights from 'weights_best.h5'.
+Loading thresholds from 'thresholds.json'.
+Using default values: prob_thresh=0.479071, nms_thresh=0.3.
+",1

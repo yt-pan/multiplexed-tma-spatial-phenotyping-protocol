@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "mode": "benchmark",
+  "methods": [
+    "cellpose"
+  ],
+  "coverage": "full",
+  "source_count": 3,
+  "selected_count": 3,
+  "seed": 17,
+  "metrics": "none",
+  "ground_truth_dir": null,
+  "registry": {
+    "cellpose": {
+      "display_name": "Cellpose",
+      "backend": "cellpose",
+      "environment": "cellpose-legacy",
+      "package": "cellpose==3.1.1.1",
+      "checkpoint": "cyto3",
+      "checkpoint_sha256": "2dc308a8abd7da46d1ab0ddd5824639933cc3ff63b382af3fa1939a392db93c",
+      "citation": "Stringer et al., Nature Methods 18, 100-106 (2021)",
+      "status": "tested_in_rc7",
+      "provides_nucleus_mask": false
+    }
+  },
+  "method_python": {},
+  "method_checkpoints": {},
+  "method_checkpoint_sha256": {},
+  "method_commands": {},
+  "nucleus_mask_dir": null,
+  "precomputed_nucleus": {},
+  "channel_selection": {
+    "nuclear_index": 0,
+    "support_index": 1
+  },
+  "checkpoint_path": null,
+  "checkpoint_sha256": null
+}

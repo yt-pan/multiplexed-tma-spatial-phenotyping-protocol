@@ -45,7 +45,7 @@
       "checkpoint_sha256": "42202bd269c8106782316f1a2c75afbf3f5ffa65e525c2e155ee0ced3a95da349",
       "thresholds_sha256": "5cd6aac6e923f8659b63a9e297485920d45a59dad35371ddb8b6ae4be398d805",
       "citation": "Schmidt et al., MICCAI 2018, Cell Detection with Star-convex Polygons",
-      "status": "historical_method_and_local_environment",
+      "status": "tested_in_rc8",
       "provides_nucleus_mask": false
     },
     "mediar": {
@@ -61,7 +61,7 @@
       "source_repository": "https://github.com/joonkeekim/mediar-napari",
       "source_commit": "0c936141292f76b54cfec9936b8936814b055029",
       "citation": "Lee et al., PMLR 212, 1-16 (2023)",
-      "status": "historical_method_and_local_environment",
+      "status": "tested_in_rc8",
       "provides_nucleus_mask": false
     },
     "instanseg": {
@@ -72,7 +72,7 @@
       "checkpoint": "fluorescence_nuclei_and_cells/0.1.1/instanseg.pt",
       "checkpoint_sha256": "636833d26b5afcc03bde1357b3e669cf015e91dd1edda863aa51c19eee986562",
       "citation": "InstanSeg software and model documentation",
-      "status": "optional_backend",
+      "status": "tested_in_rc8",
       "provides_nucleus_mask": true
     },
     "watershed": {

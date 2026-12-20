@@ -68,9 +68,15 @@ def score(w,mm):
         gt=tif.imread(w/"he"/(key+"_GTLabelImage.tif"))
         x=np.load(folder/(name+".npz"))
         masks={"Watershed":watershed(x["nuclear"],x["CD45"]),
-               "Cellpose-SAM":tif.imread(w/(prefix+"cp")/(name+"_CD45.tif"))}
-        for support in x.files[1:]:
-            masks["CellSAM-"+support]=tif.imread(w/(prefix+"sam")/(name+"_"+support+".tif"))
+               "Cellpose-SAM":tif.imread(w/(prefix+"cp")/(name+"_CD45.tif")),
+               "CellSAM-CD45":tif.imread(w/(prefix+"sam")/(name+"_CD45.tif"))}
+        if not mm:
+            # The public comparison uses CD45 as the common surface-marker
+            # channel for every method. The remaining method masks were
+            # generated from the same two-channel inputs and are distributed
+            # under methods_cd45.
+            for method in ["Cellpose", "StarDist", "MEDIAR", "InstanSeg"]:
+                masks[method]=tif.imread(w/"methods_cd45"/method/(name+".tif"))
         for method,pred in masks.items():
             stats,ids,hit=compare(gt,pred)
             rows.append(dict(field=name,method=method,**stats))

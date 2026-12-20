@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "mode": "benchmark",
+  "methods": [
+    "mediar"
+  ],
+  "coverage": "full",
+  "source_count": 3,
+  "selected_count": 3,
+  "seed": 17,
+  "metrics": "none",
+  "ground_truth_dir": null,
+  "registry": {
+    "mediar": {
+      "display_name": "MEDIAR",
+      "backend": "mediar",
+      "environment": "mediar-napari",
+      "package": "mediar==0.0.1",
+      "checkpoint": "main_model.pth + sub_model.pth",
+      "checkpoint_sha256": {
+        "main_model.pth": "0543d61542e5da206ba4f028e7863900493df890a7a44a1e0d5af98cfb401b50",
+        "sub_model.pth": "5dece9d89973e11519e01ef442e19f5880dcb04bc98eb5f316a9c908f5b3bf76"
+      },
+      "source_repository": "https://github.com/joonkeekim/mediar-napari",
+      "source_commit": "0c936141292f76b54cfec9936b8936814b055029",
+      "citation": "Lee et al., PMLR 212, 1-16 (2023)",
+      "status": "historical_method_and_local_environment",
+      "provides_nucleus_mask": false
+    }
+  },
+  "method_python": {},
+  "method_checkpoints": {},
+  "method_checkpoint_sha256": {},
+  "method_commands": {},
+  "nucleus_mask_dir": null,
+  "precomputed_nucleus": {},
+  "channel_selection": {
+    "nuclear_index": 0,
+    "support_index": 1
+  },
+  "checkpoint_path": null,
+  "checkpoint_sha256": null
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "mode": "benchmark",
+  "methods": [
+    "stardist"
+  ],
+  "coverage": "full",
+  "source_count": 3,
+  "selected_count": 3,
+  "seed": 17,
+  "metrics": "none",
+  "ground_truth_dir": null,
+  "registry": {
+    "stardist": {
+      "display_name": "StarDist",
+      "backend": "stardist",
+      "environment": "stardist",
+      "package": "stardist==0.9.1",
+      "checkpoint": "2D_versatile_fluo",
+      "checkpoint_sha256": "42202bd269c8106782316f1a2c75afbf3f5ffa65e525c2e155ee0ced3a95da349",
+      "thresholds_sha256": "5cd6aac6e923f8659b63a9e297485920d45a59dad35371ddb8b6ae4be398d805",
+      "citation": "Schmidt et al., MICCAI 2018, Cell Detection with Star-convex Polygons",
+      "status": "historical_method_and_local_environment",
+      "provides_nucleus_mask": false
+    }
+  },
+  "method_python": {},
+  "method_checkpoints": {},
+  "method_checkpoint_sha256": {},
+  "method_commands": {},
+  "nucleus_mask_dir": null,
+  "precomputed_nucleus": {},
+  "channel_selection": {
+    "nuclear_index": 0,
+    "support_index": 1
+  },
+  "checkpoint_path": null,
+  "checkpoint_sha256": null
+}

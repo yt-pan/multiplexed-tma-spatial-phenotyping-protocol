@@ -13,7 +13,7 @@ for r in json.loads((base/"sources.json").read_text(encoding="utf-8-sig")):
         if "md5:"+hashlib.file_digest(f,"md5").hexdigest()!=r["checksum"]:raise ValueError(path)
 with tempfile.TemporaryDirectory() as name:
     w=Path(name)
-    for folder in ["fields","he","sam","cp","mm","mmcp","mmsam"]:
+    for folder in ["fields","he","sam","cp","mm","mmcp","mmsam","methods_cd45"]:
         shutil.copytree(src/folder,w/folder)
     for cmd in [["score.py"],["score.py","--melanoma"],["stratify.py"]]:
         subprocess.run([sys.executable,base/cmd[0],w,*cmd[1:]],check=True)

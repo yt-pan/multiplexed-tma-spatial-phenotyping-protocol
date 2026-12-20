@@ -1,0 +1,7 @@
+area_median,area_p05,area_p95,backend_status,cell_count,coverage,coverage_fraction,foreground_pixels,input_path,mask_pair_status,mask_path,mask_sha256,method,mode,nuclear_index,nucleus_mask_path,python,relative_path,reused,seconds,source_sha256,status,stdout_tail,support_index
+575.0,280.5,1137.1,built_in,267,full,0.16170883178710938,169564,benchmark/results/fields/NS22.npz,missing,methods_cd45/MEDIAR/NS22.tif,07e206baedc693d6ba3393f4e0b76c934ee3eec306ca02b59947f59ddf072e8a,mediar,benchmark,0,,<mediar-environment>/bin/python,NS22.tif,False,32.373,036bca6e0b851c8b98659b3848855f0004bcff1b05a28b4d14467ec5f25afdeb,ok,"start
+",1
+767.0,217.90000000000003,1490.049999999999,built_in,210,full,0.16078758239746094,168598,benchmark/results/fields/NS58.npz,missing,methods_cd45/MEDIAR/NS58.tif,c1786ac3fa98159997db440a81e9d5e2396743dd2561ddff38f0ac1c131d27c7,mediar,benchmark,0,,<mediar-environment>/bin/python,NS58.tif,False,27.103,c11161f98817c2872eb2b20a65a7368198431709fdd8944d2016f3b7fb96bafc,ok,"start
+",1
+678.0,274.5,1259.0,built_in,291,full,0.1987752914428711,208431,benchmark/results/fields/NS93.npz,missing,methods_cd45/MEDIAR/NS93.tif,44221213045dafdc4cf43325c9156b0c77eae8644fc2fc580314fccb9b4c8cd9,mediar,benchmark,0,,<mediar-environment>/bin/python,NS93.tif,False,29.798,71e4883bab9f584b22924451ae860dd4cceed333c2117e949994ab1c04ef0c4e,ok,"start
+",1

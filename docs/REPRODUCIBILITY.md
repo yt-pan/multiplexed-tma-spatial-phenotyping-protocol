@@ -56,7 +56,7 @@ GPU results and mixture assignments can depend on software and hardware. Preserv
 
 ## rc.6 scope
 
-Step 3 now provides an optional multi-method cell-segmentation benchmark. It supports deterministic subsets or full input, records package and checkpoint identities, computes instance metrics when ground truth is supplied, and can call CellSegmentationEvaluator when paired labels are available. The available methods include ordinary Cellpose with the Cellpose 3.x `cyto3` model and Cellpose-SAM with Cellpose 4.x. Step 4 reuses complete matching Step 3 masks and computes only missing inputs for a partial benchmark. The released Core03 crop replay with the default CellSAM path remains exactly equal to the retained tissue map, instance map and six reference tables.
+Step 3 now provides an optional multi-method cell-segmentation benchmark. It supports deterministic subsets or full input, records package and checkpoint identities, computes instance metrics when ground truth is supplied, and can call CellSegmentationEvaluator when paired labels are available. The public CD45 comparison includes CellSAM, Cellpose-SAM, ordinary Cellpose with the Cellpose 3.x `cyto3` model, StarDist with `2D_versatile_fluo`, MEDIAR, InstanSeg with `fluorescence_nuclei_and_cells`, and seeded watershed. Step 4 reuses complete matching Step 3 masks and computes only missing inputs for a partial benchmark. The released Core03 crop replay with the default CellSAM path remains exactly equal to the retained tissue map, instance map and six reference tables.
 
 ## rc.7 scope
 

@@ -170,9 +170,11 @@ is supplied.
 
 ## Published COMET breast comparison
 
-The release includes six public breast fields with 1,434 annotated cells. The
-chart groups the results by metric and uses a separate bar for each method.
-It includes precision, recall, instance F1, mean IoU, panoptic quality,
+The release includes three public breast fields with 1,434 annotated cells.
+Every method was run on the same nuclear channel and the same CD45 channel.
+CD45 is the common surface-marker channel in these public COMET fields. The
+chart groups the results by metric and uses a separate bar for each method. It
+includes precision, recall, instance F1, mean IoU, panoptic quality,
 foreground Dice and foreground IoU.
 
 ![Pooled COMET breast cell-segmentation metrics](figures/segmentation_benchmark_metrics.png)
@@ -180,15 +182,16 @@ foreground Dice and foreground IoU.
 | Method | Precision | Recall | Instance F1 | Mean IoU | Panoptic quality | Foreground Dice | Foreground IoU |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | CellSAM-CD45 | 0.460 | 0.696 | 0.554 | 0.663 | 0.368 | 0.761 | 0.614 |
-| CellSAM-CK | 0.473 | 0.748 | 0.579 | 0.687 | 0.398 | 0.817 | 0.691 |
-| CellSAM-ECAD | 0.451 | 0.727 | 0.557 | 0.681 | 0.379 | 0.823 | 0.699 |
-| CellSAM-zero | 0.461 | 0.694 | 0.554 | 0.666 | 0.369 | 0.765 | 0.619 |
 | Cellpose-SAM | 0.584 | 0.662 | 0.621 | 0.670 | 0.416 | 0.729 | 0.574 |
+| Cellpose | 0.512 | 0.179 | 0.266 | 0.640 | 0.170 | 0.409 | 0.257 |
+| StarDist | 0.383 | 0.474 | 0.424 | 0.631 | 0.267 | 0.646 | 0.477 |
+| MEDIAR | 0.637 | 0.341 | 0.444 | 0.674 | 0.299 | 0.591 | 0.419 |
+| InstanSeg | 0.535 | 0.684 | 0.601 | 0.665 | 0.400 | 0.735 | 0.582 |
 | Seeded watershed | 0.396 | 0.438 | 0.416 | 0.653 | 0.271 | 0.764 | 0.618 |
 
-These are the public masks retained in the release. The remaining available
-methods use the same metric columns when their masks are generated on the
-selected inputs.
+The corresponding label images, run manifests and method-specific provenance
+are retained under `benchmark/results/methods_cd45/`. The supplementary marker-variant table
+remains under `benchmark/results/supplementary/`.
 
 ## Step 4 and Step 5
 

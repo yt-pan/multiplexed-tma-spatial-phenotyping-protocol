@@ -11,18 +11,22 @@ NS22,CellSAM-CD45,CD45 high,110,83
 NS22,CellSAM-CD45,CD45 low,110,73
 NS22,CellSAM-CD45,CK high,110,87
 NS22,CellSAM-CD45,both below median,144,106
-NS22,CellSAM-zero,CD45 high,110,81
-NS22,CellSAM-zero,CD45 low,110,75
-NS22,CellSAM-zero,CK high,110,87
-NS22,CellSAM-zero,both below median,144,108
-NS22,CellSAM-CK,CD45 high,110,85
-NS22,CellSAM-CK,CD45 low,110,79
-NS22,CellSAM-CK,CK high,110,97
-NS22,CellSAM-CK,both below median,144,111
-NS22,CellSAM-ECAD,CD45 high,110,79
-NS22,CellSAM-ECAD,CD45 low,110,75
-NS22,CellSAM-ECAD,CK high,110,88
-NS22,CellSAM-ECAD,both below median,144,108
+NS22,Cellpose,CD45 high,110,30
+NS22,Cellpose,CD45 low,110,4
+NS22,Cellpose,CK high,110,19
+NS22,Cellpose,both below median,144,13
+NS22,StarDist,CD45 high,110,60
+NS22,StarDist,CD45 low,110,35
+NS22,StarDist,CK high,110,57
+NS22,StarDist,both below median,144,61
+NS22,MEDIAR,CD45 high,110,56
+NS22,MEDIAR,CD45 low,110,20
+NS22,MEDIAR,CK high,110,56
+NS22,MEDIAR,both below median,144,45
+NS22,InstanSeg,CD45 high,110,77
+NS22,InstanSeg,CD45 low,110,72
+NS22,InstanSeg,CK high,110,82
+NS22,InstanSeg,both below median,144,105
 NS58,Watershed,CD45 high,74,31
 NS58,Watershed,CD45 low,74,38
 NS58,Watershed,CK high,74,23
@@ -35,18 +39,22 @@ NS58,CellSAM-CD45,CD45 high,74,39
 NS58,CellSAM-CD45,CD45 low,74,52
 NS58,CellSAM-CD45,CK high,74,41
 NS58,CellSAM-CD45,both below median,91,63
-NS58,CellSAM-zero,CD45 high,74,39
-NS58,CellSAM-zero,CD45 low,74,52
-NS58,CellSAM-zero,CK high,74,42
-NS58,CellSAM-zero,both below median,91,65
-NS58,CellSAM-CK,CD45 high,74,47
-NS58,CellSAM-CK,CD45 low,74,54
-NS58,CellSAM-CK,CK high,74,52
-NS58,CellSAM-CK,both below median,91,64
-NS58,CellSAM-ECAD,CD45 high,74,39
-NS58,CellSAM-ECAD,CD45 low,74,56
-NS58,CellSAM-ECAD,CK high,74,47
-NS58,CellSAM-ECAD,both below median,91,65
+NS58,Cellpose,CD45 high,74,10
+NS58,Cellpose,CD45 low,74,15
+NS58,Cellpose,CK high,74,26
+NS58,Cellpose,both below median,91,26
+NS58,StarDist,CD45 high,74,17
+NS58,StarDist,CD45 low,74,26
+NS58,StarDist,CK high,74,20
+NS58,StarDist,both below median,91,36
+NS58,MEDIAR,CD45 high,74,13
+NS58,MEDIAR,CD45 low,74,18
+NS58,MEDIAR,CK high,74,27
+NS58,MEDIAR,both below median,91,27
+NS58,InstanSeg,CD45 high,74,36
+NS58,InstanSeg,CD45 low,74,53
+NS58,InstanSeg,CK high,74,44
+NS58,InstanSeg,both below median,91,62
 NS93,Watershed,CD45 high,176,74
 NS93,Watershed,CD45 low,176,64
 NS93,Watershed,CK high,176,57
@@ -59,15 +67,19 @@ NS93,CellSAM-CD45,CD45 high,176,126
 NS93,CellSAM-CD45,CD45 low,176,108
 NS93,CellSAM-CD45,CK high,176,99
 NS93,CellSAM-CD45,both below median,223,149
-NS93,CellSAM-zero,CD45 high,176,121
-NS93,CellSAM-zero,CD45 low,176,107
-NS93,CellSAM-zero,CK high,176,94
-NS93,CellSAM-zero,both below median,223,144
-NS93,CellSAM-CK,CD45 high,176,139
-NS93,CellSAM-CK,CD45 low,176,118
-NS93,CellSAM-CK,CK high,176,134
-NS93,CellSAM-CK,both below median,223,151
-NS93,CellSAM-ECAD,CD45 high,176,130
-NS93,CellSAM-ECAD,CD45 low,176,118
-NS93,CellSAM-ECAD,CK high,176,121
-NS93,CellSAM-ECAD,both below median,223,153
+NS93,Cellpose,CD45 high,176,37
+NS93,Cellpose,CD45 low,176,10
+NS93,Cellpose,CK high,176,28
+NS93,Cellpose,both below median,223,9
+NS93,StarDist,CD45 high,176,89
+NS93,StarDist,CD45 low,176,98
+NS93,StarDist,CK high,176,62
+NS93,StarDist,both below median,223,134
+NS93,MEDIAR,CD45 high,176,65
+NS93,MEDIAR,CD45 low,176,11
+NS93,MEDIAR,CK high,176,63
+NS93,MEDIAR,both below median,223,19
+NS93,InstanSeg,CD45 high,176,112
+NS93,InstanSeg,CD45 low,176,104
+NS93,InstanSeg,CK high,176,121
+NS93,InstanSeg,both below median,223,131

@@ -15,3 +15,13 @@ Step 4 reuses complete whole-cell and nuclear masks from Step 3 when available,
 or computes the missing inputs. Step 5 accepts the resulting directories with
 `--cell_mask_dir` and optional `--nucleus_mask_dir`, then writes named
 `cell_mask` and, when supplied, `nucleus_mask` channels to the merged OME-TIFF.
+
+## Public comparison inputs and marker choice
+
+The release comparison uses the three public COMET breast fields `NS22`,
+`NS58` and `NS93`, with 1,434 reference cells in total. Every method uses
+the same two-channel input, nuclear signal at channel 0 and CD45 at channel 1.
+CD45 is the common surface-marker channel for this comparison. The generated
+whole-cell labels and the InstanSeg nuclear labels are in
+`benchmark/results/methods_cd45/`, with run manifests in its `run_records/`
+subdirectory. The primary metric table is `benchmark/results/scores.csv`.

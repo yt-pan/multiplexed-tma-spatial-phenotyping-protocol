@@ -147,7 +147,7 @@ fig.legend([Line2D([],[],marker="o",ms=5,color=c,ls="") for c in pal],
 save(fig,"Figure_4")
 fig,axes=plt.subplots(1,2,figsize=(7,3.32))
 fig.subplots_adjust(left=.206,right=.98,bottom=.19,top=.865,wspace=.16)
-methods=["CellSAM-CD45","CellSAM-zero","CellSAM-CK","CellSAM-ECAD","Cellpose-SAM","Watershed"]
+methods=["CellSAM-CD45","Cellpose-SAM","Cellpose","StarDist","MEDIAR","InstanSeg","Watershed"]
 scores=pd.read_csv(w/"scores.csv")
 for i,fields in enumerate([["NS22","NS58","NS93","Pooled"],["Prec.","Recall","PQ","Dice"]]):
     ax=axes[i]
@@ -158,12 +158,12 @@ for i,fields in enumerate([["NS22","NS58","NS93","Pooled"],["Prec.","Recall","PQ
         grid=scores.pivot(index="method",columns="field",values="f1").loc[methods,fields].to_numpy()
     if not np.isfinite(grid).all():raise ValueError("Incomplete benchmark")
     ax.imshow(grid,cmap=grad,vmin=.20,vmax=.90,aspect="auto",interpolation="nearest")
-    for r in range(6):
+    for r in range(len(methods)):
         for c in range(4):
             v=grid[r,c]
             ax.text(c,r,f"{v:.3f}",ha="center",va="center",color="white" if v>.59 else "#071C24",fontsize=7.4,fontweight="bold" if not i and c==3 else "normal")
     ax.set_xticks(range(4),fields)
-    ax.set_yticks(range(6),["CellSAM + CD45","CellSAM nuclear","CellSAM + CK","CellSAM + E-cad.","Cellpose-SAM","Watershed"] if not i else [""]*6)
+    ax.set_yticks(range(len(methods)),["CellSAM + CD45","Cellpose-SAM","Cellpose","StarDist","MEDIAR","InstanSeg","Watershed"] if not i else [""]*len(methods))
     ax.tick_params(length=0)
     for sp in ax.spines.values():sp.set_visible(False)
     if not i:ax.axvline(2.5,color="white",lw=1.7)
