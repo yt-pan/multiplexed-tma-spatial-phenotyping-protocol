@@ -1,6 +1,6 @@
 # Reproducing the comparisons
 
-Run from Protocol. Set IM, SAM, CP and R_LIBS_USER as in [INSTALL.md](../docs/INSTALL.md). The commands below use Git Bash and absolute paths outside the package. Use a separate new workspace for each repetition. Keep each model on one GPU, one process at a time.
+Run from Protocol. Set IM, SAM, CP and R_LIBS_USER as in [INSTALL.md](../docs/INSTALL.md). The commands below use Bash and absolute paths outside the package. Use a separate new workspace for each repetition. Keep each model on one GPU, one process at a time.
 
 See [cross-platform checks](transfer/README.md) for Figure 6, Figures S7–S9, the additional masks, point matching, comparisons across measurement units and the tissue series.
 
@@ -16,7 +16,7 @@ The first command checks six source label maps, repeats seeded watershed, matche
 ## Fresh inference and independent scoring
 
 ~~~bash
-W="$(cygpath -am ../comparison)"
+W="$(cd .. && pwd)/comparison"
 mkdir "$W"
 "$IM" benchmark/prepare.py "$W/he" "$W/fields"
 "$IM" benchmark/prepare.py "$W/he" "$W/mm" --melanoma

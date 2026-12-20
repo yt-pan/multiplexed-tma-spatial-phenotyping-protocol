@@ -26,9 +26,9 @@ python benchmark/transfer/crosscheck.py
 The public crop replay requires the image environment, R, CellSAM, the matching CellSAM v1.1 weights and an activated CELESTA installation.
 
 ```bash
-source "$ENVROOT/images/Scripts/activate"
-export CELLSAM_PYTHON_BIN="$ENVROOT/cellsam/Scripts/python.exe"
-python examples/core03/replay.py --output ../crop --bash "C:/Program Files/Git/bin/bash.exe"
+source "$ENVROOT/images/bin/activate"
+export CELLSAM_PYTHON_BIN="$ENVROOT/cellsam/bin/python"
+python examples/core03/replay.py --output ../crop
 python examples/core03/compare.py ../crop
 ```
 

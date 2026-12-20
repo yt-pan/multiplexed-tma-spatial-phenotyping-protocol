@@ -1,13 +1,13 @@
 # Cross-platform checks
 
-Use the [design and timing note](DESIGN.md) to distinguish exploratory work from specified checks. Run the commands below from Protocol in Git Bash on Windows with absolute paths. Set IM, CP, SAM and R_LIBS_USER as in [installation](../../docs/INSTALL.md). Keep the three Python installations separate. Use a fresh work directory. The image environment uses Python 3.11 or later for hashlib.file_digest. Rscript must be on PATH for fits. Nothing here changes the two replay profiles.
+Use the [design and timing note](DESIGN.md) to distinguish exploratory work from specified checks. Run the commands below from Protocol in Bash on Linux or WSL2 with absolute paths. Set IM, CP, SAM and R_LIBS_USER as in [installation](../../docs/INSTALL.md). Keep the three Python installations separate. Use a fresh work directory. The image environment uses Python 3.11 or later for hashlib.file_digest. Rscript must be on PATH for fits. Nothing here changes the two replay profiles.
 
 ## Start from the packaged measurements
 
 ~~~bash
 T=benchmark/transfer
 D=benchmark/results/transfer
-W="$(cygpath -am ../transfer-run)"
+W="$(cd .. && pwd)/transfer-run"
 mkdir "$W"
 "$IM" "$T/offline.py"
 "$IM" "$T/figures.py" "$D" "$W/figures"

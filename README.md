@@ -21,7 +21,7 @@ Companion to *Protocol for spatial phenotyping of multiplexed COMET tissue micro
 
 ## Start here
 
-1. Extract the entire Protocol folder and open Git Bash there. Keep the folder structure intact. Verify its files with `sha256sum -c SHA256SUMS.txt` before running anything.
+1. Extract the entire Protocol folder and open a Bash shell there. Keep the folder structure intact. Verify its files with `sha256sum -c SHA256SUMS.txt` before running anything.
 2. Follow [installation](docs/INSTALL.md). The offline benchmark uses the image environment alone. The regression suite also uses Rscript. Image-to-table inference requires CellSAM, the matching weights and R with CELESTA. The optional multi-method segmentation benchmark has separate environments listed in [the segmentation guide](docs/SEGMENTATION_BENCHMARK.md).
 3. Use [the worked examples](examples/core03/README.md) for small, full-core and whole-slide runs. Use the [benchmark instructions](benchmark/README.md) to rerun predictions and phenotype checks.
 
