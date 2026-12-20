@@ -29,11 +29,13 @@ class SegmentationChecks(unittest.TestCase):
         self.assertEqual(methods.resolve_methods("cellpose"), ["cellpose"])
         self.assertEqual(methods.resolve_methods("all"), list(methods.DEFAULT_METHODS))
         registry = methods.load_registry()["methods"]
-        for name in ["mediar", "stardist", "cellpose", "instanseg", "cellotype"]:
+        for name in ["mediar", "stardist", "cellpose", "instanseg"]:
             self.assertIn(name, registry)
             self.assertTrue(registry[name]["package"])
             self.assertIn("checkpoint", registry[name])
         self.assertNotIn("mesmer", registry)
+        with self.assertRaises(ValueError):
+            methods.resolve_methods("cellotype")
 
     def test_instance_metrics(self):
         ref = np.zeros((12, 12), dtype=np.uint32)

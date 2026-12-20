@@ -3,17 +3,14 @@ param(
     [string]$EnvRoot,
     [string]$Python310 = "python",
     [string]$MediarSource,
-    [string]$MediarCommit = "0c936141292f76b54cfec9936b8936814b055029",
-    [string]$CelloTypePython = "python",
-    [switch]$DownloadCelloType,
-    [string[]]$CelloTypeFiles = @("tissuenet_model_0019999.pth")
+    [string]$MediarCommit = "0c936141292f76b54cfec9936b8936814b055029"
 )
 
 $ErrorActionPreference = "Stop"
 $env:PIP_NO_CACHE_DIR = "1"
 $ProtocolRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 if (-not $EnvRoot) { $EnvRoot = Join-Path $ProtocolRoot '..\comet-env' }
-$valid = @("cellsam", "cellpose-sam", "cellpose", "stardist", "mediar", "instanseg", "evaluator", "cellotype")
+$valid = @("cellsam", "cellpose-sam", "cellpose", "stardist", "mediar", "instanseg", "evaluator")
 if ($Methods -contains "all") { $Methods = $valid }
 $Methods = $Methods | ForEach-Object { $_.ToLowerInvariant() } | Select-Object -Unique
 $unknown = $Methods | Where-Object { $_ -notin $valid }
@@ -99,19 +96,7 @@ foreach ($method in $Methods) {
         }
         "instanseg" { Install-Requirements "instanseg" 'docs/requirements-instanseg-python310.txt' }
         "evaluator" { Install-Requirements "cellsegmentationevaluator" 'docs/requirements-cellsegmentationevaluator-python310.txt' }
-        "cellotype" {
-            Write-Host "CelloType installation is platform-specific and is not installed into the Windows venv bundle."
-            Write-Host "Use the official Python 3.8/Linux instructions in docs/SEGMENTATION_INSTALL.md."
-            if (-not $DownloadCelloType) { break }
-            $root = Join-Path $EnvRoot 'CelloType'
-            if (-not (Test-Path (Join-Path $root '.git'))) {
-                Invoke-CheckedCommand git clone https://github.com/maxpmx/CelloType.git $root
-            }
-            Push-Location $root
-            try { Invoke-CheckedCommand $CelloTypePython download.py @CelloTypeFiles --output-root $root }
-            finally { Pop-Location }
-        }
     }
 }
 
-Write-Host "Environment setup finished. Model weights are intentionally not downloaded unless -DownloadCelloType is supplied."
+Write-Host "Environment setup finished. Model weights are intentionally not downloaded unless an upstream method performs a first-use download."

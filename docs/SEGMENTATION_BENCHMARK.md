@@ -10,5 +10,5 @@ less docs/SEGMENTATION_INSTALL.md
 
 Step 3 writes `segmentation_manifest.csv`, `metrics.csv` and
 `segmentation_provenance.json`. It supports CellSAM, Cellpose-SAM, Cellpose,
-StarDist, MEDIAR, InstanSeg, CelloType and seeded watershed. Step 4 reuses
+StarDist, MEDIAR, InstanSeg and seeded watershed. Step 4 reuses
 complete matching masks or fills the missing inputs from a partial Step 3 run.

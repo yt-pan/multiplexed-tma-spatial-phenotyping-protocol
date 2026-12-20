@@ -19,7 +19,7 @@ import tifffile
 
 ROOT = Path(__file__).resolve().parents[3]
 REGISTRY_PATH = ROOT / "docs" / "segmentation_methods.json"
-DEFAULT_METHODS = ("cellsam", "cellpose_sam", "cellpose", "stardist", "mediar", "instanseg", "cellotype", "watershed")
+DEFAULT_METHODS = ("cellsam", "cellpose_sam", "cellpose", "stardist", "mediar", "instanseg", "watershed")
 
 
 def load_registry() -> dict:
@@ -31,7 +31,7 @@ def resolve_methods(value: str | Iterable[str]) -> list[str]:
     tokens = []
     for value in values:
         tokens.extend(x.strip().casefold() for x in value.split(",") if x.strip())
-    aliases = {"cpsam": "cellpose_sam", "instansag": "instanseg", "cellotype_like": "cellotype"}
+    aliases = {"cpsam": "cellpose_sam", "instansag": "instanseg"}
     if len(tokens) == 1 and tokens[0] in {"all", "*"}:
         return list(DEFAULT_METHODS)
     output = []

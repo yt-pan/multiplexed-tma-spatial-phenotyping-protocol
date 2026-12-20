@@ -2,7 +2,7 @@
 
 This tag publishes the audited COMET-TMA-1.0.0-rc.8 protocol source and its reproducibility evidence.
 
-This candidate includes the selective segmentation installer fixes, fresh environment checks for Cellpose, StarDist, MEDIAR, InstanSeg and the evaluator, and the documented CelloType downloader limitation.
+This candidate includes the selective segmentation installer fixes and fresh environment checks for Cellpose, StarDist, MEDIAR, InstanSeg and the evaluator.
 
 ## Start here
 

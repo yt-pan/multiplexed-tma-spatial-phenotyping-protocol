@@ -12,9 +12,6 @@ Options:
   --python310 PATH            Python 3.10 executable for venvs
   --mediar-source PATH        Existing MEDIAR git checkout
   --mediar-commit SHA         Expected MEDIAR source commit
-  --cellotype-python PATH     Python 3.8 executable for CelloType downloader
-  --download-cellotype        Download selected CelloType checkpoints
-  --cellotype-files LIST      Comma-separated CelloType checkpoint filenames
   -h, --help                  Show this message
 EOF
 }
@@ -26,9 +23,6 @@ MANAGER="${MANAGER:-auto}"
 PYTHON310="${PYTHON310:-python3.10}"
 MEDIAR_SOURCE="${MEDIAR_SOURCE:-}"
 MEDIAR_COMMIT="${MEDIAR_COMMIT:-0c936141292f76b54cfec9936b8936814b055029}"
-CELLOTYPE_PYTHON="${CELLOTYPE_PYTHON:-python3.8}"
-DOWNLOAD_CELLOTYPE=0
-CELLOTYPE_FILES="tissuenet_model_0019999.pth"
 METHODS="cellsam"
 export PIP_NO_CACHE_DIR=1
 
@@ -40,9 +34,6 @@ while (($#)); do
         --python310) PYTHON310="$2"; shift 2 ;;
         --mediar-source) MEDIAR_SOURCE="$2"; shift 2 ;;
         --mediar-commit) MEDIAR_COMMIT="$2"; shift 2 ;;
-        --cellotype-python) CELLOTYPE_PYTHON="$2"; shift 2 ;;
-        --download-cellotype) DOWNLOAD_CELLOTYPE=1; shift ;;
-        --cellotype-files) CELLOTYPE_FILES="$2"; shift 2 ;;
         -h|--help) usage; exit 0 ;;
         *) echo "Unknown option: $1" >&2; usage >&2; exit 2 ;;
     esac
@@ -60,7 +51,7 @@ if [[ "$MANAGER" == "mamba" ]] && ! command -v mamba >/dev/null 2>&1; then
     exit 1
 fi
 
-VALID=(cellsam cellpose-sam cellpose stardist mediar instanseg evaluator cellotype)
+VALID=(cellsam cellpose-sam cellpose stardist mediar instanseg evaluator)
 IFS=',' read -r -a REQUESTED <<< "$METHODS"
 SELECTED=()
 for method in "${REQUESTED[@]}"; do
@@ -149,17 +140,6 @@ for method in "${SELECTED[@]}"; do
             "$python" -m pip install napari napari-plugin-engine PyQt5
             "$python" -m pip install --editable "$MEDIAR_SOURCE"
             echo "Installed MEDIAR commit $MEDIAR_COMMIT in $python"
-            ;;
-        cellotype)
-            echo "CelloType uses the official Python 3.8/Linux environment."
-            if (( DOWNLOAD_CELLOTYPE )); then
-                root="$ENV_ROOT/CelloType"
-                if [[ ! -d "$root/.git" ]]; then
-                    git clone https://github.com/maxpmx/CelloType.git "$root"
-                fi
-                IFS=',' read -r -a files <<< "$CELLOTYPE_FILES"
-                (cd "$root" && "$CELLOTYPE_PYTHON" download.py "${files[@]}" --output-root "$root")
-            fi
             ;;
     esac
 done

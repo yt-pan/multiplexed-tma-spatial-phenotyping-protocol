@@ -60,4 +60,4 @@ Step 3 now provides an optional multi-method cell-segmentation benchmark. It sup
 
 ## rc.7 scope
 
-The release adds a selective installation guide and a method selector script. Model weights remain opt-in. CelloType is documented using the official verified downloader and its platform-specific inference requirements. The registry records the available CelloType checkpoint hashes while keeping the COMET runner's channel-contract decision explicit.
+The release adds a selective installation guide and a method selector script. Model weights remain opt-in. The registry records method versions, source revisions and checkpoint hashes while keeping the COMET runner's channel-contract decision explicit.

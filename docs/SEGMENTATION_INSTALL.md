@@ -25,7 +25,6 @@ The selector accepts the following method IDs.
 | `mediar` | `mediar` | MEDIAR source commit `0c936141...` | Supply the recorded model files |
 | `instanseg` | `instanseg` | `instanseg-torch==0.1.2` | Selected model on first use |
 | `evaluator` | `cellsegmentationevaluator` | `CellSegmentationEvaluator==1.5.17` | No weights |
-| `cellotype` | official environment | CelloType with Detectron2 and MaskDINO | Select and download a checkpoint |
 
 The complete versions, source revisions, checkpoint names and hashes are in
 [`segmentation_methods.json`](segmentation_methods.json).
@@ -71,38 +70,6 @@ bash scripts/install_segmentation_envs.sh \
 The checkout must be at commit
 `0c936141292f76b54cfec9936b8936814b055029`. Keep the supplied `main_model.pth`
 and `sub_model.pth` files and record their hashes in the output provenance.
-
-## CelloType
-
-CelloType's official inference environment has a different dependency stack.
-The selector can download and verify public checkpoints without installing
-Detectron2 or MaskDINO.
-
-```bash
-bash scripts/install_segmentation_envs.sh \
-  --manager mamba \
-  --env-root "$COMET_TMA_ENV_ROOT" \
-  --methods cellotype \
-  --cellotype-python python3.8 \
-  --download-cellotype \
-  --cellotype-files tissuenet_model_0019999.pth
-```
-
-The official downloader can also be used directly.
-
-```bash
-git clone https://github.com/maxpmx/CelloType.git
-cd CelloType
-python download.py --list
-python download.py tissuenet_model_0019999.pth
-```
-
-Other public checkpoints include `crc_model_0005999.pth`,
-`xenium_model_0001499.pth` and `cellpose_model_0001999.pth`. Select a checkpoint
-whose training data, input channels and output class vocabulary match the
-analysis. A downloaded checkpoint alone does not make an arbitrary panel a
-valid CelloType input. Use `--method-command` or `--precomputed` and retain the
-channel mapping, checkpoint hash and output mask in `segmentation_provenance.json`.
 
 ## Run the benchmark
 
@@ -176,7 +143,7 @@ Expected summary shape
 ```json
 {
   "mode": "benchmark",
-  "methods": ["cellsam", "cellpose_sam", "cellpose", "stardist", "mediar", "instanseg", "cellotype", "watershed"],
+  "methods": ["cellsam", "cellpose_sam", "cellpose", "stardist", "mediar", "instanseg", "watershed"],
   "rows": "number of inputs multiplied by number of methods",
   "ok": "successful masks",
   "failed": "optional backends that were unavailable",

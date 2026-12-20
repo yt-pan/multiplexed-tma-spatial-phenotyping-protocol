@@ -117,20 +117,8 @@ bash scripts/install_segmentation_envs.sh \
 ```
 
 The available method IDs are `cellsam`, `cellpose-sam`, `cellpose`, `stardist`,
-`mediar`, `instanseg`, `evaluator` and `cellotype`. Use `--methods all` to
-install every package-managed environment. CelloType is handled separately
-because its official inference stack requires Python 3.8, Detectron2, MaskDINO
-and compiled operators.
-
-```bash
-bash scripts/install_segmentation_envs.sh \
-  --manager mamba \
-  --env-root "$COMET_TMA_ENV_ROOT" \
-  --methods cellotype \
-  --cellotype-python python3.8 \
-  --download-cellotype \
-  --cellotype-files tissuenet_model_0019999.pth
-```
+`mediar`, `instanseg` and `evaluator`. Use `--methods all` to install every
+package-managed environment.
 
 The method versions, source revisions, checkpoint names and hashes are listed
 in `docs/segmentation_methods.json`. The complete installation matrix is in
