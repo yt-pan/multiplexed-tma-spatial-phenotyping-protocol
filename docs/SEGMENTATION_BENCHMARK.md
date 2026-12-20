@@ -79,7 +79,7 @@ whether it was reused or computed during Step 4.
 ## Method records
 
 The authoritative method table is [`segmentation_methods.json`](segmentation_methods.json).
-The registry records fixed hashes for the retained CellSAM, Cellpose-SAM, StarDist, MEDIAR and InstanSeg checkpoints. The Cellpose `cyto3` model is a built-in model from the pinned Cellpose 3.x environment. CelloType has no retained checkpoint in this workspace, so that field remains explicit. The runner records the supplied
+The registry records fixed hashes for the retained CellSAM, Cellpose-SAM, StarDist, MEDIAR and InstanSeg checkpoints, as well as the ordinary Cellpose `cyto3` model file observed in the pinned Cellpose 3.x environment. CelloType has no retained checkpoint in this workspace, so that field remains explicit. The runner records the supplied
 path and observed SHA-256 whenever a checkpoint is supplied, which prevents a
 missing historical record from being replaced by an inferred version.
 
