@@ -11,7 +11,7 @@
       "checkpoint": "cellsam_base_v1.1.pt",
       "checkpoint_sha256": "fc09b0c4ed0351fd9e61c0e12f465fd3053ea381080f1eda601984011758cce4",
       "citation": "Marks et al., Nature Methods 22, 2585-2593 (2025)",
-      "status": "tested_in_rc5"
+      "status": "tested_in_rc6"
     },
     "cellpose_sam": {
       "display_name": "Cellpose-SAM",
@@ -21,7 +21,17 @@
       "checkpoint": "cpsam",
       "checkpoint_sha256": "e1440429eb384f95afe32bcba6510f90d518eaedc917ede549bed6804004abe2",
       "citation": "Pachitariu et al., bioRxiv 2025.04.28.651001",
-      "status": "tested_in_rc5"
+      "status": "tested_in_rc6"
+    },
+    "cellpose": {
+      "display_name": "Cellpose",
+      "backend": "cellpose",
+      "environment": "cellpose-legacy",
+      "package": "cellpose==3.1.1.1",
+      "checkpoint": "cyto3",
+      "checkpoint_sha256": null,
+      "citation": "Stringer et al., Nature Methods 18, 100-106 (2021)",
+      "status": "supported_backend_requires_cellpose_3"
     },
     "stardist": {
       "display_name": "StarDist",
@@ -47,16 +57,6 @@
       "source_path_recorded_locally": "local MEDIAR source tree retained during development",
       "citation": "Lee et al., PMLR 212, 1-16 (2023)",
       "status": "historical_method_and_local_environment"
-    },
-    "mesmer": {
-      "display_name": "Mesmer",
-      "backend": "mesmer",
-      "environment": "deepcell",
-      "package": "DeepCell==0.12.10",
-      "checkpoint": "Mesmer application weights downloaded by DeepCell",
-      "checkpoint_sha256": null,
-      "citation": "Greenwald et al., Nature Biotechnology 40, 1847-1856 (2022)",
-      "status": "optional_backend"
     },
     "instanseg": {
       "display_name": "InstanSeg",
@@ -86,7 +86,7 @@
       "checkpoint": null,
       "checkpoint_sha256": null,
       "citation": "Protocol baseline using scikit-image watershed",
-      "status": "tested_in_rc5"
+      "status": "tested_in_rc6"
     }
   },
   "historical_note": "The archive records package versions for the environments that were retained. A missing checkpoint hash is explicit and causes the run manifest to record the supplied path and observed hash when a user provides one. It must not be replaced by an inferred value."

@@ -92,6 +92,8 @@ def run_builtin(method: str, source: Path, target: Path, args, method_python: di
     model_name = args.model_name
     if method == "stardist":
         model_name = args.stardist_model_name
+    elif method == "cellpose":
+        model_name = args.cellpose_model_name
     elif method == "instanseg":
         model_name = args.instanseg_model_name
     checkpoint = method_checkpoints.get(method)
@@ -189,6 +191,7 @@ def main() -> None:
     p.add_argument("--pixel-size", type=float, default=0.28)
     p.add_argument("--model-name", default="2D_versatile_fluo")
     p.add_argument("--stardist-model-name", default="2D_versatile_fluo")
+    p.add_argument("--cellpose-model-name", default="cyto3")
     p.add_argument("--instanseg-model-name", default="fluorescence_nuclei_and_cells")
     p.add_argument("--checkpoint")
     p.add_argument("--mediar-root", type=Path)

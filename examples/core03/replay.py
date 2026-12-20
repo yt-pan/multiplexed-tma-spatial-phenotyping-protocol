@@ -173,7 +173,7 @@ def main():
     parser.add_argument("--rscript", default=os.environ.get("R_SCRIPT_BIN", "Rscript"))
     parser.add_argument("--model", default=None, help="Optional CellSAM checkpoint path")
     parser.add_argument("--benchmark-methods", default=None,
-                        help="Optional Step 3 methods, for example cellsam,cellpose_sam,stardist,mediar")
+                        help="Optional Step 3 methods, for example cellsam,cellpose_sam,cellpose,stardist,mediar")
     parser.add_argument("--benchmark-sample-size", type=int, default=None)
     parser.add_argument("--benchmark-sample-fraction", type=float, default=None)
     parser.add_argument("--benchmark-ground-truth-dir", type=Path, default=None)

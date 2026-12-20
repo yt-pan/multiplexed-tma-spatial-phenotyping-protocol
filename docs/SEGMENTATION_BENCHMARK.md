@@ -5,19 +5,20 @@ The benchmark is Step 3. Final cell segmentation is Step 4.
 
 ## Step 3
 
-Use one or more method IDs. `all` expands to CellSAM, Cellpose-SAM, StarDist,
-MEDIAR, Mesmer, InstanSeg, CelloType and the seeded watershed baseline.
+Use one or more method IDs. `all` expands to CellSAM, Cellpose-SAM, Cellpose,
+StarDist, MEDIAR, InstanSeg, CelloType and the seeded watershed baseline.
 
 ```bash
 bash scripts/step03_cell_segmentation/run_step03_segmentation_benchmark.sh \
   --input-dir step02_tissue/Slide \
   --output-dir step03_benchmark \
-  --methods cellsam,cellpose_sam,stardist,mediar,mesmer,instanseg,cellotype \
+  --methods cellsam,cellpose_sam,cellpose,stardist,mediar,instanseg,cellotype \
   --sample-fraction 0.10 \
   --ground-truth-dir annotations \
   --metrics both \
   --method-python cellsam="C:/Users/you/miniconda3/envs/cellsam/python.exe" \
   --method-python cellpose_sam="C:/Users/you/miniconda3/envs/cellpose/python.exe" \
+  --method-python cellpose="C:/Users/you/miniconda3/envs/cellpose-legacy/python.exe" \
   --method-python stardist="C:/Users/you/miniconda3/envs/stardist/python.exe" \
   --continue-on-error
 ```
@@ -34,6 +35,11 @@ that contains `CellSegmentationEvaluator`. The historical package record in
 this workspace is 1.5.17. `--metrics internal` is a lightweight reference-free
 QC option that can be added later to a run without changing the segmentation
 masks. It is not a substitute for a CSE quality score.
+
+Cellpose uses the non-SAM `cyto3` model from Cellpose 3.x. Keep it in a separate
+environment from Cellpose-SAM because Cellpose 4.x exposes the SAM model API and
+does not provide the legacy `models.Cellpose` class. The runner fails clearly if
+the selected interpreter is Cellpose 4.x.
 
 MEDIAR is supported through its local Python package and model directory when
 `--mediar-root` points to the directory containing `weights/main_model.pth` and
@@ -73,8 +79,7 @@ whether it was reused or computed during Step 4.
 ## Method records
 
 The authoritative method table is [`segmentation_methods.json`](segmentation_methods.json).
-The registry records fixed hashes for the retained CellSAM, Cellpose-SAM, StarDist, MEDIAR and InstanSeg checkpoints. Mesmer weights are downloaded by DeepCell and CelloType has no retained checkpoint in this workspace, so those fields remain explicit. The runner records the supplied
+The registry records fixed hashes for the retained CellSAM, Cellpose-SAM, StarDist, MEDIAR and InstanSeg checkpoints. The Cellpose `cyto3` model is a built-in model from the pinned Cellpose 3.x environment. CelloType has no retained checkpoint in this workspace, so that field remains explicit. The runner records the supplied
 path and observed SHA-256 whenever a checkpoint is supplied, which prevents a
 missing historical record from being replaced by an inferred version.
-
 

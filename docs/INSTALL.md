@@ -1,4 +1,4 @@
-# Environment reconstruction for 1.0.0-rc.5
+# Environment reconstruction for 1.0.0-rc.6
 
 Run commands in Git Bash from the extracted Protocol directory. Use short, writable paths. Bash, curl, 64-bit Rscript 4.4.1, and 64-bit Python 3.13.7 and 3.10.16 must be available. For Python use the two base interpreter paths on your system in place of the first two variables. Keep the installed environments outside the release tree. All pip pins are for Windows x64. This revision was tested with Windows 11, an i5-13600K, 64 GB RAM and an RTX 4070. GPU inference requires a compatible NVIDIA driver. Confirm that the selected Python binaries report the intended versions. If using PowerShell to run replay.py, pass --bash "C:/Program Files/Git/bin/bash.exe" explicitly to avoid selecting WSL.
 
@@ -77,9 +77,9 @@ implementing this release reported the following versions.
 |---|---|---|
 | CellSAM | `cellsam` | `cellSAM==0.0.dev1`, source commit `b7ece01...`, base v1.1 checkpoint hash in the registry |
 | Cellpose-SAM | `cellpose` | `cellpose==4.0.2`, `cpsam` checkpoint hash in the registry |
+| Cellpose | `cellpose-legacy` | `cellpose==3.1.1.1`, built-in `cyto3` model |
 | StarDist | `stardist` | `stardist==0.9.1`, `2D_versatile_fluo`, weights and thresholds hashes in the registry |
 | MEDIAR | `mediar-napari` | `mediar==0.0.1`, two local model hashes in the registry |
-| Mesmer | `deepcell` | `DeepCell==0.12.10`, requires a valid `DEEPCELL_ACCESS_TOKEN` when weights are not cached |
 | InstanSeg | user supplied | model `fluorescence_nuclei_and_cells` version 0.1.1 and checkpoint hash in the registry |
 | CelloType | user supplied | external command or precomputed mask, because no redistributable package/checkpoint was retained |
 | CellSegmentationEvaluator | `cellsegmentationevaluator` | package `1.5.17` in the retained local environment |
@@ -88,5 +88,16 @@ The complete records are in [`segmentation_methods.json`](segmentation_methods.j
 The release does not embed third-party weights. When a method uses a local
 checkpoint, pass its path through the method-specific option and retain the
 generated `segmentation_provenance.json` with the results.
+
+Create the legacy Cellpose environment separately from the Cellpose-SAM
+environment. The non-SAM runner requires the Cellpose 3.x `models.Cellpose`
+API and uses its built-in `cyto3` model.
+
+~~~bash
+"$P310" -m venv "$ENVROOT/cellpose-legacy"
+export CELLPOSE_LEGACY_PYTHON_BIN="$ENVROOT/cellpose-legacy/Scripts/python.exe"
+"$CELLPOSE_LEGACY_PYTHON_BIN" -m pip install -r docs/requirements-cellpose-legacy-python310.txt
+"$CELLPOSE_LEGACY_PYTHON_BIN" -c 'from cellpose import models; print(models.Cellpose)'
+~~~
 
 On a later shell session restore ENVROOT, IM, SAM, CP, CELLSAM_PYTHON_BIN and R_LIBS_USER to the installed paths. Do not repeat installation over an existing run. Start with the [crop](../examples/core03/README.md).

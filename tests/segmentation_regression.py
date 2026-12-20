@@ -26,13 +26,14 @@ methods = load("segmentation_methods", SCRIPT_ROOT / "segmentation_methods.py")
 class SegmentationChecks(unittest.TestCase):
     def test_method_aliases_and_registry(self):
         self.assertEqual(methods.resolve_methods("instansag"), ["instanseg"])
-        self.assertEqual(methods.resolve_methods("cellpose"), ["cellpose_sam"])
+        self.assertEqual(methods.resolve_methods("cellpose"), ["cellpose"])
         self.assertEqual(methods.resolve_methods("all"), list(methods.DEFAULT_METHODS))
         registry = methods.load_registry()["methods"]
-        for name in ["mediar", "stardist", "mesmer", "instanseg", "cellotype"]:
+        for name in ["mediar", "stardist", "cellpose", "instanseg", "cellotype"]:
             self.assertIn(name, registry)
             self.assertTrue(registry[name]["package"])
             self.assertIn("checkpoint", registry[name])
+        self.assertNotIn("mesmer", registry)
 
     def test_instance_metrics(self):
         ref = np.zeros((12, 12), dtype=np.uint32)

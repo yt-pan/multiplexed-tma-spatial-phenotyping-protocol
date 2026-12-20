@@ -42,17 +42,20 @@ def predict(method: str, nuclear: np.ndarray, support: np.ndarray, args) -> np.n
         model = models.CellposeModel(gpu=args.device.startswith("cuda"), pretrained_model=args.checkpoint or "cpsam")
         return model.eval(image, channel_axis=-1, normalize=True, diameter=None,
                           flow_threshold=0.4, cellprob_threshold=0.0, batch_size=args.batch_size)[0]
+    if method == "cellpose":
+        from cellpose import models
+        if not hasattr(models, "Cellpose"):
+            raise RuntimeError("The non-SAM Cellpose backend requires Cellpose 3.x with models.Cellpose. Use cellpose_sam for Cellpose 4.x.")
+        model_type = args.checkpoint or args.model_name
+        model = models.Cellpose(gpu=args.device.startswith("cuda"), model_type=model_type)
+        masks = model.eval(image, channels=[1, 2], diameter=None, normalize=True)[0]
+        return masks
     if method == "stardist":
         from csbdeep.utils import normalize
         from stardist.models import StarDist2D
         model = StarDist2D.from_pretrained(args.model_name)
         labels, _ = model.predict_instances(normalize(nuclear), axes="YX")
         return labels
-    if method == "mesmer":
-        from deepcell.applications import Mesmer
-        app = Mesmer()
-        # Mesmer expects a batch and a two-channel image with nuclear followed by membrane/cytoplasm.
-        return app.predict(image[None, ...], image_mpp=args.pixel_size)[0]
     if method == "instanseg":
         import torch
         from instanseg import InstanSeg
