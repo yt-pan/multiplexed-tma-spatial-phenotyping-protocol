@@ -12,6 +12,7 @@ This candidate includes the selective segmentation installer fixes and fresh env
 - [Cross-platform transfer checks](benchmark/transfer/README.md)
 - [Source and use terms](NOTICE.md)
 - [SHA-256 manifest](SHA256SUMS.txt)
+- [Final submission checklist](docs/FINAL_SUBMISSION_CHECKLIST.md)
 
 Run the offline checks after installing the image environment described in `docs/INSTALL.md`.
 

@@ -1,44 +1,39 @@
-# Selective installation for segmentation methods
+# Cell segmentation comparison and mask files
 
-This guide is for users who want to compare several segmentation backends. Run
-it from the extracted `Protocol` directory in Bash. Mamba creates one isolated
-prefix for each method and the selector installs only the methods requested by
-the user. Model weights remain under the upstream providers' terms.
+This guide compares the available cell-segmentation methods after Step 2 has
+created tissue-selected images. It also describes the label files accepted by
+Steps 3–5 and by `CellSegmentationEvaluator`.
 
-## Choose the environments
+## Available methods
 
-Set a user-owned root once. The same root is used by the benchmark commands.
-
-```bash
-export COMET_TMA_ENV_ROOT="${COMET_TMA_ENV_ROOT:-$HOME/.cache/comet-tma/envs}"
-mkdir -p "$COMET_TMA_ENV_ROOT"
-```
-
-The selector accepts the following method IDs.
-
-| Method ID | Environment prefix | Recorded package or model | Weight behavior |
+| Method ID | Environment | Recorded model or source | Nuclear mask from the method |
 |---|---|---|---|
-| `cellsam` | `cellsam` | CellSAM source `b7ece01...` | Supply the v1.1 checkpoint |
-| `cellpose-sam` | `cellpose-sam` | `cellpose==4.0.2`, `cpsam` | Downloaded on first use |
-| `cellpose` | `cellpose-legacy` | `cellpose==3.1.1.1`, `cyto3` | Downloaded on first use |
-| `stardist` | `stardist` | `numpy<2`, `tensorflow==2.15.1`, `stardist==0.9.1` | `2D_versatile_fluo` on first use |
-| `mediar` | `mediar` | MEDIAR source commit `0c936141...` | Supply the recorded model files |
-| `instanseg` | `instanseg` | `instanseg-torch==0.1.2` | Selected model on first use |
-| `evaluator` | `cellsegmentationevaluator` | `CellSegmentationEvaluator==1.5.17` | No weights |
+| `cellsam` | `cellsam` | CellSAM source `b7ece01...`, v1.1 checkpoint | No |
+| `cellpose-sam` | `cellpose-sam` | `cellpose==4.0.2`, `cpsam` | No |
+| `cellpose` | `cellpose-legacy` | `cellpose==3.1.1.1`, `cyto3` | No |
+| `stardist` | `stardist` | `stardist==0.9.1`, `2D_versatile_fluo` | No |
+| `mediar` | `mediar` | MEDIAR source commit `0c936141...` | No |
+| `instanseg` | `instanseg` | `instanseg-torch==0.1.2`, `fluorescence_nuclei_and_cells` | Yes, cells and nuclei |
+| `watershed` | image environment | Protocol baseline using scikit-image | No |
+| `evaluator` | `cellsegmentationevaluator` | `CellSegmentationEvaluator==1.5.17` | Evaluation only |
 
-The complete versions, source revisions, checkpoint names and hashes are in
+The full source revisions, model names and checkpoint hashes are in
 [`segmentation_methods.json`](segmentation_methods.json).
 
 ## Install selected methods with Mamba
 
 ```bash
+export COMET_TMA_ENV_ROOT="${COMET_TMA_ENV_ROOT:-$HOME/.cache/comet-tma/envs}"
+mkdir -p "$COMET_TMA_ENV_ROOT"
+
 bash scripts/install_segmentation_envs.sh \
   --manager mamba \
   --env-root "$COMET_TMA_ENV_ROOT" \
-  --methods cellpose-sam,cellpose,stardist,mediar,instanseg,evaluator
+  --methods cellsam,cellpose-sam,cellpose,stardist,mediar,instanseg,evaluator
 ```
 
-Install every package-managed method with the following command.
+To install all seven segmentation methods and the evaluator, use
+`--methods all`.
 
 ```bash
 bash scripts/install_segmentation_envs.sh \
@@ -47,36 +42,90 @@ bash scripts/install_segmentation_envs.sh \
   --methods all
 ```
 
-The selector creates the Python executable at
-`$COMET_TMA_ENV_ROOT/<method>/bin/python`. It checks every external command and
-stops on an installation failure. Use `--manager venv` when Mamba is not
-available. The same method-specific requirements are then installed in Python
-3.10 virtual environments.
+The selector creates one environment per method. It does not download weights
+unless the upstream package downloads a model on first use. The CellSAM,
+MEDIAR and checkpoint paths used for inference must be supplied explicitly and
+are recorded in `segmentation_provenance.json`.
 
-## MEDIAR
+## Input channels
 
-MEDIAR is installed from its public source repository because it is not a PyPI
-distribution. The selector checks out the pinned source commit. A retained
-checkout can be supplied explicitly.
+The workflow passes two image channels to the methods. Set `--nuclear-index`
+to the DAPI or nuclear channel and `--support-index` to the membrane or marker
+channel in the original Step 2 image. The indices are zero-based and are
+checked against the image shape. Keep the original channel metadata with the
+run so that the selected channels can be reviewed.
+
+For example, this command uses the first channel as nuclear signal and the
+second channel as the support signal.
 
 ```bash
-bash scripts/install_segmentation_envs.sh \
-  --manager mamba \
-  --env-root "$COMET_TMA_ENV_ROOT" \
-  --methods mediar \
-  --mediar-source "$HOME/software/mediar-napari"
+--nuclear-index 0 \
+--support-index 1
 ```
 
-The checkout must be at commit
-`0c936141292f76b54cfec9936b8936814b055029`. Keep the supplied `main_model.pth`
-and `sub_model.pth` files and record their hashes in the output provenance.
+## Cell and nuclear label files
 
-## Run the benchmark
+A label file is a two-dimensional integer TIFF. Background is `0`, and each
+object has one positive integer label. A cell label image and its nuclear label
+image must have the same shape and coordinate system.
 
-The benchmark accepts any subset of the installed methods. It can run on a
-sample or the complete input directory. The example below requests every
-registered backend and continues when an optional backend has not been
-configured.
+Step 3 writes the following files for each method and input.
+
+```text
+03_benchmark/<method>/<relative-input-path>/<stem>_<method>_mask.tiff
+03_benchmark/<method>/<relative-input-path>/<stem>_<method>_nucleus_mask.tiff
+```
+
+The nuclear file is written automatically for InstanSeg when the
+`fluorescence_nuclei_and_cells` model is used. The other methods write the
+whole-cell result only. Their `segmentation_manifest.csv` row records
+`mask_pair_status=missing` until a nuclear label image is supplied.
+
+External results can be used without changing the pipeline code. Put the
+whole-cell labels in a directory with the same relative layout as the input,
+then provide the method directory. Provide the matching nuclear labels with
+`--precomputed-nucleus`.
+
+```bash
+bash scripts/step03_cell_segmentation/run_step03_segmentation_benchmark.sh \
+  --input-dir ../run/02_tissue/Slide \
+  --output-dir ../run/03_benchmark \
+  --methods cellsam \
+  --precomputed cellsam=$HOME/results/cellsam/cell_masks \
+  --precomputed-nucleus cellsam=$HOME/results/cellsam/nucleus_masks \
+  --metrics ground_truth \
+  --ground-truth-dir ../annotations
+```
+
+An external command can create both files by using the `{output}` and
+`{nucleus_output}` placeholders in `--method-command`. The command must write
+integer TIFF label images with the same shape as the source image.
+
+## CellSegmentationEvaluator requirements
+
+`CellSegmentationEvaluator` requires a pair of labels for every input. The
+pair consists of a whole-cell label image and a nuclear label image. The
+workflow no longer substitutes the cell mask for the nuclear mask.
+
+There are two supported ways to provide the pair.
+
+- InstanSeg writes both files automatically.
+- For another method, use `--nucleus-mask-dir` with a directory of matching
+  nuclear label images, or use `--precomputed-nucleus` when the method result
+  is supplied as a precomputed directory.
+
+Ground-truth metrics such as precision, recall, F1, mean IoU, panoptic quality,
+Dice and foreground IoU only require the cell label image and a ground-truth
+cell label image. Use `--metrics ground_truth` when no nuclear pair is
+available. Use `--metrics both` when both annotation labels and the paired
+nuclear masks are available.
+
+## Run the cell-segmentation comparison
+
+This command compares all seven methods on the selected inputs. It computes
+annotation-based metrics and uses the recorded environments for the methods.
+The CellSegmentationEvaluator metrics require a matching nuclear-label
+directory for methods that do not generate one.
 
 ```bash
 bash scripts/step03_cell_segmentation/run_step03_segmentation_benchmark.sh \
@@ -86,88 +135,101 @@ bash scripts/step03_cell_segmentation/run_step03_segmentation_benchmark.sh \
   --sample-fraction 0.10 \
   --ground-truth-dir ../annotations \
   --metrics both \
+  --nuclear-index 0 \
+  --support-index 1 \
   --method-python cellsam="$COMET_TMA_ENV_ROOT/cellsam/bin/python" \
   --method-python cellpose_sam="$COMET_TMA_ENV_ROOT/cellpose-sam/bin/python" \
   --method-python cellpose="$COMET_TMA_ENV_ROOT/cellpose-legacy/bin/python" \
   --method-python stardist="$COMET_TMA_ENV_ROOT/stardist/bin/python" \
+  --method-python mediar="$COMET_TMA_ENV_ROOT/mediar/bin/python" \
+  --method-python instanseg="$COMET_TMA_ENV_ROOT/instanseg/bin/python" \
   --evaluator-python "$COMET_TMA_ENV_ROOT/cellsegmentationevaluator/bin/python" \
+  --nucleus-mask-dir ../nucleus_labels \
+  --checkpoint "$HOME/.cache/comet-tma/models/cellsam_base_v1.1.pt" \
   --continue-on-error
 ```
 
-For a complete run, omit `--sample-fraction`. If no ground-truth directory is
-available, use `--metrics cse` and provide `--evaluator-python`. If ground truth
-is available, `--metrics both` writes both annotation-based and reference-free
-metrics. `--nucleus-mask-dir` adds paired nucleus masks to the evaluator call.
+Omit `--sample-fraction` for all inputs. If no ground-truth labels are
+available, use `--metrics cse`. Rows without a nuclear pair are marked as
+failed for evaluator metrics and remain visible in `metrics.csv` and
+`segmentation_manifest.csv`.
 
-## Metrics written for every method
+## Metrics written for each method
 
-`metrics.csv` is long-format. Each successful method and input contributes a
-row for each requested metric source.
+The annotation-based metrics are written when a ground-truth cell label image
+is supplied.
 
-| Metric group | Columns or fields | When it is produced |
-|---|---|---|
-| Instance matching | `precision`, `recall`, `f1`, `mean_iou` | Ground-truth labels are supplied |
-| Boundary and region overlap | `pq`, `dice`, `foreground_iou` | Ground-truth labels are supplied |
-| Error structure | `split_ref`, `merged_pred`, `tp`, `fp`, `fn` | Ground-truth labels are supplied |
-| Reference-free evaluation | All scalar fields returned by `CellSegmentationEvaluator` | `--metrics cse` or `--metrics both` |
-| Run accounting | `method`, `relative_path`, `metric_source`, `metric_status` | Every requested method |
+| Metric group | Columns |
+|---|---|
+| Detection | `precision`, `recall`, `f1` |
+| Instance overlap | `mean_iou`, `pq` |
+| Foreground overlap | `dice`, `foreground_iou`, `intersection`, `area_sum` |
+| Error counts | `tp`, `fp`, `fn`, `split_ref`, `merged_pred` |
+| Evaluator output | All scalar fields returned by `CellSegmentationEvaluator` |
+| Run records | `method`, `relative_path`, `mask_pair_status`, `source_sha256`, `mask_sha256` |
 
-A failed optional backend is retained as a row in
-`segmentation_manifest.csv` with `status=failed`. It must not be interpreted
-as a low score. The provenance file records the selected methods, interpreters,
-checkpoints and source hashes.
+## Published COMET breast comparison
 
-## Frozen public comparison
+The release includes six public breast fields with 1,434 annotated cells. The
+chart groups the results by metric and uses a separate bar for each method.
+It includes precision, recall, instance F1, mean IoU, panoptic quality,
+foreground Dice and foreground IoU.
 
-The release includes a six-field COMET breast comparison with 1,434 annotated
-cells. These are the precomputed public masks and all metrics retained for the
-frozen comparison.
+![Pooled COMET breast cell-segmentation metrics](figures/segmentation_benchmark_metrics.png)
 
-| Method | Precision | Recall | Instance F1 | Panoptic quality | Foreground Dice |
-|---|---:|---:|---:|---:|---:|
-| CellSAM-CD45 | 0.460 | 0.696 | 0.554 | 0.368 | 0.761 |
-| CellSAM-CK | 0.473 | 0.748 | 0.579 | 0.398 | 0.817 |
-| CellSAM-ECAD | 0.451 | 0.727 | 0.557 | 0.379 | 0.823 |
-| CellSAM-zero | 0.461 | 0.694 | 0.554 | 0.369 | 0.765 |
-| Cellpose-SAM | 0.584 | 0.662 | 0.621 | 0.416 | 0.729 |
-| Seeded watershed | 0.396 | 0.438 | 0.416 | 0.271 | 0.764 |
+| Method | Precision | Recall | Instance F1 | Mean IoU | Panoptic quality | Foreground Dice | Foreground IoU |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| CellSAM-CD45 | 0.460 | 0.696 | 0.554 | 0.663 | 0.368 | 0.761 | 0.614 |
+| CellSAM-CK | 0.473 | 0.748 | 0.579 | 0.687 | 0.398 | 0.817 | 0.691 |
+| CellSAM-ECAD | 0.451 | 0.727 | 0.557 | 0.681 | 0.379 | 0.823 | 0.699 |
+| CellSAM-zero | 0.461 | 0.694 | 0.554 | 0.666 | 0.369 | 0.765 | 0.619 |
+| Cellpose-SAM | 0.584 | 0.662 | 0.621 | 0.670 | 0.416 | 0.729 | 0.574 |
+| Seeded watershed | 0.396 | 0.438 | 0.416 | 0.653 | 0.271 | 0.764 | 0.618 |
 
-![Pooled COMET breast segmentation metrics](figures/segmentation_benchmark_metrics.png)
+These are the public masks retained in the release. The remaining available
+methods use the same metric columns when their masks are generated on the
+selected inputs.
 
-These frozen rows cover the public masks distributed with the comparison. The
-other registered methods receive the same metric columns when the user runs
-them on selected inputs through Step 3.
+## Step 4 and Step 5
 
-Expected summary shape
-
-```json
-{
-  "mode": "benchmark",
-  "methods": ["cellsam", "cellpose_sam", "cellpose", "stardist", "mediar", "instanseg", "watershed"],
-  "rows": "number of inputs multiplied by number of methods",
-  "ok": "successful masks",
-  "failed": "optional backends that were unavailable",
-  "metrics": "number of metric rows",
-  "coverage": "partial or full"
-}
-```
-
-## Step 4 and reuse
-
-Step 4 uses a selected final method. A complete Step 3 run can be reused
-without recomputing its masks. A partial Step 3 run is used where available and
-Step 4 computes the missing inputs.
+Step 4 selects one whole-cell mask for every input. If Step 3 produced a
+complete result, Step 4 can reuse it. If Step 3 covered only part of the data,
+Step 4 computes the missing inputs. A paired nuclear mask is reused when it is
+present.
 
 ```bash
 bash scripts/step04_segmentation_benchmark/run_step04_cell_segmentation.sh \
   --input-dir ../run/02_tissue/Slide \
   --output-dir ../run/04_cells \
-  --final-method cellsam \
+  --final-method instanseg \
   --reuse-from ../run/03_benchmark \
-  --method-python cellsam="$COMET_TMA_ENV_ROOT/cellsam/bin/python" \
-  --checkpoint "$HOME/.cellsam_assets/cellsam_base_v1.1.pt"
+  --method-python instanseg="$COMET_TMA_ENV_ROOT/instanseg/bin/python" \
+  --nuclear-index 0 \
+  --support-index 1
 ```
 
-Inspect `segmentation_manifest.csv` before Step 5. Rows with
-`backend_status=reused_from_step03` came from a matching complete benchmark
-mask. The source and mask SHA-256 values document the handoff.
+Step 4 writes
+
+```text
+04_cells/<method>/<relative-input-path>/<stem>_<method>_cell_mask.tiff
+04_cells/<method>/<relative-input-path>/<stem>_<method>_nucleus_mask.tiff
+```
+
+Step 5 accepts the whole-cell directory with `--cell_mask_dir` and the
+optional nuclear directory with `--nucleus_mask_dir`. When the nuclear directory is supplied, the merged OME-TIFF contains `nucleus_mask`,
+`nucleus_boundary`, `cell_mask` and `cell_boundary` channels. The existing
+Step 7 feature extraction continues to read the channel named `cell_mask`.
+
+```bash
+bash scripts/step05_merge_channels/run_step05_merge_channels.sh \
+  --raw_core_dir ../run/01_input/Slide \
+  --tissue_dir ../run/02_tissue/Slide \
+  --cell_mask_dir ../run/04_cells/instanseg \
+  --nucleus_mask_dir ../run/04_cells/instanseg \
+  --output_dir ../run/05_merged/Slide
+```
+
+Every mask handed to Step 3, Step 4 or Step 5 must be a two-dimensional
+integer TIFF with background `0`, positive object labels, the same dimensions
+as the source image and the same coordinate origin. The manifest and QC files
+record the source paths and SHA-256 values.

@@ -11,7 +11,8 @@
       "checkpoint": "cellsam_base_v1.1.pt",
       "checkpoint_sha256": "fc09b0c4ed0351fd9e61c0e12f465fd3053ea381080f1eda601984011758cce4",
       "citation": "Marks et al., Nature Methods 22, 2585-2593 (2025)",
-      "status": "tested_in_rc7"
+      "status": "tested_in_rc7",
+      "provides_nucleus_mask": false
     },
     "cellpose_sam": {
       "display_name": "Cellpose-SAM",
@@ -21,7 +22,8 @@
       "checkpoint": "cpsam",
       "checkpoint_sha256": "e1440429eb384f95afe32bcba6510f90d518eaedc917ede549bed6804004abe2",
       "citation": "Pachitariu et al., bioRxiv 2025.04.28.651001",
-      "status": "tested_in_rc7"
+      "status": "tested_in_rc7",
+      "provides_nucleus_mask": false
     },
     "cellpose": {
       "display_name": "Cellpose",
@@ -31,7 +33,8 @@
       "checkpoint": "cyto3",
       "checkpoint_sha256": "2dc308a8abd7da46d1ab0ddd5824639933cc3ff63b382af3fa1939a392db93c",
       "citation": "Stringer et al., Nature Methods 18, 100-106 (2021)",
-      "status": "tested_in_rc7"
+      "status": "tested_in_rc7",
+      "provides_nucleus_mask": false
     },
     "stardist": {
       "display_name": "StarDist",
@@ -42,7 +45,8 @@
       "checkpoint_sha256": "42202bd269c8106782316f1a2c75afbf3f5ffa65e525c2e155ee0ced3a95da349",
       "thresholds_sha256": "5cd6aac6e923f8659b63a9e297485920d45a59dad35371ddb8b6ae4be398d805",
       "citation": "Schmidt et al., MICCAI 2018, Cell Detection with Star-convex Polygons",
-      "status": "historical_method_and_local_environment"
+      "status": "historical_method_and_local_environment",
+      "provides_nucleus_mask": false
     },
     "mediar": {
       "display_name": "MEDIAR",
@@ -57,17 +61,19 @@
       "source_repository": "https://github.com/joonkeekim/mediar-napari",
       "source_commit": "0c936141292f76b54cfec9936b8936814b055029",
       "citation": "Lee et al., PMLR 212, 1-16 (2023)",
-      "status": "historical_method_and_local_environment"
+      "status": "historical_method_and_local_environment",
+      "provides_nucleus_mask": false
     },
     "instanseg": {
       "display_name": "InstanSeg",
       "backend": "instanseg",
-      "environment": "user_supplied",
-      "package": "InstanSeg environment retained locally, model package version 0.1.1",
+      "environment": "instanseg",
+      "package": "instanseg-torch==0.1.2",
       "checkpoint": "fluorescence_nuclei_and_cells/0.1.1/instanseg.pt",
       "checkpoint_sha256": "636833d26b5afcc03bde1357b3e669cf015e91dd1edda863aa51c19eee986562",
       "citation": "InstanSeg software and model documentation",
-      "status": "optional_backend"
+      "status": "optional_backend",
+      "provides_nucleus_mask": true
     },
     "watershed": {
       "display_name": "Seeded watershed",
@@ -77,7 +83,8 @@
       "checkpoint": null,
       "checkpoint_sha256": null,
       "citation": "Protocol baseline using scikit-image watershed",
-      "status": "tested_in_rc7"
+      "status": "tested_in_rc7",
+      "provides_nucleus_mask": false
     }
   },
   "historical_note": "The archive records package versions for the environments that were retained. A missing checkpoint hash is explicit and causes the run manifest to record the supplied path and observed hash when a user provides one. It must not be replaced by an inferred value."

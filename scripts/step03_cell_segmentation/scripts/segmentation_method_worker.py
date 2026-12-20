@@ -24,7 +24,7 @@ def percentile_scale(x: np.ndarray) -> np.ndarray:
     return np.clip((x - lo) / max(hi - lo, 1e-8), 0, 1).astype(np.float32)
 
 
-def predict(method: str, nuclear: np.ndarray, support: np.ndarray, args) -> np.ndarray:
+def predict(method: str, nuclear: np.ndarray, support: np.ndarray, args, instanseg_target: str = "cells") -> np.ndarray:
     image = np.stack([percentile_scale(nuclear), percentile_scale(support)], axis=-1)
     if method == "watershed":
         from scipy import ndimage as ndi
@@ -63,7 +63,7 @@ def predict(method: str, nuclear: np.ndarray, support: np.ndarray, args) -> np.n
         model = InstanSeg(model_type=model_name, device=args.device)
         instanseg_image = np.stack([image[..., 0], image[..., 1], image[..., 1]], axis=0)
         tensor = torch.from_numpy(instanseg_image).float()
-        result = model.eval_medium_image(tensor, pixel_size=args.pixel_size, target="cells")
+        result = model.eval_medium_image(tensor, pixel_size=args.pixel_size, target=instanseg_target)
         if isinstance(result, tuple):
             result = result[0]
         return result.detach().cpu().numpy() if hasattr(result, "detach") else np.asarray(result)
@@ -116,6 +116,7 @@ def main() -> None:
     p.add_argument("--method", required=True)
     p.add_argument("--input", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--nucleus-output", type=Path, help="Optional second label image. InstanSeg writes a paired nuclei mask here.")
     p.add_argument("--nuclear-index", type=int, default=0)
     p.add_argument("--support-index", type=int, default=1)
     p.add_argument("--device", default="cpu")
@@ -141,6 +142,12 @@ def main() -> None:
     mask = validate_mask(predict(args.method, nuclear, support, args), nuclear.shape)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     tifffile.imwrite(args.output, mask, metadata={"axes": "YX"})
+    if args.nucleus_output:
+        if args.method != "instanseg":
+            raise ValueError(f"{args.method} does not provide a nuclear mask. Supply one with --nucleus-mask-dir or use an external paired-mask method.")
+        nucleus = validate_mask(predict(args.method, nuclear, support, args, instanseg_target="nuclei"), nuclear.shape)
+        args.nucleus_output.parent.mkdir(parents=True, exist_ok=True)
+        tifffile.imwrite(args.nucleus_output, nucleus, metadata={"axes": "YX"})
 
 
 if __name__ == "__main__":

@@ -73,9 +73,37 @@ def find_matching(root: Path | None, source: Path, input_root: Path) -> Path | N
     return None
 
 
+def find_matching_nucleus(root: Path | None, source: Path, input_root: Path) -> Path | None:
+    if root is None:
+        return None
+    rel = source.relative_to(input_root)
+    candidates = [
+        root / rel.with_name(f"{source.stem}_nucleus_mask.tiff"),
+        root / rel.with_name(f"{source.stem}_nucleus_mask.tif"),
+        root / rel.with_name(f"{source.stem}_nuclei.tiff"),
+        root / rel.with_name(f"{source.stem}_nuclei.tif"),
+    ]
+    candidates.extend(root.rglob(f"{source.stem}*nucleus*.tif*"))
+    candidates.extend(root.rglob(f"{source.stem}*nuclei*.tif*"))
+    for path in candidates:
+        if path.exists() and path.is_file():
+            return path
+    return None
+
+
 def method_output(root: Path, method: str, source: Path, input_root: Path, suffix: str = "_mask.tiff") -> Path:
     rel = source.relative_to(input_root)
     return root / method / rel.parent / f"{source.stem}_{method}{suffix}"
+
+
+def nucleus_output(cell_output: Path) -> Path:
+    if cell_output.stem.endswith("_cell_mask"):
+        stem = cell_output.stem[:-len("_cell_mask")] + "_nucleus_mask"
+    elif cell_output.stem.endswith("_mask"):
+        stem = cell_output.stem[:-len("_mask")] + "_nucleus_mask"
+    else:
+        stem = cell_output.stem + "_nucleus_mask"
+    return cell_output.with_name(stem + cell_output.suffix)
 
 
 def load_existing_manifest(path: Path) -> dict[tuple[str, str], dict]:
@@ -86,7 +114,7 @@ def load_existing_manifest(path: Path) -> dict[tuple[str, str], dict]:
         return {(row.get("method", ""), row.get("relative_path", "")): row for row in csv.DictReader(handle)}
 
 
-def run_builtin(method: str, source: Path, target: Path, args, method_python: dict[str, str], method_checkpoints: dict[str, str], registry: dict) -> dict:
+def run_builtin(method: str, source: Path, target: Path, nucleus_target: Path | None, args, method_python: dict[str, str], method_checkpoints: dict[str, str], registry: dict) -> dict:
     python = python_for(method, method_python)
     worker = HERE / "segmentation_method_worker.py"
     model_name = args.model_name
@@ -102,6 +130,8 @@ def run_builtin(method: str, source: Path, target: Path, args, method_python: di
     command = [python, str(worker), "--method", method, "--input", str(source), "--output", str(target),
                "--nuclear-index", str(args.nuclear_index), "--support-index", str(args.support_index),
                "--device", args.device, "--pixel-size", str(args.pixel_size), "--model-name", model_name]
+    if nucleus_target is not None and registry[method].get("provides_nucleus_mask", False):
+        command.extend(["--nucleus-output", str(nucleus_target)])
     if checkpoint:
         command.extend(["--checkpoint", checkpoint])
     if args.mediar_root:
@@ -115,10 +145,13 @@ def run_builtin(method: str, source: Path, target: Path, args, method_python: di
         raise RuntimeError(f"{method} failed for {source.name} using {python}: {result.stderr[-2000:]}")
     if not target.exists():
         raise RuntimeError(f"{method} returned successfully without creating {target}")
-    return {"seconds": round(time.perf_counter() - started, 3), "python": python, "stdout_tail": result.stdout[-500:]}
+    info = {"seconds": round(time.perf_counter() - started, 3), "python": python, "stdout_tail": result.stdout[-500:]}
+    if nucleus_target is not None and nucleus_target.exists():
+        info["nucleus_mask_path"] = str(nucleus_target)
+    return info
 
 
-def run_one(method: str, source: Path, target: Path, args, method_python: dict[str, str], method_checkpoints: dict[str, str], method_commands: dict[str, str], precomputed: dict[str, str], registry: dict) -> dict:
+def run_one(method: str, source: Path, target: Path, nucleus_target: Path, args, method_python: dict[str, str], method_checkpoints: dict[str, str], method_commands: dict[str, str], precomputed: dict[str, str], precomputed_nucleus: dict[str, str], registry: dict) -> dict:
     target.parent.mkdir(parents=True, exist_ok=True)
     if method in precomputed:
         source_mask = Path(precomputed[method]) / source.relative_to(args.input_dir)
@@ -128,18 +161,30 @@ def run_one(method: str, source: Path, target: Path, args, method_python: dict[s
                 raise FileNotFoundError(f"No precomputed {method} mask for {source}")
             source_mask = matches[0]
         copy_mask(source_mask, target)
-        return {"backend_status": "precomputed", "source_mask": str(source_mask)}
+        info = {"backend_status": "precomputed", "source_mask": str(source_mask)}
+        if method in precomputed_nucleus:
+            nucleus = find_matching_nucleus(Path(precomputed_nucleus[method]), source, args.input_dir)
+            if nucleus is None:
+                raise FileNotFoundError(f"No precomputed nuclear mask for {method} and {source}")
+            copy_mask(nucleus, nucleus_target)
+            info["nucleus_mask_path"] = str(nucleus_target)
+        return info
     if method in method_commands:
-        command_backend(method_commands[method], source, target, method)
-        return {"backend_status": "external_command"}
+        command_backend(method_commands[method], source, target, method, nucleus_target)
+        info = {"backend_status": "external_command"}
+        if nucleus_target.exists():
+            info["nucleus_mask_path"] = str(nucleus_target)
+        return info
     if registry[method]["backend"] == "command":
         raise RuntimeError(f"{method} requires --method-command {method}=... or --precomputed {method}=...")
-    return {"backend_status": "built_in", **run_builtin(method, source, target, args, method_python, method_checkpoints, registry)}
+    return {"backend_status": "built_in", **run_builtin(method, source, target, nucleus_target if registry[method].get("provides_nucleus_mask", False) else None, args, method_python, method_checkpoints, registry)}
 
 
 def run_cse(source: Path, mask: Path, nucleus: Path | None, args, output: Path) -> dict:
     if not args.evaluator_python:
         raise RuntimeError("Reference-free metrics require --evaluator-python pointing to CellSegmentationEvaluator")
+    if nucleus is None:
+        raise RuntimeError("CellSegmentationEvaluator requires a paired nuclear label image. Supply --nucleus-mask-dir or use a method that writes one.")
     worker = HERE / "cellsegmentationevaluator_worker.py"
     command = [args.evaluator_python, str(worker), "--image", str(source), "--cell-mask", str(mask), "--output", str(output),
                "--pixel-size", str(args.pixel_size)]
@@ -180,7 +225,8 @@ def main() -> None:
     p.add_argument("--ground-truth-dir", type=Path)
     p.add_argument("--metrics", choices=["auto", "ground_truth", "cse", "internal", "both", "none"], default="auto")
     p.add_argument("--evaluator-python", help="Python interpreter containing CellSegmentationEvaluator")
-    p.add_argument("--nucleus-mask-dir", type=Path, help="Optional matching nucleus label masks for CellSegmentationEvaluator")
+    p.add_argument("--nucleus-mask-dir", type=Path, help="Directory containing matching nuclear label masks")
+    p.add_argument("--precomputed-nucleus", action="append", help="method=directory of matching precomputed nuclear label masks")
     p.add_argument("--sample-size", type=int)
     p.add_argument("--sample-fraction", type=float)
     p.add_argument("--seed", type=int, default=17)
@@ -223,6 +269,7 @@ def main() -> None:
     method_checkpoints = parse_key_values(args.method_checkpoint)
     method_commands = parse_key_values(args.method_command)
     precomputed = parse_key_values(args.precomputed)
+    precomputed_nucleus = parse_key_values(args.precomputed_nucleus)
     source_files = discover(args.input_dir, args.file_pattern)
     selected, coverage = choose(source_files, args.sample_size, args.sample_fraction, args.seed)
     if args.mode == "final":
@@ -245,25 +292,41 @@ def main() -> None:
                 old = reuse_manifest.get((method, rel))
                 if old and old.get("source_sha256") == source_hash and old.get("status") == "ok" and Path(old.get("mask_path", "")).exists():
                     copy_mask(Path(old["mask_path"]), output_path)
+                    old_nucleus = Path(old.get("nucleus_mask_path", ""))
+                    if old_nucleus.is_file():
+                        copy_mask(old_nucleus, nucleus_output(output_path))
                     reused = True; reused_from = old["mask_path"]
             try:
                 if not reused:
-                    info = run_one(method, source, output_path, args, method_python, method_checkpoints, method_commands, precomputed, registry)
+                    info = run_one(method, source, output_path, nucleus_output(output_path), args, method_python, method_checkpoints, method_commands, precomputed, precomputed_nucleus, registry)
                 else:
                     info = {"backend_status": "reused_from_step03", "reused_from": reused_from}
+                    if nucleus_output(output_path).is_file():
+                        info["nucleus_mask_path"] = str(nucleus_output(output_path))
                 mask = np.squeeze(tifffile.imread(output_path))
                 if mask.ndim != 2:
                     raise ValueError(f"Generated mask is not 2-D: {mask.shape}")
+                nucleus_path = Path(info.get("nucleus_mask_path", "")) if info.get("nucleus_mask_path") else None
+                if nucleus_path is None or not nucleus_path.is_file():
+                    external_nucleus = find_matching_nucleus(args.nucleus_mask_dir.resolve() if args.nucleus_mask_dir else None, source, args.input_dir)
+                    if external_nucleus is not None:
+                        generated_nucleus = nucleus_output(output_path)
+                        copy_mask(external_nucleus, generated_nucleus)
+                        nucleus_path = generated_nucleus
+                pair_status = "available" if nucleus_path is not None and nucleus_path.is_file() else "missing"
                 row = {"method": method, "relative_path": rel, "input_path": str(source), "mask_path": str(output_path),
                        "source_sha256": source_hash, "mask_sha256": sha256(output_path), "coverage": coverage,
-                       "mode": args.mode, "status": "ok", "reused": reused, **mask_stats(mask), **info}
+                       "mode": args.mode, "status": "ok", "reused": reused,
+                       "nuclear_index": args.nuclear_index, "support_index": args.support_index,
+                       "nucleus_mask_path": str(nucleus_path) if nucleus_path else "",
+                       "mask_pair_status": pair_status, **mask_stats(mask), **info}
                 gt = find_matching(args.ground_truth_dir.resolve() if args.ground_truth_dir else None, source, args.input_dir)
                 try:
                     if gt and args.metrics in {"auto", "ground_truth", "both"}:
                         metrics = instance_metrics(load_gt(gt), mask)
                         metric_rows.append({"method": method, "relative_path": rel, "metric_source": "ground_truth", "metric_status": "ok", **metrics})
                     if args.metrics in {"cse", "both"} or (not gt and args.metrics == "auto"):
-                        nucleus = find_matching(args.nucleus_mask_dir.resolve() if args.nucleus_mask_dir else None, source, args.input_dir)
+                        nucleus = nucleus_path
                         cse_path = args.output_dir / "cse" / method / (source.stem + "_cse.json")
                         cse = run_cse(source, output_path, nucleus, args, cse_path)
                         metric_rows.append({"method": method, "relative_path": rel, "metric_source": "CellSegmentationEvaluator",
@@ -289,11 +352,15 @@ def main() -> None:
         "method_python": method_python, "method_checkpoints": method_checkpoints,
         "method_checkpoint_sha256": {method: file_sha256_or_none(path) for method, path in method_checkpoints.items()},
         "method_commands": method_commands,
+        "nucleus_mask_dir": str(args.nucleus_mask_dir.resolve()) if args.nucleus_mask_dir else None,
+        "precomputed_nucleus": precomputed_nucleus,
+        "channel_selection": {"nuclear_index": args.nuclear_index, "support_index": args.support_index},
         "checkpoint_path": args.checkpoint, "checkpoint_sha256": file_sha256_or_none(args.checkpoint),
     }
     (args.output_dir / "segmentation_provenance.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
     summary = {"mode": args.mode, "methods": methods, "rows": len(rows), "ok": sum(r.get("status") == "ok" for r in rows),
-               "failed": sum(r.get("status") == "failed" for r in rows), "metrics": len(metric_rows), "coverage": coverage}
+               "failed": sum(r.get("status") == "failed" for r in rows), "metrics": len(metric_rows),
+               "paired_masks": sum(r.get("mask_pair_status") == "available" for r in rows), "coverage": coverage}
     (args.output_dir / "step03_or_step04_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
 

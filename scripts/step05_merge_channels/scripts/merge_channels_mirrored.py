@@ -44,7 +44,8 @@ def parse_args():
     )
     p.add_argument("--raw_core_dir", required=True, help="Root directory containing Step 1 raw per-core TIFFs.")
     p.add_argument("--tissue_dir", required=True, help="Root directory containing Step 2 outputs.")
-    p.add_argument("--cell_mask_dir", required=True, help="Root directory containing Step 3 CellSAM mask TIFFs.")
+    p.add_argument("--cell_mask_dir", required=True, help="Root directory containing Step 3 cell label TIFFs.")
+    p.add_argument("--nucleus_mask_dir", default=None, help="Optional root directory containing matching Step 3 nuclear label TIFFs.")
     p.add_argument("--output_dir", required=True, help="Root directory for augmented OME-TIFF outputs.")
     p.add_argument("--qc_dir", default=None, help="Root directory for overlay QC images and manifests.")
     p.add_argument("--dye_map_json", default=None, help="Optional JSON mapping marker names to dye channels.")
@@ -211,10 +212,29 @@ def find_cell_mask(raw_path, raw_root, cell_root, suffix):
         cell_root / rel.parent / f"{raw_path.stem}_cellsam_mask.tiff",
         cell_root / rel.parent / f"{raw_path.stem}.tiff",
     ]
+    candidates.extend(cell_root.rglob(f"{raw_path.stem}_*cell_mask.tif*"))
     for p in candidates:
         if p.exists():
             return tifffile.imread(p), str(p)
     raise FileNotFoundError(f"No cell mask found for {raw_path.name}")
+
+
+def find_nucleus_mask(raw_path, raw_root, nucleus_root):
+    if nucleus_root is None:
+        return None, None
+    rel = raw_path.relative_to(raw_root)
+    candidates = [
+        nucleus_root / rel.parent / f"{raw_path.stem}_nucleus_mask.tiff",
+        nucleus_root / rel.parent / f"{raw_path.stem}_nucleus_mask.tif",
+        nucleus_root / rel.parent / f"{raw_path.stem}_nuclei.tiff",
+        nucleus_root / rel.parent / f"{raw_path.stem}_nuclei.tif",
+    ]
+    candidates.extend(nucleus_root.rglob(f"{raw_path.stem}*nucleus*.tif*"))
+    candidates.extend(nucleus_root.rglob(f"{raw_path.stem}*nuclei*.tif*"))
+    for path in candidates:
+        if path.exists():
+            return tifffile.imread(path), str(path)
+    raise FileNotFoundError(f"No nuclear mask found for {raw_path.name} under {nucleus_root}")
 
 
 def visualize_overlay(image_array, channel_names, mask, out_png, channel_map, boundary_width):
@@ -255,13 +275,18 @@ def process_one(raw_path, raw_root, tissue_root, cell_root, output_root, qc_root
 
         tissue_mask, tissue_source, tissue_mode = find_tissue_mask(raw_path, raw_root, tissue_root, args.tissue_mask_channel)
         cell_mask, cell_source = find_cell_mask(raw_path, raw_root, cell_root, args.cell_mask_suffix)
+        nucleus_mask, nucleus_source = find_nucleus_mask(raw_path, raw_root, Path(args.nucleus_mask_dir).resolve() if args.nucleus_mask_dir else None)
         tissue_mask = np.squeeze(tissue_mask)
         cell_mask = np.squeeze(cell_mask)
+        if nucleus_mask is not None:
+            nucleus_mask = np.squeeze(nucleus_mask)
 
-        if tissue_mask.shape != core_arr.shape[-2:] or cell_mask.shape != core_arr.shape[-2:]:
+        if tissue_mask.shape != core_arr.shape[-2:] or cell_mask.shape != core_arr.shape[-2:] or (nucleus_mask is not None and nucleus_mask.shape != core_arr.shape[-2:]):
             raise ValueError(
-                f"Mask shape mismatch. image={core_arr.shape[-2:]}, tissue={tissue_mask.shape}, cell={cell_mask.shape}"
+                f"Mask shape mismatch. image={core_arr.shape[-2:]}, tissue={tissue_mask.shape}, cell={cell_mask.shape}, nucleus={None if nucleus_mask is None else nucleus_mask.shape}"
             )
+        if nucleus_mask is not None and (nucleus_mask.dtype.kind not in "iu" or int(nucleus_mask.min()) < 0):
+            raise ValueError("Nuclear mask must be a nonnegative integer label image")
         if not np.isin(tissue_mask,[0,1]).all():
             raise ValueError("Require a binary 0/1 tissue mask")
         if len(set(n.casefold() for n in orig_names))!=len(orig_names):
@@ -279,6 +304,7 @@ def process_one(raw_path, raw_root, tissue_root, cell_root, output_root, qc_root
                 "tissue_source": tissue_source,
                 "tissue_mode": tissue_mode,
                 "cell_source": cell_source,
+                "nucleus_source": nucleus_source or "not supplied",
             }, []
 
         tissue_boundary = generate_boundary(tissue_mask, args.boundary_pixel_width).astype(target_dtype, copy=False)
@@ -286,11 +312,21 @@ def process_one(raw_path, raw_root, tissue_root, cell_root, output_root, qc_root
         new_channels = [
             tissue_mask.astype(target_dtype, copy=False)[None, ...],
             tissue_boundary[None, ...],
+        ]
+        v2_names = list(orig_names) + ["tissue_mask", "tissue_boundary"]
+        if nucleus_mask is not None:
+            nucleus_boundary = generate_boundary(nucleus_mask, args.boundary_pixel_width).astype(target_dtype, copy=False)
+            new_channels.extend([
+                nucleus_mask.astype(target_dtype, copy=False)[None, ...],
+                nucleus_boundary[None, ...],
+            ])
+            v2_names.extend(["nucleus_mask", "nucleus_boundary"])
+        new_channels.extend([
             cell_mask.astype(target_dtype, copy=False)[None, ...],
             cell_boundary[None, ...],
-        ]
+        ])
+        v2_names.extend(["cell_mask", "cell_boundary"])
         v2_stack = np.concatenate([core_arr, *new_channels], dtype=target_dtype)
-        v2_names = list(orig_names) + ["tissue_mask", "tissue_boundary", "cell_mask", "cell_boundary"]
         idx = name_to_index(v2_names)
 
         bg_channels = []
@@ -326,7 +362,7 @@ def process_one(raw_path, raw_root, tissue_root, cell_root, output_root, qc_root
                 series = check.series[0]
                 if not check.is_ome or series.axes != "CYX" or series.shape != final_stack.shape or series.dtype != target_dtype:
                     raise ValueError(f"Written OME-TIFF dimensions or dtype differ from the requested stack: {out_path}")
-                label_page = series.pages[len(orig_names) + 2].asarray()
+                label_page = series.pages[len(orig_names) + len(new_channels) - 2].asarray()
                 if not np.array_equal(label_page, cell_mask):
                     raise ValueError(f"Written cell labels differ from the input mask: {out_path}")
             staged.replace(out_path)
@@ -341,6 +377,8 @@ def process_one(raw_path, raw_root, tissue_root, cell_root, output_root, qc_root
             "tissue_source": tissue_source,
             "tissue_mode": tissue_mode,
             "cell_source": cell_source,
+            "nucleus_source": nucleus_source or "not supplied",
+            "nucleus_mask_included": nucleus_mask is not None,
             "output_channels": len(final_names),
             "input_dtype": str(source_dtype),
             "output_dtype": str(target_dtype),

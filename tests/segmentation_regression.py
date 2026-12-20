@@ -34,6 +34,8 @@ class SegmentationChecks(unittest.TestCase):
             self.assertTrue(registry[name]["package"])
             self.assertIn("checkpoint", registry[name])
         self.assertNotIn("mesmer", registry)
+        self.assertTrue(registry["instanseg"]["provides_nucleus_mask"])
+        self.assertFalse(registry["cellsam"]["provides_nucleus_mask"])
         with self.assertRaises(ValueError):
             methods.resolve_methods("cellotype")
 

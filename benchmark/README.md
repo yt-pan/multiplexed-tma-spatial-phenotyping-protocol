@@ -64,7 +64,7 @@ Obtain [Cell_quantifications.zip](https://zenodo.org/records/21713660) and place
 
 ## Data files
 
-- scores.csv and mmscores.csv store per-field and pooled counts, IoU sums, panoptic quality, instance F1 and foreground Dice. Rows named Pooled are summaries. Do not sum them again.
+- scores.csv and mmscores.csv store per-field and pooled counts, IoU sums, panoptic quality, instance F1, mean IoU, foreground Dice and foreground IoU. Rows named Pooled are summaries. Do not sum them again.
 - strata.csv, stratified_errors.csv and tissue/retention.csv provide diagnostic denominators. The annotations label objects only. Missing reference coverage may affect precision.
 - sens17, agg and swap contain the feature, selection and model-replacement comparisons. CRC17, rna17, rna17s and stability hold the external checks. Runtime files record a single run and are independent of accuracy.
 - The full input manifest includes unscored MIBI breast pairs for traceability. We could not verify their image-to-reference transforms. The scored subset consists of six fields with 3,370 annotated objects. No model was tuned on this set.

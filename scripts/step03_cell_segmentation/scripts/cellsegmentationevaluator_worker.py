@@ -19,11 +19,13 @@ def main() -> None:
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--pixel-size", type=float, default=0.28)
     args = p.parse_args()
+    if not args.nucleus_mask:
+        raise ValueError("CellSegmentationEvaluator requires both a cell mask and a nuclear mask")
     from aicsimageio import AICSImage
     from CellSegmentationEvaluator.single_method_eval import single_method_eval
 
     cell = np.squeeze(tifffile.imread(args.cell_mask)).astype(np.uint32, copy=False)
-    nucleus = np.squeeze(tifffile.imread(args.nucleus_mask or args.cell_mask)).astype(np.uint32, copy=False)
+    nucleus = np.squeeze(tifffile.imread(args.nucleus_mask)).astype(np.uint32, copy=False)
     if cell.shape != nucleus.shape or cell.ndim != 2:
         raise ValueError("Cell and nucleus masks must be matching 2-D label images")
     with tempfile.TemporaryDirectory(prefix="comet_cse_") as temp:

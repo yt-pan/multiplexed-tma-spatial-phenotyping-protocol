@@ -42,6 +42,8 @@ def metrics(d):
     d["f1"]=div(2*d["tp"],d["npred"]+d["nref"])
     d["pq"]=div(2*d["iou_sum"],d["npred"]+d["nref"])
     d["dice"]=div(2*d["intersection"],d["area_sum"])
+    d["mean_iou"]=div(d["iou_sum"],d["tp"])
+    d["foreground_iou"]=div(d["intersection"],d["area_sum"]-d["intersection"])
     return d
 
 def watershed(dapi,support):

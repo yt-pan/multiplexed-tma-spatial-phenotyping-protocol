@@ -192,9 +192,11 @@ def copy_mask(source: Path, destination: Path) -> None:
     shutil.copyfile(source, destination)
 
 
-def command_backend(command: str, input_path: Path, output_path: Path, method: str) -> None:
+def command_backend(command: str, input_path: Path, output_path: Path, method: str, nucleus_output: Path | None = None) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    rendered = command.format(input=str(input_path), output=str(output_path), method=method)
+    if nucleus_output is not None:
+        nucleus_output.parent.mkdir(parents=True, exist_ok=True)
+    rendered = command.format(input=str(input_path), output=str(output_path), nucleus_output=str(nucleus_output or ""), method=method)
     result = subprocess.run(rendered, shell=True, capture_output=True, text=True)
     if result.returncode:
         raise RuntimeError(f"{method} command failed with exit {result.returncode}: {result.stderr[-1000:]}")
