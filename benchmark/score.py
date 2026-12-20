@@ -69,7 +69,7 @@ def score(w,mm):
         x=np.load(folder/(name+".npz"))
         masks={"Watershed":watershed(x["nuclear"],x["CD45"]),
                "Cellpose-SAM":tif.imread(w/(prefix+"cp")/(name+"_CD45.tif")),
-               "CellSAM-CD45":tif.imread(w/(prefix+"sam")/(name+"_CD45.tif"))}
+               "CellSAM":tif.imread(w/(prefix+"sam")/(name+"_CD45.tif"))}
         if not mm:
             # The public comparison uses CD45 as the common surface-marker
             # channel for every method. The remaining method masks were

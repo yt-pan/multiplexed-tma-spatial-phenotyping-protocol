@@ -147,7 +147,7 @@ fig.legend([Line2D([],[],marker="o",ms=5,color=c,ls="") for c in pal],
 save(fig,"Figure_4")
 fig,axes=plt.subplots(1,2,figsize=(7,3.32))
 fig.subplots_adjust(left=.206,right=.98,bottom=.19,top=.865,wspace=.16)
-methods=["CellSAM-CD45","Cellpose-SAM","Cellpose","StarDist","MEDIAR","InstanSeg","Watershed"]
+methods=["CellSAM","Cellpose-SAM","Cellpose","StarDist","MEDIAR","InstanSeg","Watershed"]
 scores=pd.read_csv(w/"scores.csv")
 for i,fields in enumerate([["NS22","NS58","NS93","Pooled"],["Prec.","Recall","PQ","Dice"]]):
     ax=axes[i]

@@ -181,7 +181,7 @@ foreground Dice and foreground IoU.
 
 | Method | Precision | Recall | Instance F1 | Mean IoU | Panoptic quality | Foreground Dice | Foreground IoU |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| CellSAM-CD45 | 0.460 | 0.696 | 0.554 | 0.663 | 0.368 | 0.761 | 0.614 |
+| CellSAM | 0.460 | 0.696 | 0.554 | 0.663 | 0.368 | 0.761 | 0.614 |
 | Cellpose-SAM | 0.584 | 0.662 | 0.621 | 0.670 | 0.416 | 0.729 | 0.574 |
 | Cellpose | 0.512 | 0.179 | 0.266 | 0.640 | 0.170 | 0.409 | 0.257 |
 | StarDist | 0.383 | 0.474 | 0.424 | 0.631 | 0.267 | 0.646 | 0.477 |
