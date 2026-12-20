@@ -1,6 +1,6 @@
 # Worked examples
 
-Start at the Protocol root after [installation](../../docs/INSTALL.md). Keep CELLSAM_PYTHON_BIN and R_LIBS_USER set. The small input and the offline benchmark are bundled. Weights remain external. Use working directories without existing outputs.
+Start at the Protocol root after [installation](../../docs/INSTALL.md). Keep the environment variables documented there, including the selected image interpreter, CELLSAM_PYTHON_BIN and R_LIBS_USER. The small input and the offline benchmark are bundled. Weights remain external. Use working directories without existing outputs.
 
 ## A. Crop supplied with this release
 
@@ -54,7 +54,7 @@ The runner checks original intensities, label pixels, dimensions, channel names,
 
 ## Input safeguards
 
-Step 4 writes geometry/<method>/<relative mask path>.csv. The replay verifies Step 4 IDs and coordinates against retained rows and writes retained_geometry.csv. Each row flags disconnected components and rounded centroids outside the original label. These are review flags only. No cell is deleted. All columns are defined in [the extended guide](../../benchmark/EXTENDED.md). See [the segmentation benchmark guide](../../docs/SEGMENTATION_BENCHMARK.md) for selecting methods and reference-free evaluation.
+Step 4 writes geometry/<method>/<relative mask path>.csv. The replay verifies Step 4 IDs and coordinates against retained rows and writes retained_geometry.csv. Each row flags disconnected components and rounded centroids outside the original label. These are review flags only. No cell is deleted. All columns are defined in [the extended guide](../../benchmark/EXTENDED.md). See [the segmentation installation and benchmark guide](../../docs/SEGMENTATION_INSTALL.md) for selecting methods and evaluation.
 
 Pass only augmented TIFFs to Step 7. The program no longer skips images by name. Every selected TIFF needs a cell_mask channel. Review step07_feature_manifest.csv before using the output. Step 9 requires slide_id and core_id on every row, with a single complete pair. Supply real provenance from the acquisition or measurement table. Do not infer groups from underscores in composite identifiers. Use a new directory after a failed run.
 
