@@ -54,7 +54,8 @@
         "main_model.pth": "0543d61542e5da206ba4f028e7863900493df890a7a44a1e0d5af98cfb401b50",
         "sub_model.pth": "5dece9d89973e11519e01ef442e19f5880dcb04bc98eb5f316a9c908f5b3bf76"
       },
-      "source_path_recorded_locally": "local MEDIAR source tree retained during development",
+    "source_repository": "https://github.com/joonkeekim/mediar-napari",
+    "source_commit": "0c936141292f76b54cfec9936b8936814b055029",
       "citation": "Lee et al., PMLR 212, 1-16 (2023)",
       "status": "historical_method_and_local_environment"
     },

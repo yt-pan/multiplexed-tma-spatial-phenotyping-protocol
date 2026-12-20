@@ -3,6 +3,7 @@ param(
     [string]$EnvRoot,
     [string]$Python310 = "python",
     [string]$MediarSource,
+    [string]$MediarCommit = "0c936141292f76b54cfec9936b8936814b055029",
     [string]$CelloTypePython = "python",
     [switch]$DownloadCelloType,
     [string[]]$CelloTypeFiles = @("tissuenet_model_0019999.pth")
@@ -67,13 +68,25 @@ foreach ($method in $Methods) {
         "cellpose" { Install-Requirements "cellpose-legacy" 'docs/requirements-cellpose-legacy-python310.txt' }
         "stardist" { Install-Requirements "stardist" 'docs/requirements-stardist-python310.txt' }
         "mediar" {
+            $mediarWasCloned = $false
             if (-not $MediarSource) {
                 $MediarSource = Join-Path $EnvRoot 'mediar-source'
                 if (-not (Test-Path (Join-Path $MediarSource '.git'))) {
                     Invoke-CheckedCommand git clone https://github.com/joonkeekim/mediar-napari.git $MediarSource
+                    $mediarWasCloned = $true
                 }
             }
             $MediarSource = (Resolve-Path $MediarSource).Path
+            if (-not (Test-Path (Join-Path $MediarSource '.git'))) {
+                throw "MEDIAR source must be a git checkout so the source commit can be verified: $MediarSource"
+            }
+            if ($mediarWasCloned) {
+                Invoke-CheckedCommand git -C $MediarSource checkout --detach $MediarCommit
+            }
+            $mediarActualCommit = (& git -C $MediarSource rev-parse HEAD).Trim()
+            if ($LASTEXITCODE -ne 0 -or $mediarActualCommit -ne $MediarCommit) {
+                throw "MEDIAR source commit mismatch. Expected $MediarCommit, found $mediarActualCommit"
+            }
             if (-not (Test-Path (Join-Path $MediarSource 'requirements.txt'))) {
                 throw "MEDIAR source does not contain requirements.txt: $MediarSource"
             }
@@ -82,7 +95,7 @@ foreach ($method in $Methods) {
             Invoke-CheckedCommand $python -m pip install -r (Join-Path $MediarSource 'requirements.txt')
             Invoke-CheckedCommand $python -m pip install napari napari-plugin-engine PyQt5
             Invoke-CheckedCommand $python -m pip install --editable $MediarSource
-            Write-Host "Installed MEDIAR from source $MediarSource in $python"
+            Write-Host "Installed MEDIAR source commit $MediarCommit from $MediarSource in $python"
         }
         "instanseg" { Install-Requirements "instanseg" 'docs/requirements-instanseg-python310.txt' }
         "evaluator" { Install-Requirements "cellsegmentationevaluator" 'docs/requirements-cellsegmentationevaluator-python310.txt' }

@@ -60,8 +60,10 @@ compatible CelloType environment.
 
 MEDIAR is also installed from its public source repository because it is not
 published as a PyPI distribution. The selector clones the repository into
-`EnvRoot\mediar-source` when `-MediarSource` is omitted. To use a retained local
-checkout and the corresponding weights, pass its path explicitly.
+`EnvRoot\mediar-source` when `-MediarSource` is omitted and checks out source
+commit `0c936141292f76b54cfec9936b8936814b055029`. To use a retained local
+checkout and the corresponding weights, pass its path explicitly. The local
+checkout must be at the same commit.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/install_segmentation_envs.ps1 `
