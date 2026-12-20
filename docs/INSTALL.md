@@ -1,4 +1,4 @@
-# Environment reconstruction for 1.0.0-rc.6
+# Environment reconstruction for 1.0.0-rc.7
 
 Run commands in Git Bash from the extracted Protocol directory. Use short, writable paths. Bash, curl, 64-bit Rscript 4.4.1, and 64-bit Python 3.13.7 and 3.10.16 must be available. For Python use the two base interpreter paths on your system in place of the first two variables. Keep the installed environments outside the release tree. All pip pins are for Windows x64. This revision was tested with Windows 11, an i5-13600K, 64 GB RAM and an RTX 4070. GPU inference requires a compatible NVIDIA driver. Confirm that the selected Python binaries report the intended versions. If using PowerShell to run replay.py, pass --bash "C:/Program Files/Git/bin/bash.exe" explicitly to avoid selecting WSL.
 
@@ -81,10 +81,12 @@ implementing this release reported the following versions.
 | StarDist | `stardist` | `stardist==0.9.1`, `2D_versatile_fluo`, weights and thresholds hashes in the registry |
 | MEDIAR | `mediar-napari` | `mediar==0.0.1`, two local model hashes in the registry |
 | InstanSeg | user supplied | model `fluorescence_nuclei_and_cells` version 0.1.1 and checkpoint hash in the registry |
-| CelloType | user supplied | external command or precomputed mask, because no redistributable package/checkpoint was retained |
+| CelloType | official Python 3.8/Linux | `cellotype==0.1`, official downloader, selected checkpoint hashes in the registry |
 | CellSegmentationEvaluator | `cellsegmentationevaluator` | package `1.5.17` in the retained local environment |
 
 The complete records are in [`segmentation_methods.json`](segmentation_methods.json).
+The method-selection and weight-download instructions are in
+[`SEGMENTATION_INSTALL.md`](SEGMENTATION_INSTALL.md).
 The release does not embed third-party weights. When a method uses a local
 checkpoint, pass its path through the method-specific option and retain the
 generated `segmentation_provenance.json` with the results.

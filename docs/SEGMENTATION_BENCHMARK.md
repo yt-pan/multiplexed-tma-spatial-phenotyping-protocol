@@ -44,11 +44,14 @@ the selected interpreter is Cellpose 4.x.
 MEDIAR is supported through its local Python package and model directory when
 `--mediar-root` points to the directory containing `weights/main_model.pth` and
 `weights/sub_model.pth`. CelloType is exposed as an external command backend,
-because the previous workspace does not contain a redistributable CelloType
-Python package or checkpoint. Supply either `--method-command cellotype=...`
-or `--precomputed cellotype=...`. The command must create the output path
-represented by `{output}`. A run cannot silently label a missing backend as a
-successful comparison.
+because its official checkpoint choice determines the expected channel contract
+and class vocabulary. The public repository provides `download.py` and
+versioned SHA-256 records for the available checkpoints. Install the official
+Python 3.8/Linux environment, download a matching checkpoint, and supply either
+`--method-command cellotype=...` or `--precomputed cellotype=...`. The command
+must create the output path represented by `{output}`. A run cannot silently
+label a missing backend as a successful comparison. See
+[`SEGMENTATION_INSTALL.md`](SEGMENTATION_INSTALL.md) for selective installation.
 
 For InstanSeg fluorescence images, set `--instanseg-model-name
 fluorescence_nuclei_and_cells`. The retained local model is version 0.1.1. The
@@ -79,7 +82,7 @@ whether it was reused or computed during Step 4.
 ## Method records
 
 The authoritative method table is [`segmentation_methods.json`](segmentation_methods.json).
-The registry records fixed hashes for the retained CellSAM, Cellpose-SAM, StarDist, MEDIAR and InstanSeg checkpoints, as well as the ordinary Cellpose `cyto3` model file observed in the pinned Cellpose 3.x environment. CelloType has no retained checkpoint in this workspace, so that field remains explicit. The runner records the supplied
+The registry records fixed hashes for the retained CellSAM, Cellpose-SAM, StarDist, MEDIAR and InstanSeg checkpoints, the ordinary Cellpose `cyto3` model file observed in the pinned Cellpose 3.x environment, and the official CelloType checkpoint options. The runner records the supplied
 path and observed SHA-256 whenever a checkpoint is supplied, which prevents a
 missing historical record from being replaced by an inferred version.
 

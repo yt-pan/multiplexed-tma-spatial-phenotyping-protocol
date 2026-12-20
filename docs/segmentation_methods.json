@@ -11,7 +11,7 @@
       "checkpoint": "cellsam_base_v1.1.pt",
       "checkpoint_sha256": "fc09b0c4ed0351fd9e61c0e12f465fd3053ea381080f1eda601984011758cce4",
       "citation": "Marks et al., Nature Methods 22, 2585-2593 (2025)",
-      "status": "tested_in_rc6"
+      "status": "tested_in_rc7"
     },
     "cellpose_sam": {
       "display_name": "Cellpose-SAM",
@@ -21,7 +21,7 @@
       "checkpoint": "cpsam",
       "checkpoint_sha256": "e1440429eb384f95afe32bcba6510f90d518eaedc917ede549bed6804004abe2",
       "citation": "Pachitariu et al., bioRxiv 2025.04.28.651001",
-      "status": "tested_in_rc6"
+      "status": "tested_in_rc7"
     },
     "cellpose": {
       "display_name": "Cellpose",
@@ -31,7 +31,7 @@
       "checkpoint": "cyto3",
       "checkpoint_sha256": "2dc308a8abd7da46d1ab0ddd5824639933cc3ff63b382af3fa1939a392db93c",
       "citation": "Stringer et al., Nature Methods 18, 100-106 (2021)",
-      "status": "tested_in_rc6"
+      "status": "tested_in_rc7"
     },
     "stardist": {
       "display_name": "StarDist",
@@ -71,12 +71,17 @@
     "cellotype": {
       "display_name": "CelloType",
       "backend": "command",
-      "environment": "user_supplied",
-      "package": "record the installed CelloType distribution before running",
-      "checkpoint": "record the CelloType checkpoint path before running",
-      "checkpoint_sha256": null,
+      "environment": "official Python 3.8/Linux environment",
+      "package": "cellotype==0.1 with Detectron2 and MaskDINO dependencies",
+      "checkpoint": "tissuenet_model_0019999.pth, crc_model_0005999.pth or xenium_model_0001499.pth",
+      "checkpoint_sha256": {
+        "tissuenet_model_0019999.pth": "27bfa9bc719a4f1f2e2d10db830e5c1bf1fd39ce444ac8afe2366ff96630a75f",
+        "crc_model_0005999.pth": "be3dfdd9107a4dd2cad68ae4dd3ecaf6480a2b3fe987ec9ddfe2c8c7266d0090",
+        "xenium_model_0001499.pth": "11e3294a3edd72b960ad91303e3096196a45ce49765569186c65fd67d3b191ca"
+      },
+      "download": "https://github.com/maxpmx/CelloType/blob/main/download.py",
       "citation": "Pang et al., Nature Methods 22, 348-357 (2025)",
-      "status": "external_command_backend"
+      "status": "downloadable_checkpoint_external_runner"
     },
     "watershed": {
       "display_name": "Seeded watershed",
@@ -86,7 +91,7 @@
       "checkpoint": null,
       "checkpoint_sha256": null,
       "citation": "Protocol baseline using scikit-image watershed",
-      "status": "tested_in_rc6"
+      "status": "tested_in_rc7"
     }
   },
   "historical_note": "The archive records package versions for the environments that were retained. A missing checkpoint hash is explicit and causes the run manifest to record the supplied path and observed hash when a user provides one. It must not be replaced by an inferred value."
