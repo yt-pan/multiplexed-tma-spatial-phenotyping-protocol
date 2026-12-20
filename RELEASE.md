@@ -1,6 +1,8 @@
-# COMET TMA 1.0.0-rc.7
+# COMET TMA 1.0.0-rc.8
 
-This tag publishes the audited COMET-TMA-1.0.0-rc.7 protocol source and its reproducibility evidence.
+This tag publishes the audited COMET-TMA-1.0.0-rc.8 protocol source and its reproducibility evidence.
+
+This candidate includes the selective segmentation installer fixes, fresh environment checks for Cellpose, StarDist, MEDIAR, InstanSeg and the evaluator, and the documented CelloType downloader limitation.
 
 ## Start here
 
@@ -30,7 +32,7 @@ python examples/core03/replay.py --output ../crop --bash "C:/Program Files/Git/b
 python examples/core03/compare.py ../crop
 ```
 
-The release archive is [COMET-TMA-1.0.0-rc.7.zip](release-assets/COMET-TMA-1.0.0-rc.7.zip). Its SHA-256 is recorded in [COMET-TMA-1.0.0-rc.7.sha256](release-assets/COMET-TMA-1.0.0-rc.7.sha256). The review bundle, manuscript files and internal author checklist remain in the submission workspace and are not part of this public code repository.
+The release archive is [COMET-TMA-1.0.0-rc.8.zip](release-assets/COMET-TMA-1.0.0-rc.8.zip). Its SHA-256 is recorded in [COMET-TMA-1.0.0-rc.8.sha256](release-assets/COMET-TMA-1.0.0-rc.8.sha256). The review bundle, manuscript files and internal author checklist remain in the submission workspace and are not part of this public code repository.
 
 ## Scope
 

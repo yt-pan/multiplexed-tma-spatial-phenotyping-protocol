@@ -1,4 +1,4 @@
-# COMET TMA · 1.0.0-rc.7
+# COMET TMA · 1.0.0-rc.8
     
 The primary example is public COMET Core03. The three annotated COMET breast fields provide a separate boundary reference. See [study design](benchmark/PUBLIC_DESIGN.md) for selection, exclusions and interpretation. Lung B1 is an optional execution record.
 
@@ -51,7 +51,7 @@ B1 also has 1,025 matches to the explicit signature row “Unknown cells”. The
 - Step 3 is the optional cell-segmentation benchmark. Step 4 is final cell segmentation. The selected methods, environments, checkpoint records, ground-truth metrics and CellSegmentationEvaluator adapter are documented in [the segmentation guide](docs/SEGMENTATION_BENCHMARK.md).
 - Version 1.0.0-rc.4 added an optional per-marker scale at Step 9 and external comparisons with public image and annotation pairs. See [transfer checks](benchmark/transfer/README.md) for the two-class signature, limitations and rerun commands.
 - Version 1.0.0-rc.6 added the optional Step 3 multi-method cell-segmentation benchmark, ground-truth and CellSegmentationEvaluator metrics, method-specific provenance, and Step 4 reuse or completion of benchmark masks.
-- Version 1.0.0-rc.7 adds selective segmentation-environment installation, the official CelloType checkpoint downloader instructions, and the ordinary Cellpose checkpoint record.
+- Version 1.0.0-rc.7 added selective segmentation-environment installation, the official CelloType checkpoint downloader instructions, and the ordinary Cellpose checkpoint record.`r`n- Version 1.0.0-rc.8 makes the selector executable from any working directory, checks external command failures, installs MEDIAR from its public source, pins the StarDist runtime compatibility set, and records installation smoke tests.
 - Version 1.0.0-rc.3 added mandatory core identifiers, file accounting, geometric checks and spatial sensitivity analyses. The public extraction test and RNA cross-tabulations remain available. The previous candidate added streamed dearraying, explicit panel choices, tissue selection snapshots, checked CellSAM tile handling, label-preserving merges, strict cohort joins, seeded mixture fitting, immutable reference tables and offline evaluation. The upstream [project](https://github.com/yt-pan/multiplexed-tma-spatial-phenotyping-protocol) predates this archive. Use the included files for this revision.
 
 ## Using another input

@@ -79,7 +79,7 @@ implementing this release reported the following versions.
 | Cellpose-SAM | `cellpose` | `cellpose==4.0.2`, `cpsam` checkpoint hash in the registry |
 | Cellpose | `cellpose-legacy` | `cellpose==3.1.1.1`, built-in `cyto3` model |
 | StarDist | `stardist` | `stardist==0.9.1`, `2D_versatile_fluo`, weights and thresholds hashes in the registry |
-| MEDIAR | `mediar-napari` | `mediar==0.0.1`, two local model hashes in the registry |
+| MEDIAR | `mediar-napari` | public source repository, `requirements.txt`, `napari` and Qt support, plus two local model hashes in the registry |
 | InstanSeg | user supplied | model `fluorescence_nuclei_and_cells` version 0.1.1 and checkpoint hash in the registry |
 | CelloType | official Python 3.8/Linux | `cellotype==0.1`, official downloader, selected checkpoint hashes in the registry |
 | CellSegmentationEvaluator | `cellsegmentationevaluator` | package `1.5.17` in the retained local environment |

@@ -34,8 +34,8 @@ The selector creates the following environments under `EnvRoot`.
 | `cellsam` | `cellsam` | CellSAM source commit `b7ece01...` | Obtain the v1.1 checkpoint separately |
 | `cellpose-sam` | `cellpose` | `cellpose==4.0.2`, `cpsam` | Obtained on first use |
 | `cellpose` | `cellpose-legacy` | `cellpose==3.1.1.1`, `cyto3` | Obtained on first use |
-| `stardist` | `stardist` | `stardist==0.9.1` | Pretrained model obtained on first use |
-| `mediar` | `mediar` | `mediar==0.0.1` | Supply the retained MEDIAR model directory |
+| `stardist` | `stardist` | `numpy<2`, `tensorflow==2.15.1`, `stardist==0.9.1` | `2D_versatile_fluo` obtained on first use |
+| `mediar` | `mediar` | official `joonkeekim/mediar-napari` source plus its `requirements.txt` | Supply the retained MEDIAR model directory |
 | `instanseg` | `instanseg` | `instanseg-torch==0.1.2` | Selected model obtained on first use |
 | `evaluator` | `cellsegmentationevaluator` | `CellSegmentationEvaluator==1.5.17` | No model weights |
 | `cellotype` | platform-specific | official CelloType package | Download selected checkpoint only |
@@ -57,6 +57,30 @@ Python 3.8 with Detectron2, MaskDINO and compiled CUDA operators. The current
 upstream instructions target Linux. The selector therefore prints the
 platform-specific instructions instead of pretending that a Windows venv is a
 compatible CelloType environment.
+
+MEDIAR is also installed from its public source repository because it is not
+published as a PyPI distribution. The selector clones the repository into
+`EnvRoot\mediar-source` when `-MediarSource` is omitted. To use a retained local
+checkout and the corresponding weights, pass its path explicitly.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/install_segmentation_envs.ps1 `
+  -Methods mediar `
+  -MediarSource D:\data\comet\software\MEDIAR\mediar-napari `
+  -Python310 C:\Python310\python.exe
+```
+
+To download a selected CelloType checkpoint through the same selector, add
+`-DownloadCelloType`. This downloads only the filenames provided through
+`-CelloTypeFiles` and verifies them using the official asset table.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/install_segmentation_envs.ps1 `
+  -Methods cellotype `
+  -CelloTypePython C:\Python38\python.exe `
+  -DownloadCelloType `
+  -CelloTypeFiles tissuenet_model_0019999.pth
+```
 
 ## Download CelloType weights
 
@@ -105,3 +129,26 @@ If a selected environment or checkpoint is unavailable, omit that method or
 use `--continue-on-error` to record the failure while retaining the successful
 method outputs. Do not interpret an unavailable backend as a negative
 benchmark result.
+
+## Installation and runtime checks
+
+The release candidate was checked with fresh, package-managed environments and
+with the retained model environments. The runtime check used a real 256 by 256
+crop from `202505/2_DAPI_CD45_label.tiff` where the backend supported that
+input. The count is a smoke-test output and is not a biological result.
+
+| Selection | Installation check | Runtime check | Result |
+|---|---|---|---|
+| `cellpose` | Fresh Python 3.10 venv, `cellpose==3.1.1.1` | `cyto3` on a real crop | Passed, 43 instances |
+| `stardist` | Fresh Python 3.10 venv with `numpy<2`, `tensorflow==2.15.1`, `stardist==0.9.1` | `2D_versatile_fluo` on a real crop | Passed after the NumPy and TensorFlow pins were added |
+| `mediar` | Requirements install completed in the retained MEDIAR environment | MEDIAR worker on a real crop with recorded `main_model.pth` and `sub_model.pth` | Passed |
+| `instanseg` | Requirements install and model package import | `fluorescence_nuclei_and_cells`, model version `0.1.1`, on a real crop | Passed |
+| `evaluator` | `CellSegmentationEvaluator==1.5.17` import | Synthetic evaluator regression and metric generation | Passed |
+| `cellotype` | Official repository clone and `download.py --list` | Full model inference | Download table passed. Full inference remains platform-specific and requires the official Python 3.8/Linux Detectron2 and MaskDINO environment plus a selected checkpoint |
+
+The selector resolves all requirement files relative to the release tree,
+checks the exit code of every external command and uses a separate
+`-CelloTypePython` argument for the official CelloType Python 3.8 downloader.
+This allows the script to be called from outside the package directory and
+prevents a failed pip or git command from being reported as a successful
+installation.
