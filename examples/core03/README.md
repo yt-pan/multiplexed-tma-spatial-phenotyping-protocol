@@ -47,7 +47,7 @@ Use b1.json, data/input/metadata/channel_metadata.csv and data/input/celesta/cel
 | 10 | 10_celesta | celesta_cell_assignments.csv and gmm_seeds.csv. |
 | 11 | 11_export | scope_input.csv plus the top-level spatial_phenotypes.csv and summary.json. |
 
-The runner checks original intensities, label pixels, dimensions, channel names, calibration, ID sets, areas, finite markers, coordinates and assignments. The additional compare command checks the summary against the chosen reference except timings. For the crop it checks exact masks and six tables with numeric tolerances rtol 10⁻⁹ and atol 10⁻⁸. For other inputs it checks aggregate checkpoints. Keep logs for any discrepancies.
+The runner checks original intensities, label pixels, dimensions, channel names, calibration, ID sets, areas, finite markers, coordinates and assignments. Step 7 discovers all non-mask intensity channels by default, so the bundled route measures DAPI and all 15 protein channels before Step 8 selects the 15-marker CELESTA signature. Explicit Step 7 channel arguments can be used for a deliberate subset. The additional compare command checks the summary against the chosen reference except timings. For the crop it checks exact masks and six tables with numeric tolerances rtol 10⁻⁹ and atol 10⁻⁸. For other inputs it checks aggregate checkpoints. Keep logs for any discrepancies.
 
 ## Input safeguards
 

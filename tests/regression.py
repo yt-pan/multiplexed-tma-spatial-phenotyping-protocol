@@ -74,14 +74,15 @@ class Checks(unittest.TestCase):
         np.testing.assert_array_equal(z[5],m)
         np.testing.assert_array_equal(z[-1],np.maximum(x[1].astype(int)-8000,0))
         self.job(6,"--input_dir",out,"--output_dir",self.w/"bg","--dye_map_json",mapping,"--n_workers","1")
-        self.job(7,"--input_dir",out,"--output_dir",self.w/"features","--dye_channels","DAPI","--protein_channels","CD45",
+        self.job(7,"--input_dir",out,"--output_dir",self.w/"features",
                  "--aggregations","mean,top_50_mean,median","--n_workers","1")
         table=pd.read_csv(self.w/"features/singlecell_top_50_mean.csv",dtype={"core_id":str})
         self.assertEqual(table.cell_id.tolist(),[65535,70001])
         self.assertEqual(table.core_id.tolist(),["01","01"])
+        self.assertTrue({"DAPI", "CD45", "TRITC", "CD45_bgsubv1"}.issubset(table.columns))
         for _,r in table.iterrows():
             v=np.sort(z[-1][m==r.cell_id])
-            self.assertAlmostEqual(r.CD45,v[len(v)//2:].mean())
+            self.assertAlmostEqual(r.CD45_bgsubv1,v[len(v)//2:].mean())
     def test_limits(self):
         for i,d in [(65535,"uint16"),(65536,"uint32")]:
             self.assertEqual(merge.pick_target_dtype("uint16",np.array([i])),np.dtype(d))

@@ -283,7 +283,6 @@ def main():
           ROOT / "data/input/metadata/dye_map_none.json", "--n_workers", 1]),
         ("07", "single_cell_features/run_step07_single_cell_features.sh",
          ["--input_dir", merged, "--file_pattern", filename, "--output_dir", features,
-          "--dye_channels", ",".join(panel["measurements"]), "--protein_channels=",
           "--aggregations", "top_50_mean", "--n_workers", 1]),
         ("08", "cell_qc_normalization/run_step08_cell_qc_normalization.sh",
          ["--input_csv", features / "singlecell_top_50_mean.csv", "--output_dir", qc,

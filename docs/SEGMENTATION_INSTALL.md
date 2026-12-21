@@ -219,8 +219,9 @@ Step 4 writes
 
 Step 5 accepts the whole-cell directory with `--cell_mask_dir` and the
 optional nuclear directory with `--nucleus_mask_dir`. When the nuclear directory is supplied, the merged OME-TIFF contains `nucleus_mask`,
-`nucleus_boundary`, `cell_mask` and `cell_boundary` channels. The existing
-Step 7 feature extraction continues to read the channel named `cell_mask`.
+`nucleus_boundary`, `cell_mask` and `cell_boundary` channels. Step 7 reads the
+channel named `cell_mask` and automatically measures every other non-mask,
+non-boundary intensity channel unless an explicit channel subset is supplied.
 
 ```bash
 bash scripts/step05_merge_channels/run_step05_merge_channels.sh \

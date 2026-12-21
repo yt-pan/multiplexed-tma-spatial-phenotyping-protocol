@@ -43,14 +43,48 @@ def parse_args():
     p.add_argument("--input_dir", required=True, help="Step 05 augmented OME-TIFF root.")
     p.add_argument("--output_dir", required=True, help="Output directory for single-cell CSV files.")
     p.add_argument("--prefix", default="singlecell", help="Output CSV prefix.")
-    p.add_argument("--dye_channels", default=",".join(DEFAULT_DYE_CHANNELS), help="Comma-separated raw dye channels.")
-    p.add_argument("--protein_channels", default=",".join(DEFAULT_PROTEIN_CHANNELS), help="Comma-separated protein markers.")
+    p.add_argument("--dye_channels", default=None, help="Comma-separated channels to measure directly. If omitted with --protein_channels, all non-mask channels are discovered from the input OME-TIFFs.")
+    p.add_argument("--protein_channels", default=None, help="Comma-separated background-subtracted marker names. If omitted with --dye_channels, all non-mask channels are discovered from the input OME-TIFFs.")
     p.add_argument("--aggregations", default=",".join(DEFAULT_AGG_SPECS.keys()), help="Comma-separated aggregation names.")
     p.add_argument("--n_sectors", type=int, default=16, help="Angular sectors used for BCV.")
     p.add_argument("--file_pattern", default="*.tif*", help="Input TIFF glob.")
     p.add_argument("--max_files", type=int, default=None, help="Optional file limit for smoke tests.")
     p.add_argument("--n_workers", type=int, default=0, help="Worker count. 0 means all allocated CPUs.")
     return p.parse_args()
+
+
+TECHNICAL_CHANNEL_NAMES = {
+    "cell_mask", "cell_boundary", "cell_outline",
+    "nucleus_mask", "nucleus_boundary", "nucleus_outline",
+    "tissue_mask", "tissue_boundary", "tissue_outline",
+}
+
+
+def discover_measurement_channels(input_root, file_pattern):
+    """Return every image channel that can carry intensity measurements.
+
+    The default must follow the actual merged image panel. Technical mask and
+    boundary channels are excluded. Explicit channel arguments remain available
+    for users who intentionally want a subset.
+    """
+    files = sorted(p for p in Path(input_root).rglob(file_pattern)
+                   if p.is_file() and p.suffix.lower() in {".tif", ".tiff"})
+    if not files:
+        raise ValueError("No matching input TIFFs")
+    try:
+        names = get_ordered_channel_names(OMETIFFReader(fpath=files[0]).read()[1])
+    except Exception as exc:
+        raise ValueError(f"Unable to inspect input OME-TIFF channels. Incomplete feature extraction: {exc}") from exc
+    selected = [
+        name for name in names
+        if name.casefold() not in TECHNICAL_CHANNEL_NAMES
+        and not name.casefold().endswith(("_mask", "_boundary", "_outline"))
+    ]
+    if not selected:
+        raise ValueError("No intensity channels remain after excluding mask and boundary channels")
+    if len(set(name.casefold() for name in selected)) != len(selected):
+        raise ValueError("Duplicate measurement channel names in the merged OME-TIFF")
+    return selected
 
 
 def get_allocated_cpus():
@@ -332,8 +366,19 @@ def main():
     input_root = Path(args.input_dir).resolve()
     output_root = Path(args.output_dir).resolve()
     output_root.mkdir(parents=True, exist_ok=True)
-    dye_channels = split_csv(args.dye_channels)
-    protein_channels = split_csv(args.protein_channels)
+    if args.dye_channels is None and args.protein_channels is None:
+        try:
+            dye_channels = discover_measurement_channels(input_root, args.file_pattern)
+            protein_channels = []
+        except ValueError as exc:
+            # Keep the manifest-writing failure path for malformed inputs. A
+            # valid input always uses the discovered full panel above.
+            print(str(exc), flush=True)
+            dye_channels = list(DEFAULT_DYE_CHANNELS)
+            protein_channels = list(DEFAULT_PROTEIN_CHANNELS)
+    else:
+        dye_channels = split_csv(args.dye_channels or "")
+        protein_channels = split_csv(args.protein_channels or "")
     requested_aggs = split_csv(args.aggregations)
     aggregation_specs = {name: DEFAULT_AGG_SPECS[name] for name in requested_aggs if name in DEFAULT_AGG_SPECS}
     if not (dye_channels or protein_channels) or len(set(dye_channels + protein_channels)) != len(dye_channels + protein_channels) or args.n_sectors < 1:

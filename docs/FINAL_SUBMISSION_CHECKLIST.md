@@ -33,6 +33,8 @@ Use this checklist before submitting the protocol and the public tutorial.
 - [x] The benchmark figure groups the results by metric and separates methods within each metric.
 - [x] Step 4 reuses complete Step 3 masks and completes missing inputs.
 - [x] Step 7 reads the named `cell_mask` channel from the Step 5 OME-TIFF.
+- [x] Step 7 discovers all non-mask intensity channels by default, and the Core03 run carries DAPI plus all 15 protein measurements into Steps 8 and 9.
+- [x] The full-marker Core03 run was repeated from the bundled raw image and the selected cell mask with no explicit Step 7 channel subset.
 - [x] The public comparison table and figure use the same metric definitions and values.
 
 ## Verification recorded for this release
