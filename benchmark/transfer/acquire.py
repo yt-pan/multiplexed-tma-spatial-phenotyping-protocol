@@ -3,13 +3,18 @@ from pathlib import Path
 import hashlib,time,urllib.request,sys,concurrent.futures
 FILES={'immune':('15046015','tilecache.tar.gz',14946792596,'e85d4915f16e4ed6235f70de2512cbdd'),
        'qual':('12699470','Lunaphore_dataset.tar.gz',12485349376,'733c12420230f68c81e02925c8b809a1')}
+def file_digest(path,algorithm):
+    digest=hashlib.new(algorithm)
+    with path.open('rb') as stream:
+        for block in iter(lambda:stream.read(2**20),b''):digest.update(block)
+    return digest.hexdigest()
 def download(name,folder,jobs=2):
     rid,fn,size,md5=FILES[name]
     dest=folder/fn
     folder.mkdir(parents=True,exist_ok=True)
     if dest.exists():
         with dest.open('rb') as stream:
-            if hashlib.file_digest(stream,'md5').hexdigest()!=md5:raise ValueError('Existing file differs')
+            if file_digest(dest,'md5')!=md5:raise ValueError('Existing file differs')
         return dest
     block=64*1024**2
     url=f'https://zenodo.org/api/records/{rid}/files/{fn}/content'
@@ -45,7 +50,7 @@ def download(name,folder,jobs=2):
             done.add(i)
             print(time.strftime('%H:%M:%S'),len(done),'blocks',i,flush=True)
     with part.open('rb') as f:
-        if hashlib.file_digest(f,'md5').hexdigest()!=md5:raise ValueError("Invalid MD5. Rebuild in a fresh folder.")
+        if file_digest(part,'md5')!=md5:raise ValueError("Invalid MD5. Rebuild in a fresh folder.")
     part.rename(dest)
     print('MD5 OK',dest,flush=True)
     return dest

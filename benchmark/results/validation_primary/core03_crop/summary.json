@@ -1,0 +1,77 @@
+{
+  "mode": "crop",
+  "shape_yx": [
+    960,
+    960
+  ],
+  "tissue_pixels": 857889,
+  "tissue_fraction_of_image": 0.930869140625,
+  "segmented_cells": 1680,
+  "maximum_label": 5576,
+  "merged_dtype": "uint16",
+  "label_pixels_and_original_channels_verified": true,
+  "retained_cells": 1639,
+  "removed_cells": 41,
+  "phenotype_counts": {
+    "Other CD45+ leukocytes": 780,
+    "CD20+ B cells": 657,
+    "Unknown": 182,
+    "E-cadherin+ epithelium": 20
+  },
+  "timings": {
+    "06": {
+      "status": "skipped, no calibrated pairs"
+    },
+    "02": {
+      "sampled_tree_RSS_MiB": 701,
+      "seconds": 25.69,
+      "exit": 0
+    },
+    "03": {
+      "sampled_tree_RSS_MiB": 2984,
+      "seconds": 242.26,
+      "exit": 0
+    },
+    "04": {
+      "sampled_tree_RSS_MiB": 4627,
+      "seconds": 31.91,
+      "exit": 0
+    },
+    "05": {
+      "sampled_tree_RSS_MiB": 291,
+      "seconds": 1.4,
+      "exit": 0
+    },
+    "07": {
+      "sampled_tree_RSS_MiB": 209,
+      "seconds": 1.81,
+      "exit": 0
+    },
+    "08": {
+      "sampled_tree_RSS_MiB": 142,
+      "seconds": 0.8,
+      "exit": 0
+    },
+    "09": {
+      "sampled_tree_RSS_MiB": 130,
+      "seconds": 0.6,
+      "exit": 0
+    },
+    "04_qc": {
+      "sampled_tree_RSS_MiB": 185,
+      "seconds": 0.8,
+      "exit": 0
+    },
+    "10": {
+      "sampled_tree_RSS_MiB": 259,
+      "seconds": 1.41,
+      "exit": 0
+    },
+    "11": {
+      "sampled_tree_RSS_MiB": 1,
+      "seconds": 0.2,
+      "exit": 0
+    }
+  },
+  "benchmark_directory": "/home/kiri/comet_tma_runs/core03_crop/03_benchmark_complete2"
+}

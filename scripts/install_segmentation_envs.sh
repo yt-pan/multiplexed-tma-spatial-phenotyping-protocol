@@ -26,6 +26,44 @@ MEDIAR_COMMIT="${MEDIAR_COMMIT:-0c936141292f76b54cfec9936b8936814b055029}"
 METHODS="cellsam"
 export PIP_NO_CACHE_DIR=1
 
+install_torch_runtime() {
+    local python="$1"
+    local cuda_minor="$2"
+    if [[ "$cuda_minor" == "128" ]]; then
+        "$python" -m pip install --no-cache-dir \
+            nvidia-cublas-cu12==12.8.3.14 nvidia-cuda-cupti-cu12==12.8.57 \
+            nvidia-cuda-nvrtc-cu12==12.8.61 nvidia-cuda-runtime-cu12==12.8.57 \
+            nvidia-cudnn-cu12==9.7.1.26 nvidia-cufft-cu12==11.3.3.41 \
+            nvidia-cufile-cu12==1.13.0.11 nvidia-curand-cu12==10.3.9.55 \
+            nvidia-cusolver-cu12==11.7.2.55 nvidia-cusparse-cu12==12.5.7.53 \
+            nvidia-cusparselt-cu12==0.6.3 nvidia-nccl-cu12==2.26.2 \
+            nvidia-nvjitlink-cu12==12.8.61 nvidia-nvtx-cu12==12.8.55 triton==3.3.0
+    else
+        "$python" -m pip install --no-cache-dir \
+            nvidia-cublas-cu12==12.6.4.1 nvidia-cuda-cupti-cu12==12.6.80 \
+            nvidia-cuda-nvrtc-cu12==12.6.77 nvidia-cuda-runtime-cu12==12.6.77 \
+            nvidia-cudnn-cu12==9.5.1.17 nvidia-cufft-cu12==11.3.0.4 \
+            nvidia-cufile-cu12==1.11.1.6 nvidia-curand-cu12==10.3.7.77 \
+            nvidia-cusolver-cu12==11.7.1.2 nvidia-cusparse-cu12==12.5.4.2 \
+            nvidia-cusparselt-cu12==0.6.3 nvidia-nccl-cu12==2.26.2 \
+            nvidia-nvjitlink-cu12==12.6.85 nvidia-nvtx-cu12==12.6.77 triton==3.3.0
+    fi
+}
+
+write_cuda_activation_hook() {
+    local path="$1"
+    local hook="$path/etc/conda/activate.d/comet-tma-cuda.sh"
+    mkdir -p "$(dirname "$hook")"
+    {
+        echo 'for _comet_tma_cuda_lib in "$CONDA_PREFIX"/lib/python3.10/site-packages/nvidia/*/lib; do'
+        echo '    if [[ -d "$_comet_tma_cuda_lib" ]]; then'
+        echo '        export LD_LIBRARY_PATH="$_comet_tma_cuda_lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"'
+        echo '    fi'
+        echo 'done'
+        echo 'unset _comet_tma_cuda_lib'
+    } > "$hook"
+}
+
 while (($#)); do
     case "$1" in
         --methods) METHODS="$2"; shift 2 ;;
@@ -75,7 +113,7 @@ new_environment() {
     if [[ ! -x "$path/bin/python" ]]; then
         case "$MANAGER" in
             mamba)
-                mamba create --yes --prefix "$path" python=3.10 pip
+                mamba create --yes --prefix "$path" python=3.10 pip >&2
                 ;;
             venv)
                 if ! "$PYTHON310" -m venv "$path" >/dev/null 2>&1; then
@@ -107,6 +145,8 @@ for method in "${SELECTED[@]}"; do
             "$python" -m pip install --upgrade pip
             "$python" -m pip install -r "$PROTOCOL_ROOT/docs/requirements-cellsam-python310.txt"
             "$python" -m pip install --no-deps --index-url https://download.pytorch.org/whl/cu128 torch==2.7.0+cu128 torchvision==0.22.0+cu128
+            install_torch_runtime "$python" 128
+            write_cuda_activation_hook "$ENV_ROOT/cellsam"
             "$python" -m pip install --no-deps https://github.com/facebookresearch/segment-anything/archive/dca509fe793f601edb92606367a655c15ac00fdf.zip https://github.com/vanvalenlab/cellSAM/archive/b7ece01ca2a3b6110dc459ce28605fc3b84a3d1d.zip
             echo "Installed CellSAM. Obtain cellsam_base_v1.1.pt separately."
             ;;
@@ -115,6 +155,8 @@ for method in "${SELECTED[@]}"; do
             "$python" -m pip install --upgrade pip
             "$python" -m pip install --no-deps -r "$PROTOCOL_ROOT/docs/requirements-cellpose-python310.txt"
             "$python" -m pip install --no-deps --index-url https://download.pytorch.org/whl/cu126 torch==2.7.0+cu126 torchvision==0.22.0+cu126
+            install_torch_runtime "$python" 126
+            write_cuda_activation_hook "$ENV_ROOT/cellpose"
             echo "Installed Cellpose-SAM. The cpsam model is obtained on first use."
             ;;
         cellpose) install_requirements cellpose-legacy docs/requirements-cellpose-legacy-python310.txt ;;

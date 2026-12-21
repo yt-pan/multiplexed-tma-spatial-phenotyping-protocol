@@ -114,6 +114,40 @@ def load_existing_manifest(path: Path) -> dict[tuple[str, str], dict]:
         return {(row.get("method", ""), row.get("relative_path", "")): row for row in csv.DictReader(handle)}
 
 
+def choose_best_method(reuse_from: Path | None) -> str:
+    """Choose the method with the highest mean reference F1 from a benchmark."""
+    if reuse_from is None:
+        raise ValueError("--final-method auto requires --reuse-from pointing to a completed benchmark")
+    metrics_path = reuse_from / "metrics.csv"
+    if not metrics_path.exists():
+        raise ValueError(f"Automatic method selection requires {metrics_path}")
+    import csv
+    values: dict[str, list[float]] = {}
+    with metrics_path.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            if row.get("metric_source") != "ground_truth" or row.get("metric_status") != "ok":
+                continue
+            try:
+                values.setdefault(row["method"], []).append(float(row["f1"]))
+            except (KeyError, TypeError, ValueError):
+                continue
+    if not values:
+        raise ValueError("Automatic method selection requires ground-truth F1 rows. Choose --final-method manually when no reference labels are available.")
+    return max(values, key=lambda method: (sum(values[method]) / len(values[method]), method))
+
+
+def subprocess_environment(python: str) -> dict[str, str]:
+    """Make pip-installed CUDA libraries visible to a method subprocess."""
+    env = os.environ.copy()
+    executable = Path(python).resolve()
+    site_packages = executable.parent.parent / "lib" / "python3.10" / "site-packages"
+    library_paths = [str(path) for path in sorted((site_packages / "nvidia").glob("*/lib")) if path.is_dir()]
+    if library_paths:
+        old = env.get("LD_LIBRARY_PATH", "")
+        env["LD_LIBRARY_PATH"] = ":".join(library_paths + ([old] if old else []))
+    return env
+
+
 def run_builtin(method: str, source: Path, target: Path, nucleus_target: Path | None, args, method_python: dict[str, str], method_checkpoints: dict[str, str], registry: dict) -> dict:
     python = python_for(method, method_python)
     worker = HERE / "segmentation_method_worker.py"
@@ -140,7 +174,7 @@ def run_builtin(method: str, source: Path, target: Path, nucleus_target: Path | 
         command.extend(["--input-has-tissue-mask", "--tissue-mask-index", str(args.tissue_mask_index),
                         "--tissue-bbox-padding", str(args.tissue_bbox_padding), "--min-tissue-pixels", str(args.min_tissue_pixels)])
     started = time.perf_counter()
-    result = subprocess.run(command, capture_output=True, text=True)
+    result = subprocess.run(command, capture_output=True, text=True, env=subprocess_environment(python))
     if result.returncode:
         raise RuntimeError(f"{method} failed for {source.name} using {python}: {result.stderr[-2000:]}")
     if not target.exists():
@@ -190,7 +224,7 @@ def run_cse(source: Path, mask: Path, nucleus: Path | None, args, output: Path) 
                "--pixel-size", str(args.pixel_size)]
     if nucleus:
         command.extend(["--nucleus-mask", str(nucleus)])
-    result = subprocess.run(command, capture_output=True, text=True)
+    result = subprocess.run(command, capture_output=True, text=True, env=subprocess_environment(args.evaluator_python))
     if result.returncode:
         raise RuntimeError(f"CellSegmentationEvaluator failed for {source.name}: {result.stderr[-2000:]}")
     return json.loads(output.read_text(encoding="utf-8"))
@@ -258,7 +292,8 @@ def main() -> None:
     if args.output_dir.exists() and any(args.output_dir.iterdir()) and not args.overwrite:
         raise ValueError(f"Output directory is nonempty. Use a new directory or pass --overwrite: {args.output_dir}")
     registry = load_registry()["methods"]
-    methods = resolve_methods(args.final_method if args.mode == "final" and args.final_method else args.methods)
+    selected_final_method = choose_best_method(args.reuse_from) if args.mode == "final" and args.final_method == "auto" else args.final_method
+    methods = resolve_methods(selected_final_method if args.mode == "final" and selected_final_method else args.methods)
     if args.mode == "final" and len(methods) != 1:
         raise ValueError("Final mode requires exactly one --final-method")
     if args.metrics == "ground_truth" and not args.ground_truth_dir:

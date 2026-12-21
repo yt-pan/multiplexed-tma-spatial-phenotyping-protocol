@@ -1,0 +1,150 @@
+{
+  "schema_version": 2,
+  "mode": "benchmark",
+  "methods": [
+    "cellsam",
+    "cellpose_sam",
+    "cellpose",
+    "stardist",
+    "mediar",
+    "instanseg",
+    "watershed"
+  ],
+  "coverage": "full",
+  "source_count": 3,
+  "selected_count": 3,
+  "seed": 17,
+  "metrics": "ground_truth",
+  "ground_truth_dir": "/mnt/c/Users/kiri/OneDrive/PJ/comet_tma/publish_work/protocol_release_tree/benchmark/results/he",
+  "registry": {
+    "cellsam": {
+      "display_name": "CellSAM",
+      "backend": "cellsam",
+      "environment": "cellsam",
+      "package": "cellSAM==0.0.dev1",
+      "source_commit": "b7ece01ca2a3b6110dc459ce28605fc3b84a3d1d",
+      "checkpoint": "cellsam_base_v1.1.pt",
+      "checkpoint_sha256": "fc09b0c4ed0351fd9e61c0e12f465fd3053ea381080f1eda601984011758cce4",
+      "citation": "Marks et al., Nature Methods 22, 2585-2593 (2025)",
+      "status": "tested_in_rc7",
+      "provides_nucleus_mask": false
+    },
+    "cellpose_sam": {
+      "display_name": "Cellpose-SAM",
+      "backend": "cellpose_sam",
+      "environment": "cellpose",
+      "package": "cellpose==4.0.2",
+      "checkpoint": "cpsam",
+      "checkpoint_sha256": "e1440429eb384f95afe32bcba6510f90d518eaedc917ede549bed6804004abe2",
+      "citation": "Pachitariu et al., bioRxiv 2025.04.28.651001",
+      "status": "tested_in_rc7",
+      "provides_nucleus_mask": false
+    },
+    "cellpose": {
+      "display_name": "Cellpose",
+      "backend": "cellpose",
+      "environment": "cellpose-legacy",
+      "package": "cellpose==3.1.1.1",
+      "checkpoint": "cyto3",
+      "checkpoint_sha256": "2dc308a8abd7da46d1ab0ddd5824639933cc3ff63b382af3fa1939a392db93c",
+      "citation": "Stringer et al., Nature Methods 18, 100-106 (2021)",
+      "status": "tested_in_rc7",
+      "provides_nucleus_mask": false
+    },
+    "stardist": {
+      "display_name": "StarDist",
+      "backend": "stardist",
+      "environment": "stardist",
+      "package": "stardist==0.9.1",
+      "checkpoint": "2D_versatile_fluo",
+      "checkpoint_sha256": "42202bd269c8106782316f1a2c75afbf3f5ffa65e525c2e155ee0ced3a95da349",
+      "thresholds_sha256": "5cd6aac6e923f8659b63a9e297485920d45a59dad35371ddb8b6ae4be398d805",
+      "citation": "Schmidt et al., MICCAI 2018, Cell Detection with Star-convex Polygons",
+      "status": "tested_in_rc8",
+      "provides_nucleus_mask": false
+    },
+    "mediar": {
+      "display_name": "MEDIAR",
+      "backend": "mediar",
+      "environment": "mediar-napari",
+      "package": "mediar==0.0.1",
+      "checkpoint": "main_model.pth + sub_model.pth",
+      "checkpoint_sha256": {
+        "main_model.pth": "0543d61542e5da206ba4f028e7863900493df890a7a44a1e0d5af98cfb401b50",
+        "sub_model.pth": "5dece9d89973e11519e01ef442e19f5880dcb04bc98eb5f316a9c908f5b3bf76"
+      },
+      "source_repository": "https://github.com/joonkeekim/mediar-napari",
+      "source_commit": "0c936141292f76b54cfec9936b8936814b055029",
+      "citation": "Lee et al., PMLR 212, 1-16 (2023)",
+      "status": "tested_in_rc8",
+      "provides_nucleus_mask": false
+    },
+    "instanseg": {
+      "display_name": "InstanSeg",
+      "backend": "instanseg",
+      "environment": "instanseg",
+      "package": "instanseg-torch==0.1.2",
+      "checkpoint": "fluorescence_nuclei_and_cells/0.1.1/instanseg.pt",
+      "checkpoint_sha256": "636833d26b5afcc03bde1357b3e669cf015e91dd1edda863aa51c19eee986562",
+      "citation": "InstanSeg software and model documentation",
+      "status": "tested_in_rc8",
+      "provides_nucleus_mask": true
+    },
+    "watershed": {
+      "display_name": "Seeded watershed",
+      "backend": "watershed",
+      "environment": "image",
+      "package": "scikit-image version recorded by the image inventory",
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "citation": "Protocol baseline using scikit-image watershed",
+      "status": "tested_in_rc7",
+      "provides_nucleus_mask": false
+    }
+  },
+  "method_python": {
+    "cellsam": "/home/kiri/.cache/comet-tma/envs/cellsam/bin/python",
+    "cellpose_sam": "/home/kiri/.cache/comet-tma/envs/cellpose/bin/python",
+    "cellpose": "/home/kiri/.cache/comet-tma/envs/cellpose-legacy/bin/python",
+    "stardist": "/home/kiri/.cache/comet-tma/envs/stardist/bin/python",
+    "mediar": "/home/kiri/.cache/comet-tma/envs/mediar/bin/python",
+    "instanseg": "/home/kiri/.cache/comet-tma/envs/instanseg/bin/python"
+  },
+  "method_checkpoints": {},
+  "method_checkpoint_sha256": {},
+  "method_commands": {},
+  "nucleus_mask_dir": null,
+  "precomputed_nucleus": {},
+  "channel_selection": {
+    "nuclear_index": 0,
+    "support_index": 1
+  },
+  "checkpoint_path": "/mnt/c/Users/kiri/.cellsam_assets/cellsam_base_v1.1.pt",
+  "checkpoint_sha256": "fc09b0c4ed0351fd9e61c0e12f465fd3053ea381080f1eda601984011758cce4",
+  "work_run": "/mnt/c/Users/kiri/OneDrive/PJ/comet_tma/work_comet_primary/segmentation",
+  "selection": {
+    "rule": "highest mean instance F1 across NS22, NS58 and NS93",
+    "selected_method": "cellpose_sam",
+    "available_methods": [
+      "cellpose",
+      "cellpose_sam",
+      "cellsam",
+      "instanseg",
+      "mediar",
+      "stardist",
+      "watershed"
+    ],
+    "metric_columns": [
+      "f1",
+      "precision",
+      "recall",
+      "mean_iou",
+      "foreground_iou",
+      "dice",
+      "pq",
+      "split_ref",
+      "merged_pred"
+    ],
+    "n_fields": 3
+  }
+}

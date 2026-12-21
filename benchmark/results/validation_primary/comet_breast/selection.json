@@ -1,0 +1,25 @@
+{
+  "rule": "highest mean instance F1 across NS22, NS58 and NS93",
+  "selected_method": "cellpose_sam",
+  "available_methods": [
+    "cellpose",
+    "cellpose_sam",
+    "cellsam",
+    "instanseg",
+    "mediar",
+    "stardist",
+    "watershed"
+  ],
+  "metric_columns": [
+    "f1",
+    "precision",
+    "recall",
+    "mean_iou",
+    "foreground_iou",
+    "dice",
+    "pq",
+    "split_ref",
+    "merged_pred"
+  ],
+  "n_fields": 3
+}

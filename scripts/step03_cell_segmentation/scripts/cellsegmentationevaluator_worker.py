@@ -11,6 +11,15 @@ import numpy as np
 import tifffile
 
 
+def relabel_contiguous(mask: np.ndarray) -> np.ndarray:
+    """Convert arbitrary positive instance IDs to the evaluator's 1..N format."""
+    result = np.zeros(mask.shape, dtype=np.uint32)
+    ids = np.unique(mask[mask > 0])
+    for new_id, old_id in enumerate(ids, start=1):
+        result[mask == old_id] = new_id
+    return result
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--image", type=Path, required=True)
@@ -22,10 +31,24 @@ def main() -> None:
     if not args.nucleus_mask:
         raise ValueError("CellSegmentationEvaluator requires both a cell mask and a nuclear mask")
     from aicsimageio import AICSImage
-    from CellSegmentationEvaluator.single_method_eval import single_method_eval
+    import CellSegmentationEvaluator.single_method_eval as cse_module
+    from CellSegmentationEvaluator.functions import (
+        flatten_dict, get_matched_fraction, get_matched_masks, get_pixel_area, thresholding,
+    )
+    # CellSegmentationEvaluator 1.5.17 calls these helpers without importing
+    # them. Bind the package functions into its module namespace so the
+    # documented evaluator can run without modifying the installed package.
+    cse_module.get_matched_fraction = get_matched_fraction
+    cse_module.get_matched_masks = get_matched_masks
+    cse_module.get_pixel_area = get_pixel_area
+    cse_module.thresholding = thresholding
+    cse_module.flatten_dict = flatten_dict
+    from pint import UnitRegistry
+    cse_module.UnitRegistry = UnitRegistry
+    single_method_eval = cse_module.single_method_eval
 
-    cell = np.squeeze(tifffile.imread(args.cell_mask)).astype(np.uint32, copy=False)
-    nucleus = np.squeeze(tifffile.imread(args.nucleus_mask)).astype(np.uint32, copy=False)
+    cell = relabel_contiguous(np.squeeze(tifffile.imread(args.cell_mask)).astype(np.uint32, copy=False))
+    nucleus = relabel_contiguous(np.squeeze(tifffile.imread(args.nucleus_mask)).astype(np.uint32, copy=False))
     if cell.shape != nucleus.shape or cell.ndim != 2:
         raise ValueError("Cell and nucleus masks must be matching 2-D label images")
     with tempfile.TemporaryDirectory(prefix="comet_cse_") as temp:

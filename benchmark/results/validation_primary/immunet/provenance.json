@@ -1,0 +1,16 @@
+{
+  "dataset": "ImmuNet validation split",
+  "source_record": "Zenodo 15046015",
+  "tiles": 108,
+  "cd20_tiles": 98,
+  "cd56_tiles": 10,
+  "cd20_points": 5620,
+  "cd56_points": 950,
+  "models": {
+    "cellsam": {"environment": "cellsam", "checkpoint": "cellsam_base_v1.1.pt", "sha256": "fc09b0c4ed0351fd9e61c0e12f465fd3053ea381080f1eda601984011758cce4"},
+    "cpsam": {"environment": "cellpose", "checkpoint": "cpsam", "sha256": "e1440429eb384f95afe32bcba6510f90d518eaedc917ede549bed6804004abe2"}
+  },
+  "inference": "Full validation split, all 108 tiles",
+  "classification": "98 CD20 tiles, 392 successful CELESTA fits across two models and raw/p99 units",
+  "localization": "All 108 tiles at 7 pixel matching radius"
+}

@@ -1,0 +1,8 @@
+method,status,cell_count,mask_pair_status
+cellsam,ok,1680,missing
+cellpose_sam,ok,1296,missing
+cellpose,ok,11,missing
+stardist,ok,1251,missing
+mediar,ok,675,missing
+instanseg,ok,1358,available
+watershed,ok,1062,missing

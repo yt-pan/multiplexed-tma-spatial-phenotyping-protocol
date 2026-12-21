@@ -4,6 +4,11 @@ from pathlib import Path
 import numpy as np
 import tifffile as tif
 from acquire import FILES
+def file_digest(path,algorithm):
+    digest=hashlib.new(algorithm)
+    with path.open('rb') as stream:
+        for block in iter(lambda:stream.read(2**20),b''):digest.update(block)
+    return digest.hexdigest()
 def panel_for(dataset):
     # Source data/panels.json, jtextor/immunet 142522f3f53daae5aa741e40f6e8e3c776fa9d6f.
     if dataset.endswith('-paper-prostate'):return 'lymphocyte_nk_ro'
@@ -71,6 +76,6 @@ if __name__=='__main__':
     source=Path(sys.argv[1]);dest=Path(sys.argv[2])
     _,fn,size,digest=FILES['immune']
     with (source/fn).open('rb') as f:
-        if hashlib.file_digest(f,'md5').hexdigest()!=digest:raise ValueError(fn)
+        if file_digest(source/fn,'md5')!=digest:raise ValueError(fn)
         f.seek(0)
         prepare(source,dest,f)

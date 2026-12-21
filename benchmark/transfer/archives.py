@@ -2,12 +2,17 @@
 import csv,gzip,hashlib,json,sys,tarfile
 from pathlib import Path
 from acquire import FILES
+def file_digest(path,algorithm):
+    digest=hashlib.new(algorithm)
+    with path.open('rb') as stream:
+        for block in iter(lambda:stream.read(2**20),b''):digest.update(block)
+    return digest.hexdigest()
 def audit(key,source,out):
     _,name,size,md5=FILES[key]
     path=source/name
     out.mkdir(parents=True,exist_ok=True)
     with path.open('rb') as f:
-        digest=hashlib.file_digest(f,'md5').hexdigest()
+        digest=file_digest(path,'md5')
     if digest!=md5 or path.stat().st_size!=size:raise RuntimeError('Incorrect transfer')
     print('Provider MD5 verified',digest,flush=True)
     report=dict(archive=name,size=size,md5=digest,complete=False)

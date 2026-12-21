@@ -1,0 +1,23 @@
+{
+  "dataset": "TwI/MSKCC PD-L1 lung",
+  "n_images": 32,
+  "best_method_counts": {
+    "Otsu+Circle": 29,
+    "Sauvola+Circle": 2,
+    "Triangle+Circle": 1
+  },
+  "final_dice": {
+    "median": 0.83614815305,
+    "min": 0.1476697636,
+    "max": 0.9969670043,
+    "mean": 0.805814233384375
+  },
+  "final_iou": {
+    "median": 0.71843178135,
+    "min": 0.07972107817,
+    "max": 0.9939523511,
+    "mean": 0.7009542164646875
+  },
+  "final_sensitivity_median": 0.74681427845,
+  "final_specificity_median": 0.99651832985
+}

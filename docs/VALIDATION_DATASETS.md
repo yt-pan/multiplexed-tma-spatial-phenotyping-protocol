@@ -1,0 +1,50 @@
+# Public validation datasets
+
+The release uses public data for each major task. The same public inputs are
+used for the protocol checks and for the tutorial examples whenever the input
+format permits it.
+
+## Primary examples and validation sets
+
+| Task | Dataset | Public source and contents | Use in the release |
+|---|---|---|---|
+| End-to-end workflow | Core03 crop | A 960 × 960 crop from the public COMET Core03 OME-TIFF in [Zenodo record 21713660](https://zenodo.org/records/21713660). The crop is defined by `examples/core03/input_bounds.json` and retains the original 16-channel order and 0.28 µm calibration. | Complete tutorial example from tissue selection through spatial export. It has no independent cell annotation, so Step 3 records mask summaries and does not claim reference accuracy. |
+| Cell segmentation | COMET breast fields NS22, NS58 and NS93 | Three public Lunaphore breast fields with matching reference label images in `benchmark/results/he/`. All methods receive the same nuclear channel and the same CD45 channel. | Full comparison of CellSAM, Cellpose-SAM, Cellpose, StarDist, MEDIAR, InstanSeg and seeded watershed. The reference labels support instance F1, precision, recall, mean IoU, foreground IoU, Dice, PQ, split and merge counts. |
+| Cell-type assignment | ImmuNet validation split | 108 public validation tiles from the ImmuNet data release. Ninety-eight CD20 tiles contain 5,620 labeled T/B points. Ten CD56 prostate tiles support localization checks and are excluded from the two-class score. | Full comparison of the published CellSAM and Cellpose-SAM segmentation paths followed by marker measurement and phenotype assignment. Results are scored against the provider point labels. |
+| Tissue segmentation | TwI/MSKCC PD-L1 lung collection | 32 public lung images with provider polygon annotations obtained from the pinned Zenodo records used by `benchmark/transfer/lung_data.py`. | Full tissue-mask comparison using polygon rasterization, Dice and annotation-geometry audit. |
+
+## Mask and metric rules
+
+Reference cell annotations are two-dimensional integer label images. The
+background is zero and each object has a positive integer label. Whole-cell
+and nuclear masks are kept as separate files. `CellSegmentationEvaluator` is
+run only when both masks are available. InstanSeg supplies both masks for the
+primary COMET run. Reference-cell metrics remain available for methods that
+produce only a whole-cell mask.
+
+The COMET comparison groups scores by metric and reports every available
+method. CD45 is a common input channel for the comparison. It is not part of a
+method name and does not indicate a CellSAM-specific input.
+
+## Additional public checks
+
+The package retains compact results for Aguado tonsil crops, MIBI melanoma,
+Pan-M, CRC CODEX, Xenium/RNA checks, HHGM and the resolution sensitivity
+analysis. These checks support transferability and data-integrity claims. They
+are supplementary analyses and are not used as the primary examples above.
+
+## Reproducibility records
+
+Full inference outputs are kept in an external run directory during analysis
+to avoid duplicating large public archives inside the repository. The release
+retains compact manifests, metrics, hashes, method-selection records and
+figures under `benchmark/results/validation_primary/`. Raw downloads can be
+recreated with the commands in `benchmark/transfer/README.md`.
+
+The completed ImmuNet run contains 392 successful CELESTA fits. With one-to-one
+matching at a 7-pixel radius, the macro F1 values were 0.648 and 0.743 for
+CellSAM with raw and p99 marker units, and 0.657 and 0.752 for Cellpose-SAM.
+The completed TwI run gave a final tissue-mask Dice median of 0.836 across all
+32 images, with a range of 0.148–0.997. These values and the per-image tables
+are retained under `benchmark/results/validation_primary/immunet/` and
+`benchmark/results/validation_primary/twi_lung/`.

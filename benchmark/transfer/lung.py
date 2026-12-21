@@ -7,6 +7,12 @@ from skimage.filters import threshold_otsu
 from xml.etree import ElementTree as et
 from tissue import ROOT,reference,score
 
+def file_digest(path,algorithm):
+    digest=hashlib.new(algorithm)
+    with path.open('rb') as stream:
+        for block in iter(lambda:stream.read(2**20),b''):digest.update(block)
+    return digest.hexdigest()
+
 def geometry(file):
     features=[]
     for a in et.parse(file).findall('.//Annotation'):
@@ -57,8 +63,7 @@ def merge(data,dest):
     scores=[]
     for row in files:
         path=data/row['file']
-        with path.open('rb') as fp:
-            assert hashlib.file_digest(fp,'sha256').hexdigest()==row['sha256']
+        assert file_digest(path,'sha256')==row['sha256']
         if path.suffix=='.tif':scores.append(pd.read_csv(dest/path.stem/'scores.csv'))
     assert len(scores)==32
     df=pd.concat(scores,ignore_index=True).sort_values(['image','stage'])

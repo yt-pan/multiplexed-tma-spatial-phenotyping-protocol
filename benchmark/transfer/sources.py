@@ -1,6 +1,11 @@
 """Download only pilot inputs to an external directory. No credentials or redistribution."""
 from pathlib import Path
 import sys, urllib.request, hashlib,shutil
+def file_digest(path,algorithm):
+    digest=hashlib.new(algorithm)
+    with path.open('rb') as stream:
+        for block in iter(lambda:stream.read(2**20),b''):digest.update(block)
+    return digest.hexdigest()
 d=Path(sys.argv[1]); d.mkdir(parents=True,exist_ok=True)
 gold='https://huggingface.co/datasets/JLrumberger/Pan-Multiplex-Gold-Standard/resolve/0cad0b3231c190695ae8424fdef57d74ee0e7026/'
 twi='https://huggingface.co/datasets/computational-pathology-group/tissues-with-issues/resolve/8605174ab3bd8cfb5fc9c669918facf867dd1665/radboudumc-dataset/'
@@ -18,8 +23,7 @@ for name,url,expected in [
     tmp=d/(name+'.part')
     algorithm='md5' if len(expected)==32 else 'sha256'
     def verify(p):
-        with p.open('rb') as f:
-            if hashlib.file_digest(f,algorithm).hexdigest()!=expected:raise ValueError('Checksum mismatch '+str(p))
+        if file_digest(p,algorithm)!=expected:raise ValueError('Checksum mismatch '+str(p))
     if not path.exists():
         with urllib.request.urlopen(url,timeout=120) as r,tmp.open('wb') as f:
             shutil.copyfileobj(r,f,2**20)

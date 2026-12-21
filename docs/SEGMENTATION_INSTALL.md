@@ -132,13 +132,12 @@ bash scripts/step03_cell_segmentation/run_step03_segmentation_benchmark.sh \
   --input-dir ../run/02_tissue/Slide \
   --output-dir ../run/03_benchmark \
   --methods all \
-  --sample-fraction 0.10 \
   --ground-truth-dir ../annotations \
   --metrics both \
   --nuclear-index 0 \
   --support-index 1 \
   --method-python cellsam="$COMET_TMA_ENV_ROOT/cellsam/bin/python" \
-  --method-python cellpose_sam="$COMET_TMA_ENV_ROOT/cellpose-sam/bin/python" \
+  --method-python cellpose_sam="$COMET_TMA_ENV_ROOT/cellpose/bin/python" \
   --method-python cellpose="$COMET_TMA_ENV_ROOT/cellpose-legacy/bin/python" \
   --method-python stardist="$COMET_TMA_ENV_ROOT/stardist/bin/python" \
   --method-python mediar="$COMET_TMA_ENV_ROOT/mediar/bin/python" \
@@ -149,7 +148,7 @@ bash scripts/step03_cell_segmentation/run_step03_segmentation_benchmark.sh \
   --continue-on-error
 ```
 
-Omit `--sample-fraction` for all inputs. If no ground-truth labels are
+This command uses all inputs. If no ground-truth labels are
 available, use `--metrics cse`. Rows without a nuclear pair are marked as
 failed for evaluator metrics and remain visible in `metrics.csv` and
 `segmentation_manifest.csv`.
@@ -181,13 +180,13 @@ foreground Dice and foreground IoU.
 
 | Method | Precision | Recall | Instance F1 | Mean IoU | Panoptic quality | Foreground Dice | Foreground IoU |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| CellSAM | 0.460 | 0.696 | 0.554 | 0.663 | 0.368 | 0.761 | 0.614 |
-| Cellpose-SAM | 0.584 | 0.662 | 0.621 | 0.670 | 0.416 | 0.729 | 0.574 |
-| Cellpose | 0.512 | 0.179 | 0.266 | 0.640 | 0.170 | 0.409 | 0.257 |
-| StarDist | 0.383 | 0.474 | 0.424 | 0.631 | 0.267 | 0.646 | 0.477 |
-| MEDIAR | 0.637 | 0.341 | 0.444 | 0.674 | 0.299 | 0.591 | 0.419 |
-| InstanSeg | 0.535 | 0.684 | 0.601 | 0.665 | 0.400 | 0.735 | 0.582 |
-| Seeded watershed | 0.396 | 0.438 | 0.416 | 0.653 | 0.271 | 0.764 | 0.618 |
+| Cellpose-SAM | 0.568 | 0.654 | 0.608 | 0.665 | 0.405 | 0.729 | 0.577 |
+| InstanSeg | 0.527 | 0.692 | 0.594 | 0.667 | 0.396 | 0.732 | 0.578 |
+| CellSAM | 0.474 | 0.682 | 0.558 | 0.663 | 0.370 | 0.748 | 0.598 |
+| MEDIAR | 0.627 | 0.358 | 0.451 | 0.670 | 0.303 | 0.597 | 0.427 |
+| StarDist | 0.367 | 0.453 | 0.405 | 0.626 | 0.254 | 0.643 | 0.475 |
+| Cellpose | 0.537 | 0.210 | 0.289 | 0.639 | 0.183 | 0.403 | 0.259 |
+| Seeded watershed | 0.250 | 0.279 | 0.262 | 0.628 | 0.165 | 0.631 | 0.463 |
 
 The corresponding label images, run manifests and method-specific provenance
 are retained under `benchmark/results/methods_cd45/`. The supplementary marker-variant table

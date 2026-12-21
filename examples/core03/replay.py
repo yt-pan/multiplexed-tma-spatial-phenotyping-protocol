@@ -21,6 +21,14 @@ ROOT = EXAMPLE.parents[1]
 SLIDE = "DUCHINI2026"
 
 
+def file_sha256(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
 def run(args, output, stage, command):
     log = output / "logs" / f"{stage}.log"
     log.parent.mkdir(parents=True, exist_ok=True)
@@ -60,7 +68,7 @@ def run(args, output, stage, command):
 def prepare(source, target, full):
     provenance = json.loads((EXAMPLE / "download.json").read_text(encoding="utf-8"))
     with source.open("rb") as handle:
-        digest = hashlib.file_digest(handle, "sha256").hexdigest()
+        digest = file_sha256(source)
     if digest != provenance["sha256"]:
         raise ValueError("Source SHA-256 disagrees with the recorded Core03 member.")
     target.parent.mkdir(parents=True)
@@ -218,15 +226,14 @@ def main():
     else:
         bundled=EXAMPLE/"crop.ome.tif"
         with bundled.open("rb") as f:
-            if hashlib.file_digest(f,"sha256").hexdigest()!="33e9a557aec35aa6dc6d4d340757096d76c28e6d27db5cb8419a560775fc07e9":
+            if file_sha256(bundled)!="33e9a557aec35aa6dc6d4d340757096d76c28e6d27db5cb8419a560775fc07e9":
                 raise ValueError("Unexpected bundled crop")
         raw.mkdir(parents=True)
         shutil.copyfile(bundled,raw/filename)
     select = ",".join(panel["signature_markers"])
     weights=Path(args.model).resolve() if args.model else Path.home()/".cellsam_assets/cellsam_base_v1.1.pt"
-    with weights.open("rb") as f:
-        if hashlib.file_digest(f,"sha256").hexdigest()!="fc09b0c4ed0351fd9e61c0e12f465fd3053ea381080f1eda601984011758cce4":
-            raise ValueError("Use the tested CellSAM v1.1 checkpoint")
+    if file_sha256(weights)!="fc09b0c4ed0351fd9e61c0e12f465fd3053ea381080f1eda601984011758cce4":
+        raise ValueError("Use the tested CellSAM v1.1 checkpoint")
     model=["--model_path",weights]
     jobs = [("02", "tissue_segmentation/run_step02_tissue_segmentation.sh",
              ["--input_dir", raw, "--output_dir", tissue, "--qc_dir", output / "02_qc",
@@ -246,6 +253,10 @@ def main():
             benchmark_options += ["--ground-truth-dir", args.benchmark_ground_truth_dir]
         if args.benchmark_evaluator_python:
             benchmark_options += ["--evaluator-python", args.benchmark_evaluator_python]
+        if args.model:
+            benchmark_options += ["--checkpoint", weights]
+        if os.environ.get("MEDIAR_ROOT"):
+            benchmark_options += ["--mediar-root", os.environ["MEDIAR_ROOT"]]
         for item in args.benchmark_method_python:
             benchmark_options += ["--method-python", item]
         jobs.append(("03", "cell_segmentation/run_step03_segmentation_benchmark.sh", benchmark_options))

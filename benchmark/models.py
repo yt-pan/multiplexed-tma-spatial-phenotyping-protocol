@@ -17,6 +17,12 @@ def main():
     a=cli.parse_args()
     a.output.mkdir(exist_ok=False,parents=True)
     import torch
+    if a.model == "cellsam":
+        original_torch_load = torch.load
+        def trusted_torch_load(*load_args, **load_kwargs):
+            load_kwargs.setdefault("weights_only", False)
+            return original_torch_load(*load_args, **load_kwargs)
+        torch.load = trusted_torch_load
     np.random.seed(17)
     torch.manual_seed(17)
     if not torch.cuda.is_available():

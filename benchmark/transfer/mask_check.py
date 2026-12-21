@@ -3,6 +3,12 @@ import argparse,hashlib
 from pathlib import Path
 import pandas as pd,numpy as np,tifffile as tif
 
+def file_digest(path,algorithm):
+    digest=hashlib.new(algorithm)
+    with path.open('rb') as stream:
+        for block in iter(lambda:stream.read(2**20),b''):digest.update(block)
+    return digest.hexdigest()
+
 DATA=Path(__file__).resolve().parents[1]/'results'/'transfer'
 def validate(root):
     repeat=pd.read_csv(root/'audit'/'repeat_gpu.csv')
@@ -25,8 +31,7 @@ if __name__=='__main__':
     problems=[]
     for r in manifest[manifest.panel==a.panel].itertuples():
         f=a.path/r.model/(r.field+'_support.tif')
-        with f.open('rb') as stream:
-            same=hashlib.file_digest(stream,'sha256').hexdigest()==r.sha256
+        same=file_digest(f,'sha256')==r.sha256
         if a.panel=='aguado':
             with np.load(DATA/'aguado'/'packed'/(r.field+'.npz')) as z:
                 np.testing.assert_array_equal(tif.imread(f)[150:250,150:250],z[r.model])

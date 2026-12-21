@@ -79,6 +79,15 @@ def predict(method: str, nuclear: np.ndarray, support: np.ndarray, args, instans
             os.chdir(old)
     if method == "cellsam":
         from types import SimpleNamespace
+        import torch
+        # CellSAM v1.1 is a trusted research checkpoint serialized before
+        # PyTorch 2.6 changed torch.load's default. Keep the compatibility
+        # setting local to this worker process.
+        original_torch_load = torch.load
+        def trusted_torch_load(*load_args, **load_kwargs):
+            load_kwargs.setdefault("weights_only", False)
+            return original_torch_load(*load_args, **load_kwargs)
+        torch.load = trusted_torch_load
         from cellSAM import cellsam_pipeline
         sys.path.insert(0, str(HERE))
         from cellsam_segment_mirrored import checked_predict, load_cellsam_input
@@ -100,6 +109,7 @@ def predict(method: str, nuclear: np.ndarray, support: np.ndarray, args, instans
                                          swap_channels=False, use_wsi=True, gauge_cell_size=False,
                                          block_size=args.block_size, overlap=args.overlap, iou_depth=args.iou_depth,
                                          iou_threshold=args.iou_threshold)
+        torch.load = original_torch_load
         if args.input_has_tissue_mask:
             result = np.squeeze(result)
             result[~loaded["tissue_crop"]] = 0
