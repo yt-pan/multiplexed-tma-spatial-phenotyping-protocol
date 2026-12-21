@@ -48,3 +48,10 @@ The completed TwI run gave a final tissue-mask Dice median of 0.836 across all
 32 images, with a range of 0.148–0.997. These values and the per-image tables
 are retained under `benchmark/results/validation_primary/immunet/` and
 `benchmark/results/validation_primary/twi_lung/`.
+
+The Core03 cell-segmentation comparison is a no-ground-truth demonstration.
+All seven methods were run on the complete crop. InstanSeg generated paired
+whole-cell and nuclear masks, and CellSegmentationEvaluator gave a QualityScore
+of 1.2519 with 0.9070 of cells matched to nuclei. These reference-free values
+are kept separate from the ground-truth metrics reported for the COMET breast
+fields.

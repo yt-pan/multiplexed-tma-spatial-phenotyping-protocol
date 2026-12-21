@@ -1,0 +1,23 @@
+{
+  "Matched Cell": {
+    "NumberOfCellsPer100SquareMicrons": 1.8199825503117915,
+    "FractionOfForegroundOccupiedByCells": 0.7071972258508444,
+    "1-FractionOfBackgroundOccupiedByCells": 0.9479238149495682,
+    "FractionOfCellMaskInForeground": 0.9933095569203335,
+    "1/(ln(StandardDeviationOfCellSize)+1)": 0.16264266073664346,
+    "FractionOfMatchedCellsAndNuclei": 0.906960716747071,
+    "1/(AvgCVForegroundOutsideCells+1)": 0.17920740558609996,
+    "FractionOfFirstPCForegroundOutsideCells": 0.25734082943523595
+  },
+  "Nucleus (including nuclear membrane)": {
+    "1/(AvgOfWeightedAvgCVMeanCellIntensitiesOver1~10NumberOfClusters+1)": 0.38756775987185804,
+    "AvgOfWeightedAvgFractionOfFirstPCMeanCellIntensitiesOver1~10NumberOfClusters": 0.2886614475134839,
+    "AvgSilhouetteOver2~10NumberOfClusters": 0.22041714729027623
+  },
+  "Cell Not Including Nucleus (cell membrane plus cytoplasm)": {
+    "1/(AvgOfWeightedAvgCVMeanCellIntensitiesOver1~10NumberOfClusters+1)": 0.3384941378622518,
+    "AvgOfWeightedAvgFractionOfFirstPCMeanCellIntensitiesOver1~10NumberOfClusters": 0.27436672572908394,
+    "AvgSilhouetteOver2~10NumberOfClusters": 0.18926513966505315
+  },
+  "QualityScore": 1.2519075673463433
+}

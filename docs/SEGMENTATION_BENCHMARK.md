@@ -57,3 +57,13 @@ bash scripts/step04_segmentation_benchmark/run_step04_cell_segmentation.sh \
 
 For the public COMET fields this selects Cellpose-SAM. Choose a method manually
 when reference labels are unavailable, as in the Core03 crop.
+
+## Core03 without ground truth
+
+The bundled Core03 crop has no independent cell-level annotation. The complete
+seven-method run therefore records whole-cell masks, cell counts and provenance
+with `metrics=none`. InstanSeg supplies both whole-cell and nuclear masks for
+this crop. Passing those paired masks to CellSegmentationEvaluator gives a
+reference-free quality assessment. The completed run gave a QualityScore of
+1.2519 and a fraction of matched cells and nuclei of 0.9070. This evaluator
+score describes mask consistency and does not replace a ground-truth F1 or IoU.
