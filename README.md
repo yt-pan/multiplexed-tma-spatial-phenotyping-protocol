@@ -38,13 +38,16 @@ export IM="$COMET_TMA_ENV_ROOT/images/bin/python"
 
 Run these commands from the extracted Protocol directory using Python from the image environment. Each inference run requires a new output directory. Keep the outputs separate from the release. A normal run does not need changes to the scripts. Actual stage commands and stdout/stderr are written to numbered logs.
 
+The following values are the expected output for the bundled tutorial route.
+The full-core and B1 commands are optional runs and do not have a fixed summary
+in this table because their output depends on the selected segmentation method.
+
 | Input | Shape in pixels (Y × X) | Tissue pixels | Instances | Rows after QC | Algorithmic Unknown |
 |---|---:|---:|---:|---:|---:|
 | Bundled Core03 region | 960 × 960 | 844,226 | 1,062 | 793 | 79 |
-| Full Core03 | 4,414 × 4,433 | 14,009,919 | 26,620 | 26,377 | 5,963 |
-| Lung B1 | 4,110 × 4,110 | 6,058,806 | 3,392 | 3,319 | 281 |
 
-B1 also has 1,025 matches to the explicit signature row “Unknown cells”. The release keeps these separate. The original B1 slide must be obtained from its provider. No B1 images, masks or per-cell measurements are redistributed here.
+The original B1 slide must be obtained from its provider. No B1 images, masks or
+per-cell measurements are redistributed here.
 
 ## Contents and status
 
