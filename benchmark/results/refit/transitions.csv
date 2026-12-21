@@ -1,253 +1,568 @@
-run,permutation_seed,baseline,CD20+ B cells,Other CD45+ leukocytes,E-cadherin+ epithelium,Unknown
-full,0,CD20+ B cells,12431,0,0,0
-full,0,Other CD45+ leukocytes,0,6543,0,0
-full,0,E-cadherin+ epithelium,0,0,1440,0
-full,0,Unknown,0,0,0,5963
-full,1001,CD20+ B cells,10582,1701,50,98
-full,1001,Other CD45+ leukocytes,585,4602,13,1343
-full,1001,E-cadherin+ epithelium,103,52,1129,156
-full,1001,Unknown,51,319,12,5581
-full,1002,CD20+ B cells,10594,1699,37,101
-full,1002,Other CD45+ leukocytes,590,4619,10,1324
-full,1002,E-cadherin+ epithelium,99,54,1131,156
-full,1002,Unknown,46,338,11,5568
-full,1003,CD20+ B cells,10565,1738,45,83
-full,1003,Other CD45+ leukocytes,598,4640,9,1296
-full,1003,E-cadherin+ epithelium,112,47,1132,149
-full,1003,Unknown,49,332,7,5575
-full,1004,CD20+ B cells,10571,1726,40,94
-full,1004,Other CD45+ leukocytes,598,4641,8,1296
-full,1004,E-cadherin+ epithelium,109,48,1137,146
-full,1004,Unknown,52,340,8,5563
-full,1005,CD20+ B cells,10511,1797,38,85
-full,1005,Other CD45+ leukocytes,567,4704,10,1262
-full,1005,E-cadherin+ epithelium,102,57,1128,153
-full,1005,Unknown,44,332,7,5580
-full,1006,CD20+ B cells,10529,1777,40,85
-full,1006,Other CD45+ leukocytes,595,4612,6,1330
-full,1006,E-cadherin+ epithelium,101,53,1123,163
-full,1006,Unknown,50,333,7,5573
-full,1007,CD20+ B cells,10569,1747,36,79
-full,1007,Other CD45+ leukocytes,593,4656,11,1283
-full,1007,E-cadherin+ epithelium,90,68,1135,147
-full,1007,Unknown,52,330,10,5571
-full,1008,CD20+ B cells,10567,1725,50,89
-full,1008,Other CD45+ leukocytes,577,4619,10,1337
-full,1008,E-cadherin+ epithelium,104,56,1136,144
-full,1008,Unknown,51,323,13,5576
-full,1009,CD20+ B cells,10508,1780,36,107
-full,1009,Other CD45+ leukocytes,578,4708,9,1248
-full,1009,E-cadherin+ epithelium,103,43,1150,144
-full,1009,Unknown,51,328,4,5580
-full,1010,CD20+ B cells,10562,1722,49,98
-full,1010,Other CD45+ leukocytes,589,4617,14,1323
-full,1010,E-cadherin+ epithelium,100,55,1146,139
-full,1010,Unknown,54,322,10,5577
-full,1011,CD20+ B cells,10578,1711,50,92
-full,1011,Other CD45+ leukocytes,579,4608,11,1345
-full,1011,E-cadherin+ epithelium,103,49,1134,154
-full,1011,Unknown,46,337,12,5568
-full,1012,CD20+ B cells,10507,1778,43,103
-full,1012,Other CD45+ leukocytes,575,4658,8,1302
-full,1012,E-cadherin+ epithelium,109,59,1127,145
-full,1012,Unknown,44,367,8,5544
-full,1013,CD20+ B cells,10563,1742,28,98
-full,1013,Other CD45+ leukocytes,586,4586,11,1360
-full,1013,E-cadherin+ epithelium,101,46,1131,162
-full,1013,Unknown,45,336,13,5569
-full,1014,CD20+ B cells,10591,1707,38,95
-full,1014,Other CD45+ leukocytes,599,4665,8,1271
-full,1014,E-cadherin+ epithelium,102,56,1125,157
-full,1014,Unknown,47,353,7,5556
-full,1015,CD20+ B cells,10511,1776,34,110
-full,1015,Other CD45+ leukocytes,564,4669,13,1297
-full,1015,E-cadherin+ epithelium,101,56,1125,158
-full,1015,Unknown,44,338,14,5567
-full,1016,CD20+ B cells,10550,1765,43,73
-full,1016,Other CD45+ leukocytes,566,4700,16,1261
-full,1016,E-cadherin+ epithelium,108,55,1127,150
-full,1016,Unknown,45,312,11,5595
-full,1017,CD20+ B cells,10474,1796,47,114
-full,1017,Other CD45+ leukocytes,559,4655,15,1314
-full,1017,E-cadherin+ epithelium,106,56,1136,142
-full,1017,Unknown,52,325,9,5577
-full,1018,CD20+ B cells,10537,1747,43,104
-full,1018,Other CD45+ leukocytes,580,4655,14,1294
-full,1018,E-cadherin+ epithelium,106,49,1130,155
-full,1018,Unknown,45,349,11,5558
-full,1019,CD20+ B cells,10540,1766,38,87
-full,1019,Other CD45+ leukocytes,579,4649,9,1306
-full,1019,E-cadherin+ epithelium,100,56,1144,140
-full,1019,Unknown,53,318,7,5585
-full,1020,CD20+ B cells,10526,1742,58,105
-full,1020,Other CD45+ leukocytes,562,4682,8,1291
-full,1020,E-cadherin+ epithelium,100,62,1135,143
-full,1020,Unknown,42,338,4,5579
-crop,0,CD20+ B cells,661,0,0,0
-crop,0,Other CD45+ leukocytes,0,775,0,0
-crop,0,E-cadherin+ epithelium,0,0,21,0
-crop,0,Unknown,0,0,0,183
-crop,1001,CD20+ B cells,402,258,1,0
-crop,1001,Other CD45+ leukocytes,19,719,0,37
-crop,1001,E-cadherin+ epithelium,0,1,19,1
-crop,1001,Unknown,0,10,0,173
-crop,1002,CD20+ B cells,388,272,0,1
-crop,1002,Other CD45+ leukocytes,29,712,0,34
-crop,1002,E-cadherin+ epithelium,0,1,19,1
-crop,1002,Unknown,1,10,0,172
-crop,1003,CD20+ B cells,391,270,0,0
-crop,1003,Other CD45+ leukocytes,20,715,0,40
-crop,1003,E-cadherin+ epithelium,0,1,19,1
-crop,1003,Unknown,0,10,0,173
-crop,1004,CD20+ B cells,391,270,0,0
-crop,1004,Other CD45+ leukocytes,23,721,0,31
-crop,1004,E-cadherin+ epithelium,1,0,19,1
-crop,1004,Unknown,1,9,0,173
-crop,1005,CD20+ B cells,413,248,0,0
-crop,1005,Other CD45+ leukocytes,20,721,0,34
-crop,1005,E-cadherin+ epithelium,0,1,19,1
-crop,1005,Unknown,0,7,0,176
-crop,1006,CD20+ B cells,403,258,0,0
-crop,1006,Other CD45+ leukocytes,28,695,0,52
-crop,1006,E-cadherin+ epithelium,1,0,19,1
-crop,1006,Unknown,0,9,0,174
-crop,1007,CD20+ B cells,395,266,0,0
-crop,1007,Other CD45+ leukocytes,32,712,0,31
-crop,1007,E-cadherin+ epithelium,1,0,19,1
-crop,1007,Unknown,0,10,0,173
-crop,1008,CD20+ B cells,397,264,0,0
-crop,1008,Other CD45+ leukocytes,23,722,0,30
-crop,1008,E-cadherin+ epithelium,0,1,19,1
-crop,1008,Unknown,0,9,0,174
-crop,1009,CD20+ B cells,375,283,1,2
-crop,1009,Other CD45+ leukocytes,24,724,0,27
-crop,1009,E-cadherin+ epithelium,0,1,19,1
-crop,1009,Unknown,1,6,0,176
-crop,1010,CD20+ B cells,391,269,1,0
-crop,1010,Other CD45+ leukocytes,28,708,0,39
-crop,1010,E-cadherin+ epithelium,0,1,19,1
-crop,1010,Unknown,0,9,0,174
-crop,1011,CD20+ B cells,383,277,1,0
-crop,1011,Other CD45+ leukocytes,22,725,0,28
-crop,1011,E-cadherin+ epithelium,0,1,19,1
-crop,1011,Unknown,0,9,0,174
-crop,1012,CD20+ B cells,415,246,0,0
-crop,1012,Other CD45+ leukocytes,19,724,0,32
-crop,1012,E-cadherin+ epithelium,0,1,19,1
-crop,1012,Unknown,1,9,0,173
-crop,1013,CD20+ B cells,417,243,1,0
-crop,1013,Other CD45+ leukocytes,20,715,0,40
-crop,1013,E-cadherin+ epithelium,0,1,19,1
-crop,1013,Unknown,1,9,0,173
-crop,1014,CD20+ B cells,406,255,0,0
-crop,1014,Other CD45+ leukocytes,24,719,0,32
-crop,1014,E-cadherin+ epithelium,1,0,19,1
-crop,1014,Unknown,1,6,1,175
-crop,1015,CD20+ B cells,405,255,0,1
-crop,1015,Other CD45+ leukocytes,24,714,0,37
-crop,1015,E-cadherin+ epithelium,0,1,19,1
-crop,1015,Unknown,0,9,1,173
-crop,1016,CD20+ B cells,402,258,0,1
-crop,1016,Other CD45+ leukocytes,24,720,0,31
-crop,1016,E-cadherin+ epithelium,0,1,19,1
-crop,1016,Unknown,1,6,0,176
-crop,1017,CD20+ B cells,394,267,0,0
-crop,1017,Other CD45+ leukocytes,26,715,0,34
-crop,1017,E-cadherin+ epithelium,1,0,19,1
-crop,1017,Unknown,0,11,0,172
-crop,1018,CD20+ B cells,412,248,0,1
-crop,1018,Other CD45+ leukocytes,19,718,0,38
-crop,1018,E-cadherin+ epithelium,0,1,19,1
-crop,1018,Unknown,0,9,0,174
-crop,1019,CD20+ B cells,406,255,0,0
-crop,1019,Other CD45+ leukocytes,23,713,0,39
-crop,1019,E-cadherin+ epithelium,1,0,19,1
-crop,1019,Unknown,0,10,0,173
-crop,1020,CD20+ B cells,385,276,0,0
-crop,1020,Other CD45+ leukocytes,20,726,1,28
-crop,1020,E-cadherin+ epithelium,0,1,19,1
-crop,1020,Unknown,1,7,0,175
-swap,0,CD20+ B cells,477,0,0,0
-swap,0,Other CD45+ leukocytes,0,662,0,0
-swap,0,E-cadherin+ epithelium,0,0,18,0
-swap,0,Unknown,0,0,0,126
-swap,1001,CD20+ B cells,254,223,0,0
-swap,1001,Other CD45+ leukocytes,24,614,0,24
-swap,1001,E-cadherin+ epithelium,0,1,17,0
-swap,1001,Unknown,0,2,0,124
-swap,1002,CD20+ B cells,261,216,0,0
-swap,1002,Other CD45+ leukocytes,20,626,0,16
-swap,1002,E-cadherin+ epithelium,0,1,17,0
-swap,1002,Unknown,0,3,1,122
-swap,1003,CD20+ B cells,252,224,1,0
-swap,1003,Other CD45+ leukocytes,21,624,0,17
-swap,1003,E-cadherin+ epithelium,0,1,17,0
-swap,1003,Unknown,0,1,0,125
-swap,1004,CD20+ B cells,255,222,0,0
-swap,1004,Other CD45+ leukocytes,24,625,0,13
-swap,1004,E-cadherin+ epithelium,0,1,17,0
-swap,1004,Unknown,0,3,0,123
-swap,1005,CD20+ B cells,254,223,0,0
-swap,1005,Other CD45+ leukocytes,27,614,0,21
-swap,1005,E-cadherin+ epithelium,0,1,17,0
-swap,1005,Unknown,0,3,0,123
-swap,1006,CD20+ B cells,256,221,0,0
-swap,1006,Other CD45+ leukocytes,17,615,0,30
-swap,1006,E-cadherin+ epithelium,0,0,18,0
-swap,1006,Unknown,0,2,1,123
-swap,1007,CD20+ B cells,249,228,0,0
-swap,1007,Other CD45+ leukocytes,11,634,0,17
-swap,1007,E-cadherin+ epithelium,0,1,17,0
-swap,1007,Unknown,0,3,0,123
-swap,1008,CD20+ B cells,240,237,0,0
-swap,1008,Other CD45+ leukocytes,27,620,0,15
-swap,1008,E-cadherin+ epithelium,0,1,17,0
-swap,1008,Unknown,0,3,0,123
-swap,1009,CD20+ B cells,248,228,1,0
-swap,1009,Other CD45+ leukocytes,23,624,0,15
-swap,1009,E-cadherin+ epithelium,0,1,17,0
-swap,1009,Unknown,0,3,0,123
-swap,1010,CD20+ B cells,247,230,0,0
-swap,1010,Other CD45+ leukocytes,20,619,0,23
-swap,1010,E-cadherin+ epithelium,0,1,17,0
-swap,1010,Unknown,0,3,0,123
-swap,1011,CD20+ B cells,265,212,0,0
-swap,1011,Other CD45+ leukocytes,22,617,0,23
-swap,1011,E-cadherin+ epithelium,0,1,17,0
-swap,1011,Unknown,0,2,0,124
-swap,1012,CD20+ B cells,252,224,1,0
-swap,1012,Other CD45+ leukocytes,22,621,0,19
-swap,1012,E-cadherin+ epithelium,0,1,17,0
-swap,1012,Unknown,0,3,0,123
-swap,1013,CD20+ B cells,264,213,0,0
-swap,1013,Other CD45+ leukocytes,24,612,0,26
-swap,1013,E-cadherin+ epithelium,0,1,17,0
-swap,1013,Unknown,0,3,0,123
-swap,1014,CD20+ B cells,256,220,0,1
-swap,1014,Other CD45+ leukocytes,23,617,0,22
-swap,1014,E-cadherin+ epithelium,0,1,17,0
-swap,1014,Unknown,0,3,0,123
-swap,1015,CD20+ B cells,264,213,0,0
-swap,1015,Other CD45+ leukocytes,28,614,0,20
-swap,1015,E-cadherin+ epithelium,0,1,17,0
-swap,1015,Unknown,0,3,0,123
-swap,1016,CD20+ B cells,249,226,1,1
-swap,1016,Other CD45+ leukocytes,17,630,0,15
-swap,1016,E-cadherin+ epithelium,0,1,17,0
-swap,1016,Unknown,0,2,0,124
-swap,1017,CD20+ B cells,261,216,0,0
-swap,1017,Other CD45+ leukocytes,23,623,0,16
-swap,1017,E-cadherin+ epithelium,0,1,17,0
-swap,1017,Unknown,0,2,0,124
-swap,1018,CD20+ B cells,272,204,1,0
-swap,1018,Other CD45+ leukocytes,20,620,0,22
-swap,1018,E-cadherin+ epithelium,0,0,18,0
-swap,1018,Unknown,0,3,0,123
-swap,1019,CD20+ B cells,265,211,0,1
-swap,1019,Other CD45+ leukocytes,20,624,0,18
-swap,1019,E-cadherin+ epithelium,0,1,17,0
-swap,1019,Unknown,0,2,1,123
-swap,1020,CD20+ B cells,259,216,2,0
-swap,1020,Other CD45+ leukocytes,25,609,0,28
-swap,1020,E-cadherin+ epithelium,0,1,17,0
-swap,1020,Unknown,0,3,0,123
+run,permutation_seed,baseline,CD20+ B cells,CK8+ E-cadherin+ epithelial cells,CD1c+ CD206+ myeloid-like cells,CD66+ myeloid-like cells,Podoplanin+ stromal-like cells,αSMA+ stromal-like cells,Other CD45+ leukocytes,Other non-leukocyte cells,Unknown
+full,0,CD20+ B cells,12196,0,0,0,0,0,0,0,0
+full,0,CK8+ E-cadherin+ epithelial cells,0,781,0,0,0,0,0,0,0
+full,0,CD1c+ CD206+ myeloid-like cells,0,0,257,0,0,0,0,0,0
+full,0,CD66+ myeloid-like cells,0,0,0,1413,0,0,0,0,0
+full,0,Podoplanin+ stromal-like cells,0,0,0,0,1949,0,0,0,0
+full,0,αSMA+ stromal-like cells,0,0,0,0,0,1753,0,0,0
+full,0,Other CD45+ leukocytes,0,0,0,0,0,0,2813,0,0
+full,0,Other non-leukocyte cells,0,0,0,0,0,0,0,1480,0
+full,0,Unknown,0,0,0,0,0,0,0,0,4417
+full,1001,CD20+ B cells,10883,10,59,50,44,110,623,237,180
+full,1001,CK8+ E-cadherin+ epithelial cells,53,471,9,0,3,10,7,21,207
+full,1001,CD1c+ CD206+ myeloid-like cells,136,5,53,2,0,8,24,4,25
+full,1001,CD66+ myeloid-like cells,54,0,0,363,24,13,152,58,749
+full,1001,Podoplanin+ stromal-like cells,48,0,1,7,476,14,53,110,1240
+full,1001,αSMA+ stromal-like cells,232,13,17,19,17,729,48,64,614
+full,1001,Other CD45+ leukocytes,255,2,5,149,43,28,1261,100,970
+full,1001,Other non-leukocyte cells,148,0,1,13,67,8,52,404,787
+full,1001,Unknown,61,4,4,93,274,89,161,302,3429
+full,1002,CD20+ B cells,10822,26,61,55,50,117,608,235,222
+full,1002,CK8+ E-cadherin+ epithelial cells,54,464,8,0,5,8,7,25,210
+full,1002,CD1c+ CD206+ myeloid-like cells,128,5,64,1,2,8,24,5,20
+full,1002,CD66+ myeloid-like cells,49,1,0,385,26,19,172,59,702
+full,1002,Podoplanin+ stromal-like cells,48,0,0,13,525,11,47,107,1198
+full,1002,αSMA+ stromal-like cells,230,12,16,13,14,747,63,59,599
+full,1002,Other CD45+ leukocytes,258,2,4,137,52,26,1239,92,1003
+full,1002,Other non-leukocyte cells,149,0,0,23,51,14,54,405,784
+full,1002,Unknown,62,8,2,99,285,61,157,273,3470
+full,1003,CD20+ B cells,10868,20,50,55,46,118,638,222,179
+full,1003,CK8+ E-cadherin+ epithelial cells,50,474,8,2,8,11,7,23,198
+full,1003,CD1c+ CD206+ myeloid-like cells,141,3,63,2,2,5,14,5,22
+full,1003,CD66+ myeloid-like cells,44,0,0,372,20,19,180,78,700
+full,1003,Podoplanin+ stromal-like cells,55,0,1,12,486,11,49,93,1242
+full,1003,αSMA+ stromal-like cells,228,15,19,15,13,731,61,47,624
+full,1003,Other CD45+ leukocytes,251,2,4,141,35,35,1238,107,1000
+full,1003,Other non-leukocyte cells,133,0,1,19,52,9,67,410,789
+full,1003,Unknown,63,10,3,97,293,84,164,300,3403
+full,1004,CD20+ B cells,10921,14,42,53,43,120,580,227,196
+full,1004,CK8+ E-cadherin+ epithelial cells,56,464,3,1,2,21,11,17,206
+full,1004,CD1c+ CD206+ myeloid-like cells,125,4,60,1,2,12,21,10,22
+full,1004,CD66+ myeloid-like cells,54,0,0,359,17,21,155,71,736
+full,1004,Podoplanin+ stromal-like cells,52,3,0,16,467,15,44,132,1220
+full,1004,αSMA+ stromal-like cells,220,9,22,14,18,732,61,43,634
+full,1004,Other CD45+ leukocytes,251,2,7,146,34,27,1248,103,995
+full,1004,Other non-leukocyte cells,140,0,0,16,60,6,58,403,797
+full,1004,Unknown,61,7,2,108,294,81,146,274,3444
+full,1005,CD20+ B cells,10941,21,48,37,39,116,608,212,174
+full,1005,CK8+ E-cadherin+ epithelial cells,55,465,7,1,6,8,15,23,201
+full,1005,CD1c+ CD206+ myeloid-like cells,128,5,58,1,4,16,16,10,19
+full,1005,CD66+ myeloid-like cells,59,0,0,320,23,19,163,65,764
+full,1005,Podoplanin+ stromal-like cells,54,1,0,13,500,6,50,105,1220
+full,1005,αSMA+ stromal-like cells,218,17,16,21,16,724,58,59,624
+full,1005,Other CD45+ leukocytes,252,0,1,140,42,27,1237,102,1012
+full,1005,Other non-leukocyte cells,136,0,0,14,62,11,56,402,799
+full,1005,Unknown,52,10,5,103,300,76,176,266,3429
+full,1006,CD20+ B cells,10860,19,53,36,45,115,637,253,178
+full,1006,CK8+ E-cadherin+ epithelial cells,46,457,13,1,0,11,13,23,217
+full,1006,CD1c+ CD206+ myeloid-like cells,133,6,48,1,2,11,21,14,21
+full,1006,CD66+ myeloid-like cells,54,0,0,346,23,26,150,68,746
+full,1006,Podoplanin+ stromal-like cells,47,0,0,11,473,13,56,98,1251
+full,1006,αSMA+ stromal-like cells,231,21,17,17,18,733,52,65,599
+full,1006,Other CD45+ leukocytes,250,3,6,143,27,29,1223,109,1023
+full,1006,Other non-leukocyte cells,142,1,0,8,45,13,55,419,797
+full,1006,Unknown,62,10,2,113,300,81,147,273,3429
+full,1007,CD20+ B cells,10857,14,54,57,56,125,632,204,197
+full,1007,CK8+ E-cadherin+ epithelial cells,56,471,8,0,2,13,13,17,201
+full,1007,CD1c+ CD206+ myeloid-like cells,142,3,50,2,1,12,20,9,18
+full,1007,CD66+ myeloid-like cells,41,0,0,355,22,22,160,66,747
+full,1007,Podoplanin+ stromal-like cells,51,1,0,13,470,9,41,90,1274
+full,1007,αSMA+ stromal-like cells,235,14,14,18,11,703,65,48,645
+full,1007,Other CD45+ leukocytes,256,2,7,140,30,27,1208,87,1056
+full,1007,Other non-leukocyte cells,136,0,2,12,60,14,54,396,806
+full,1007,Unknown,59,7,0,94,302,84,182,249,3440
+full,1008,CD20+ B cells,10817,20,58,58,64,126,629,228,196
+full,1008,CK8+ E-cadherin+ epithelial cells,56,476,5,1,1,6,11,15,210
+full,1008,CD1c+ CD206+ myeloid-like cells,123,4,64,4,3,4,27,9,19
+full,1008,CD66+ myeloid-like cells,47,0,0,341,12,17,162,80,754
+full,1008,Podoplanin+ stromal-like cells,49,2,0,15,471,9,38,97,1268
+full,1008,αSMA+ stromal-like cells,227,15,10,22,13,724,56,57,629
+full,1008,Other CD45+ leukocytes,245,2,5,135,40,27,1229,126,1004
+full,1008,Other non-leukocyte cells,134,0,0,13,56,8,70,393,806
+full,1008,Unknown,64,7,2,91,300,70,175,298,3410
+full,1009,CD20+ B cells,10881,14,59,43,52,108,621,229,189
+full,1009,CK8+ E-cadherin+ epithelial cells,54,482,3,1,6,10,8,17,200
+full,1009,CD1c+ CD206+ myeloid-like cells,122,6,62,1,2,8,26,9,21
+full,1009,CD66+ myeloid-like cells,49,1,0,356,19,16,145,59,768
+full,1009,Podoplanin+ stromal-like cells,54,2,1,17,498,13,34,114,1216
+full,1009,αSMA+ stromal-like cells,222,16,22,19,17,752,54,46,605
+full,1009,Other CD45+ leukocytes,262,2,6,136,31,29,1231,91,1025
+full,1009,Other non-leukocyte cells,136,1,0,13,51,13,68,402,796
+full,1009,Unknown,65,6,5,104,301,76,179,239,3442
+full,1010,CD20+ B cells,10903,16,57,44,48,116,611,224,177
+full,1010,CK8+ E-cadherin+ epithelial cells,49,465,9,0,2,9,6,28,213
+full,1010,CD1c+ CD206+ myeloid-like cells,149,2,56,4,1,7,13,5,20
+full,1010,CD66+ myeloid-like cells,45,0,0,366,19,19,167,77,720
+full,1010,Podoplanin+ stromal-like cells,54,0,0,18,495,8,49,122,1203
+full,1010,αSMA+ stromal-like cells,223,14,13,20,21,721,59,54,628
+full,1010,Other CD45+ leukocytes,256,2,6,130,38,27,1241,94,1019
+full,1010,Other non-leukocyte cells,140,1,0,12,64,10,66,412,775
+full,1010,Unknown,63,5,3,84,319,78,141,278,3446
+full,1011,CD20+ B cells,10887,18,48,54,42,119,625,229,174
+full,1011,CK8+ E-cadherin+ epithelial cells,58,463,4,1,3,14,3,18,217
+full,1011,CD1c+ CD206+ myeloid-like cells,120,3,73,0,1,8,23,8,21
+full,1011,CD66+ myeloid-like cells,54,0,0,344,17,18,152,74,754
+full,1011,Podoplanin+ stromal-like cells,48,1,0,19,468,11,46,109,1247
+full,1011,αSMA+ stromal-like cells,227,13,17,13,19,719,60,72,613
+full,1011,Other CD45+ leukocytes,255,1,6,142,43,39,1236,92,999
+full,1011,Other non-leukocyte cells,141,0,0,12,50,13,60,407,797
+full,1011,Unknown,60,4,3,94,279,70,167,301,3439
+full,1012,CD20+ B cells,10865,13,56,52,52,85,635,241,197
+full,1012,CK8+ E-cadherin+ epithelial cells,47,462,9,2,3,11,11,24,212
+full,1012,CD1c+ CD206+ myeloid-like cells,141,4,49,0,1,13,24,2,23
+full,1012,CD66+ myeloid-like cells,56,0,0,381,21,20,163,70,702
+full,1012,Podoplanin+ stromal-like cells,56,2,0,9,457,8,40,104,1273
+full,1012,αSMA+ stromal-like cells,234,13,13,11,21,713,63,56,629
+full,1012,Other CD45+ leukocytes,251,1,6,152,45,30,1249,100,979
+full,1012,Other non-leukocyte cells,140,0,0,10,64,12,56,427,771
+full,1012,Unknown,60,12,2,97,294,77,173,277,3425
+full,1013,CD20+ B cells,10873,14,48,58,58,108,617,219,201
+full,1013,CK8+ E-cadherin+ epithelial cells,55,474,7,0,6,13,7,17,202
+full,1013,CD1c+ CD206+ myeloid-like cells,138,3,52,2,2,7,24,8,21
+full,1013,CD66+ myeloid-like cells,47,2,0,347,12,12,139,69,785
+full,1013,Podoplanin+ stromal-like cells,54,1,0,13,482,11,40,96,1252
+full,1013,αSMA+ stromal-like cells,224,14,19,15,11,733,60,65,612
+full,1013,Other CD45+ leukocytes,266,2,3,151,38,29,1241,89,994
+full,1013,Other non-leukocyte cells,140,1,0,16,55,9,68,397,794
+full,1013,Unknown,62,6,1,87,288,71,168,278,3456
+full,1014,CD20+ B cells,10829,19,60,50,46,116,626,256,194
+full,1014,CK8+ E-cadherin+ epithelial cells,59,467,7,2,5,14,8,15,204
+full,1014,CD1c+ CD206+ myeloid-like cells,134,3,62,2,1,8,20,10,17
+full,1014,CD66+ myeloid-like cells,46,0,0,337,23,26,169,65,747
+full,1014,Podoplanin+ stromal-like cells,58,1,1,13,517,12,32,98,1217
+full,1014,αSMA+ stromal-like cells,227,16,18,18,16,737,50,77,594
+full,1014,Other CD45+ leukocytes,250,3,3,137,28,29,1264,98,1001
+full,1014,Other non-leukocyte cells,140,0,1,15,55,8,63,409,789
+full,1014,Unknown,59,9,3,103,284,64,172,270,3453
+full,1015,CD20+ B cells,10935,16,66,51,61,120,554,227,166
+full,1015,CK8+ E-cadherin+ epithelial cells,56,483,9,1,2,17,2,19,192
+full,1015,CD1c+ CD206+ myeloid-like cells,126,8,51,0,3,11,29,10,19
+full,1015,CD66+ myeloid-like cells,47,0,0,360,21,22,156,60,747
+full,1015,Podoplanin+ stromal-like cells,55,2,0,11,468,11,31,123,1248
+full,1015,αSMA+ stromal-like cells,235,11,23,9,7,736,50,62,620
+full,1015,Other CD45+ leukocytes,248,0,7,147,26,27,1261,98,999
+full,1015,Other non-leukocyte cells,136,1,0,14,63,7,64,408,787
+full,1015,Unknown,58,9,2,105,315,65,144,248,3471
+full,1016,CD20+ B cells,10884,13,54,41,38,136,585,244,201
+full,1016,CK8+ E-cadherin+ epithelial cells,50,475,9,1,6,14,10,16,200
+full,1016,CD1c+ CD206+ myeloid-like cells,123,3,61,2,2,9,23,7,27
+full,1016,CD66+ myeloid-like cells,51,0,0,364,25,23,154,71,725
+full,1016,Podoplanin+ stromal-like cells,55,3,0,10,477,11,50,106,1237
+full,1016,αSMA+ stromal-like cells,225,15,18,13,13,723,58,69,619
+full,1016,Other CD45+ leukocytes,243,0,8,148,43,35,1247,102,987
+full,1016,Other non-leukocyte cells,145,0,0,10,64,9,59,389,804
+full,1016,Unknown,61,9,2,108,305,70,163,250,3449
+full,1017,CD20+ B cells,10925,22,60,50,51,115,562,229,182
+full,1017,CK8+ E-cadherin+ epithelial cells,47,473,9,2,5,8,11,22,204
+full,1017,CD1c+ CD206+ myeloid-like cells,133,3,59,0,0,10,24,3,25
+full,1017,CD66+ myeloid-like cells,52,0,0,345,23,19,143,54,777
+full,1017,Podoplanin+ stromal-like cells,46,0,1,15,502,10,32,101,1242
+full,1017,αSMA+ stromal-like cells,225,17,13,13,11,752,49,65,608
+full,1017,Other CD45+ leukocytes,242,1,0,138,32,32,1284,102,982
+full,1017,Other non-leukocyte cells,148,0,0,11,72,8,45,412,784
+full,1017,Unknown,57,10,4,98,304,85,158,263,3438
+full,1018,CD20+ B cells,10936,27,46,45,44,121,554,236,187
+full,1018,CK8+ E-cadherin+ epithelial cells,50,468,7,0,6,9,9,14,218
+full,1018,CD1c+ CD206+ myeloid-like cells,148,4,50,2,1,5,18,10,19
+full,1018,CD66+ myeloid-like cells,44,0,0,367,17,18,154,55,758
+full,1018,Podoplanin+ stromal-like cells,49,4,0,16,455,18,43,103,1261
+full,1018,αSMA+ stromal-like cells,216,15,18,19,20,733,57,61,614
+full,1018,Other CD45+ leukocytes,261,1,7,137,31,28,1246,91,1011
+full,1018,Other non-leukocyte cells,138,0,1,16,56,11,56,407,795
+full,1018,Unknown,61,7,3,93,297,70,178,293,3415
+full,1019,CD20+ B cells,10879,18,61,59,52,106,569,242,210
+full,1019,CK8+ E-cadherin+ epithelial cells,57,463,4,0,4,11,7,23,212
+full,1019,CD1c+ CD206+ myeloid-like cells,139,3,55,3,1,18,13,5,20
+full,1019,CD66+ myeloid-like cells,51,0,0,360,17,15,174,59,737
+full,1019,Podoplanin+ stromal-like cells,44,2,2,12,477,12,39,130,1231
+full,1019,αSMA+ stromal-like cells,238,10,18,16,15,740,47,66,603
+full,1019,Other CD45+ leukocytes,257,1,3,139,36,37,1247,79,1014
+full,1019,Other non-leukocyte cells,134,1,1,12,57,21,61,408,785
+full,1019,Unknown,59,5,4,114,273,70,171,312,3409
+full,1020,CD20+ B cells,10898,18,51,39,61,118,596,209,206
+full,1020,CK8+ E-cadherin+ epithelial cells,52,465,10,1,3,11,10,23,206
+full,1020,CD1c+ CD206+ myeloid-like cells,114,7,61,4,1,16,32,4,18
+full,1020,CD66+ myeloid-like cells,53,1,0,329,19,17,155,64,775
+full,1020,Podoplanin+ stromal-like cells,50,1,1,13,544,15,36,87,1202
+full,1020,αSMA+ stromal-like cells,230,13,14,21,18,731,51,48,627
+full,1020,Other CD45+ leukocytes,256,1,5,134,42,30,1281,98,966
+full,1020,Other non-leukocyte cells,135,1,0,13,46,16,69,412,788
+full,1020,Unknown,57,8,0,87,289,78,181,266,3451
+crop,0,CD20+ B cells,630,0,0,0,0,0,0,0,0
+crop,0,CK8+ E-cadherin+ epithelial cells,0,1,0,0,0,0,0,0,0
+crop,0,CD1c+ CD206+ myeloid-like cells,0,0,4,0,0,0,0,0,0
+crop,0,CD66+ myeloid-like cells,0,0,0,234,0,0,0,0,0
+crop,0,Podoplanin+ stromal-like cells,0,0,0,0,52,0,0,0,0
+crop,0,αSMA+ stromal-like cells,0,0,0,0,0,52,0,0,0
+crop,0,Other CD45+ leukocytes,0,0,0,0,0,0,398,0,0
+crop,0,Other non-leukocyte cells,0,0,0,0,0,0,0,39,0
+crop,0,Unknown,0,0,0,0,0,0,0,0,165
+crop,1001,CD20+ B cells,468,0,1,9,0,3,123,5,21
+crop,1001,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,1
+crop,1001,CD1c+ CD206+ myeloid-like cells,1,0,1,1,0,0,1,0,0
+crop,1001,CD66+ myeloid-like cells,6,0,0,100,2,3,61,2,60
+crop,1001,Podoplanin+ stromal-like cells,0,0,0,1,10,0,6,1,34
+crop,1001,αSMA+ stromal-like cells,6,0,2,0,0,21,7,1,15
+crop,1001,Other CD45+ leukocytes,17,0,2,46,2,6,239,7,79
+crop,1001,Other non-leukocyte cells,0,0,0,2,0,0,5,10,22
+crop,1001,Unknown,1,2,1,2,4,1,8,7,139
+crop,1002,CD20+ B cells,480,0,1,11,1,2,109,6,20
+crop,1002,CK8+ E-cadherin+ epithelial cells,0,1,0,0,0,0,0,0,0
+crop,1002,CD1c+ CD206+ myeloid-like cells,2,0,0,0,0,0,2,0,0
+crop,1002,CD66+ myeloid-like cells,2,0,1,101,4,1,69,2,54
+crop,1002,Podoplanin+ stromal-like cells,0,0,0,1,20,0,3,1,27
+crop,1002,αSMA+ stromal-like cells,6,0,1,1,0,20,7,1,16
+crop,1002,Other CD45+ leukocytes,16,0,1,52,1,9,241,5,73
+crop,1002,Other non-leukocyte cells,0,0,0,3,0,2,6,9,19
+crop,1002,Unknown,1,0,0,5,5,3,5,3,143
+crop,1003,CD20+ B cells,472,0,0,12,0,3,105,12,26
+crop,1003,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,1
+crop,1003,CD1c+ CD206+ myeloid-like cells,1,0,0,0,0,0,1,1,1
+crop,1003,CD66+ myeloid-like cells,3,0,0,98,3,0,47,5,78
+crop,1003,Podoplanin+ stromal-like cells,0,0,0,3,19,0,4,0,26
+crop,1003,αSMA+ stromal-like cells,8,0,0,3,0,19,2,1,19
+crop,1003,Other CD45+ leukocytes,15,0,0,47,1,5,215,2,113
+crop,1003,Other non-leukocyte cells,0,0,0,2,0,0,4,11,22
+crop,1003,Unknown,0,0,1,3,1,5,5,1,149
+crop,1004,CD20+ B cells,469,0,0,13,0,1,130,2,15
+crop,1004,CK8+ E-cadherin+ epithelial cells,0,1,0,0,0,0,0,0,0
+crop,1004,CD1c+ CD206+ myeloid-like cells,0,0,1,0,0,0,2,0,1
+crop,1004,CD66+ myeloid-like cells,6,0,0,106,1,3,69,2,47
+crop,1004,Podoplanin+ stromal-like cells,0,0,0,3,19,0,9,0,21
+crop,1004,αSMA+ stromal-like cells,2,0,1,4,0,23,6,1,15
+crop,1004,Other CD45+ leukocytes,17,0,0,52,1,2,251,2,73
+crop,1004,Other non-leukocyte cells,0,0,0,3,0,0,4,10,22
+crop,1004,Unknown,0,1,1,0,4,3,14,4,138
+crop,1005,CD20+ B cells,482,0,2,8,0,7,112,9,10
+crop,1005,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,1
+crop,1005,CD1c+ CD206+ myeloid-like cells,2,0,1,0,0,0,1,0,0
+crop,1005,CD66+ myeloid-like cells,5,0,0,105,0,1,64,1,58
+crop,1005,Podoplanin+ stromal-like cells,0,0,0,0,16,0,7,2,27
+crop,1005,αSMA+ stromal-like cells,7,0,1,4,0,22,5,0,13
+crop,1005,Other CD45+ leukocytes,16,0,1,51,1,2,245,7,75
+crop,1005,Other non-leukocyte cells,1,0,0,1,2,0,7,9,19
+crop,1005,Unknown,1,1,0,3,5,3,9,6,137
+crop,1006,CD20+ B cells,464,0,1,9,1,2,108,3,42
+crop,1006,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,1
+crop,1006,CD1c+ CD206+ myeloid-like cells,0,0,2,1,0,0,0,0,1
+crop,1006,CD66+ myeloid-like cells,5,0,1,94,2,0,51,2,79
+crop,1006,Podoplanin+ stromal-like cells,0,0,0,2,21,0,4,0,25
+crop,1006,αSMA+ stromal-like cells,6,0,1,2,0,22,9,1,11
+crop,1006,Other CD45+ leukocytes,19,0,1,44,0,2,212,5,115
+crop,1006,Other non-leukocyte cells,1,0,0,1,3,0,1,9,24
+crop,1006,Unknown,1,0,0,3,3,4,6,0,148
+crop,1007,CD20+ B cells,469,0,1,8,1,3,121,10,17
+crop,1007,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,1
+crop,1007,CD1c+ CD206+ myeloid-like cells,3,0,0,0,0,0,0,0,1
+crop,1007,CD66+ myeloid-like cells,4,0,0,113,6,1,66,1,43
+crop,1007,Podoplanin+ stromal-like cells,0,0,0,5,14,0,4,1,28
+crop,1007,αSMA+ stromal-like cells,6,0,1,3,0,22,4,0,16
+crop,1007,Other CD45+ leukocytes,18,0,0,46,2,4,239,6,83
+crop,1007,Other non-leukocyte cells,0,0,0,3,1,0,4,10,21
+crop,1007,Unknown,0,1,1,2,3,3,8,8,139
+crop,1008,CD20+ B cells,482,0,0,11,1,1,116,6,13
+crop,1008,CK8+ E-cadherin+ epithelial cells,0,1,0,0,0,0,0,0,0
+crop,1008,CD1c+ CD206+ myeloid-like cells,2,0,2,0,0,0,0,0,0
+crop,1008,CD66+ myeloid-like cells,3,0,0,103,4,1,62,4,57
+crop,1008,Podoplanin+ stromal-like cells,0,0,0,3,12,0,9,0,28
+crop,1008,αSMA+ stromal-like cells,3,0,1,4,0,22,5,0,17
+crop,1008,Other CD45+ leukocytes,20,0,0,51,1,7,246,9,64
+crop,1008,Other non-leukocyte cells,1,0,0,3,1,0,5,10,19
+crop,1008,Unknown,0,1,0,2,3,4,10,4,141
+crop,1009,CD20+ B cells,495,0,0,9,1,2,93,11,19
+crop,1009,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,1
+crop,1009,CD1c+ CD206+ myeloid-like cells,2,0,0,0,0,0,2,0,0
+crop,1009,CD66+ myeloid-like cells,6,0,0,97,3,1,68,3,56
+crop,1009,Podoplanin+ stromal-like cells,0,0,0,1,14,0,4,1,32
+crop,1009,αSMA+ stromal-like cells,4,0,0,3,0,17,10,0,18
+crop,1009,Other CD45+ leukocytes,20,0,1,42,0,3,242,4,86
+crop,1009,Other non-leukocyte cells,0,0,0,1,0,1,8,10,19
+crop,1009,Unknown,1,1,1,2,4,7,10,4,135
+crop,1010,CD20+ B cells,482,0,0,14,0,3,96,4,31
+crop,1010,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,1
+crop,1010,CD1c+ CD206+ myeloid-like cells,0,0,3,0,0,0,1,0,0
+crop,1010,CD66+ myeloid-like cells,4,0,0,112,3,1,45,5,64
+crop,1010,Podoplanin+ stromal-like cells,0,0,0,2,21,0,3,2,24
+crop,1010,αSMA+ stromal-like cells,8,0,1,2,0,21,2,1,17
+crop,1010,Other CD45+ leukocytes,20,0,1,51,0,4,208,1,113
+crop,1010,Other non-leukocyte cells,1,0,0,2,1,1,2,10,22
+crop,1010,Unknown,1,0,1,2,3,4,8,1,145
+crop,1011,CD20+ B cells,481,0,2,6,0,4,114,3,20
+crop,1011,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,1
+crop,1011,CD1c+ CD206+ myeloid-like cells,2,0,0,1,0,0,1,0,0
+crop,1011,CD66+ myeloid-like cells,3,0,0,102,4,0,56,6,63
+crop,1011,Podoplanin+ stromal-like cells,0,0,0,2,16,0,5,1,28
+crop,1011,αSMA+ stromal-like cells,7,0,0,3,0,22,5,1,14
+crop,1011,Other CD45+ leukocytes,17,0,0,53,1,2,218,5,102
+crop,1011,Other non-leukocyte cells,0,0,0,2,2,2,3,11,19
+crop,1011,Unknown,1,1,0,4,5,3,7,2,142
+crop,1012,CD20+ B cells,463,0,0,9,0,0,112,9,37
+crop,1012,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,1
+crop,1012,CD1c+ CD206+ myeloid-like cells,0,0,1,0,0,0,3,0,0
+crop,1012,CD66+ myeloid-like cells,3,0,0,97,6,1,52,2,73
+crop,1012,Podoplanin+ stromal-like cells,0,0,0,2,18,0,2,0,30
+crop,1012,αSMA+ stromal-like cells,6,0,1,1,1,22,1,0,20
+crop,1012,Other CD45+ leukocytes,15,0,0,47,0,1,211,8,116
+crop,1012,Other non-leukocyte cells,1,0,0,1,1,1,4,10,21
+crop,1012,Unknown,0,0,0,1,8,2,9,3,142
+crop,1013,CD20+ B cells,489,0,1,7,0,2,110,7,14
+crop,1013,CK8+ E-cadherin+ epithelial cells,0,1,0,0,0,0,0,0,0
+crop,1013,CD1c+ CD206+ myeloid-like cells,1,0,0,1,0,1,0,0,1
+crop,1013,CD66+ myeloid-like cells,4,0,0,107,3,1,62,5,52
+crop,1013,Podoplanin+ stromal-like cells,0,0,0,3,17,0,5,0,27
+crop,1013,αSMA+ stromal-like cells,6,0,1,3,0,24,3,0,15
+crop,1013,Other CD45+ leukocytes,13,0,0,54,0,2,242,5,82
+crop,1013,Other non-leukocyte cells,0,0,0,2,0,1,6,9,21
+crop,1013,Unknown,1,0,0,3,5,7,7,6,136
+crop,1014,CD20+ B cells,475,0,1,6,0,2,122,3,21
+crop,1014,CK8+ E-cadherin+ epithelial cells,0,1,0,0,0,0,0,0,0
+crop,1014,CD1c+ CD206+ myeloid-like cells,0,0,4,0,0,0,0,0,0
+crop,1014,CD66+ myeloid-like cells,2,0,1,95,5,4,71,2,54
+crop,1014,Podoplanin+ stromal-like cells,0,0,0,4,19,0,5,0,24
+crop,1014,αSMA+ stromal-like cells,4,0,0,2,0,19,7,1,19
+crop,1014,Other CD45+ leukocytes,18,0,0,58,4,1,248,3,66
+crop,1014,Other non-leukocyte cells,1,0,0,2,1,2,6,9,18
+crop,1014,Unknown,1,2,0,1,4,3,10,2,142
+crop,1015,CD20+ B cells,480,0,1,10,0,0,112,10,17
+crop,1015,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,1
+crop,1015,CD1c+ CD206+ myeloid-like cells,1,0,1,0,0,0,1,0,1
+crop,1015,CD66+ myeloid-like cells,4,0,0,108,2,0,69,6,45
+crop,1015,Podoplanin+ stromal-like cells,0,0,0,2,13,0,3,1,33
+crop,1015,αSMA+ stromal-like cells,5,0,0,2,0,23,9,1,12
+crop,1015,Other CD45+ leukocytes,16,0,1,46,2,4,249,8,72
+crop,1015,Other non-leukocyte cells,0,0,0,2,1,1,4,11,20
+crop,1015,Unknown,0,2,0,1,1,3,9,8,141
+crop,1016,CD20+ B cells,499,0,1,4,1,5,105,5,10
+crop,1016,CK8+ E-cadherin+ epithelial cells,0,1,0,0,0,0,0,0,0
+crop,1016,CD1c+ CD206+ myeloid-like cells,0,0,1,0,0,0,3,0,0
+crop,1016,CD66+ myeloid-like cells,5,0,0,105,4,2,62,2,54
+crop,1016,Podoplanin+ stromal-like cells,0,0,0,0,18,0,2,1,31
+crop,1016,αSMA+ stromal-like cells,3,0,2,1,0,24,6,2,14
+crop,1016,Other CD45+ leukocytes,26,0,2,44,2,4,232,4,84
+crop,1016,Other non-leukocyte cells,0,0,0,3,1,3,5,9,18
+crop,1016,Unknown,1,0,1,1,5,2,6,3,146
+crop,1017,CD20+ B cells,486,0,0,9,0,5,105,8,17
+crop,1017,CK8+ E-cadherin+ epithelial cells,0,1,0,0,0,0,0,0,0
+crop,1017,CD1c+ CD206+ myeloid-like cells,1,0,1,1,0,0,1,0,0
+crop,1017,CD66+ myeloid-like cells,2,0,1,96,4,2,71,2,56
+crop,1017,Podoplanin+ stromal-like cells,0,0,0,2,16,0,5,0,29
+crop,1017,αSMA+ stromal-like cells,6,0,1,2,0,21,5,0,17
+crop,1017,Other CD45+ leukocytes,20,0,0,57,2,2,234,3,80
+crop,1017,Other non-leukocyte cells,0,0,0,3,2,0,3,10,21
+crop,1017,Unknown,1,0,0,5,5,4,7,6,137
+crop,1018,CD20+ B cells,461,0,0,9,0,1,113,6,40
+crop,1018,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,1
+crop,1018,CD1c+ CD206+ myeloid-like cells,1,0,2,0,0,0,0,0,1
+crop,1018,CD66+ myeloid-like cells,4,0,1,102,6,2,40,2,77
+crop,1018,Podoplanin+ stromal-like cells,0,0,0,2,17,0,3,0,30
+crop,1018,αSMA+ stromal-like cells,3,0,0,0,0,23,9,0,17
+crop,1018,Other CD45+ leukocytes,17,0,0,30,3,2,209,5,132
+crop,1018,Other non-leukocyte cells,0,0,0,2,3,0,4,9,21
+crop,1018,Unknown,1,0,0,2,5,1,8,7,141
+crop,1019,CD20+ B cells,467,0,1,9,2,4,125,8,14
+crop,1019,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,1
+crop,1019,CD1c+ CD206+ myeloid-like cells,2,0,0,1,0,1,0,0,0
+crop,1019,CD66+ myeloid-like cells,4,0,0,105,2,2,67,7,47
+crop,1019,Podoplanin+ stromal-like cells,0,0,0,4,17,0,3,3,25
+crop,1019,αSMA+ stromal-like cells,8,0,1,1,0,22,4,1,15
+crop,1019,Other CD45+ leukocytes,20,0,0,50,0,3,245,9,71
+crop,1019,Other non-leukocyte cells,1,0,0,3,0,1,5,9,20
+crop,1019,Unknown,0,1,0,1,6,4,11,8,134
+crop,1020,CD20+ B cells,472,0,2,7,0,5,111,12,21
+crop,1020,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,1
+crop,1020,CD1c+ CD206+ myeloid-like cells,2,0,0,1,0,0,0,0,1
+crop,1020,CD66+ myeloid-like cells,2,0,0,94,0,1,78,5,54
+crop,1020,Podoplanin+ stromal-like cells,0,0,0,0,19,0,6,2,25
+crop,1020,αSMA+ stromal-like cells,5,0,0,5,0,21,4,1,16
+crop,1020,Other CD45+ leukocytes,21,0,1,43,2,3,243,11,74
+crop,1020,Other non-leukocyte cells,1,0,0,2,2,1,3,9,21
+crop,1020,Unknown,1,1,0,2,2,3,10,14,132
+swap,0,CD20+ B cells,440,0,0,0,0,0,0,0,0
+swap,0,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,0
+swap,0,CD1c+ CD206+ myeloid-like cells,0,0,3,0,0,0,0,0,0
+swap,0,CD66+ myeloid-like cells,0,0,0,87,0,0,0,0,0
+swap,0,Podoplanin+ stromal-like cells,0,0,0,0,17,0,0,0,0
+swap,0,αSMA+ stromal-like cells,0,0,0,0,0,76,0,0,0
+swap,0,Other CD45+ leukocytes,0,0,0,0,0,0,477,0,0
+swap,0,Other non-leukocyte cells,0,0,0,0,0,0,0,31,0
+swap,0,Unknown,0,0,0,0,0,0,0,0,154
+swap,1001,CD20+ B cells,278,0,0,1,0,5,127,5,24
+swap,1001,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,0
+swap,1001,CD1c+ CD206+ myeloid-like cells,1,0,0,1,0,0,1,0,0
+swap,1001,CD66+ myeloid-like cells,1,0,0,31,0,2,33,2,18
+swap,1001,Podoplanin+ stromal-like cells,0,0,0,0,6,0,1,0,10
+swap,1001,αSMA+ stromal-like cells,8,0,0,1,0,40,14,2,11
+swap,1001,Other CD45+ leukocytes,19,0,0,8,0,14,359,6,71
+swap,1001,Other non-leukocyte cells,2,0,0,0,0,0,6,11,12
+swap,1001,Unknown,6,0,0,1,1,2,10,3,131
+swap,1002,CD20+ B cells,264,0,0,0,0,2,130,9,35
+swap,1002,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,0
+swap,1002,CD1c+ CD206+ myeloid-like cells,2,0,0,1,0,0,0,0,0
+swap,1002,CD66+ myeloid-like cells,2,0,0,36,0,3,27,2,17
+swap,1002,Podoplanin+ stromal-like cells,0,0,0,0,4,0,0,0,13
+swap,1002,αSMA+ stromal-like cells,6,0,0,1,1,38,10,1,19
+swap,1002,Other CD45+ leukocytes,19,0,0,12,0,8,356,6,76
+swap,1002,Other non-leukocyte cells,1,0,0,0,0,3,2,11,14
+swap,1002,Unknown,3,0,0,1,1,4,15,2,128
+swap,1003,CD20+ B cells,261,0,0,0,0,2,146,2,29
+swap,1003,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,0
+swap,1003,CD1c+ CD206+ myeloid-like cells,1,0,1,1,0,0,0,0,0
+swap,1003,CD66+ myeloid-like cells,3,0,0,29,0,0,34,0,21
+swap,1003,Podoplanin+ stromal-like cells,0,0,0,0,4,0,0,0,13
+swap,1003,αSMA+ stromal-like cells,4,0,0,1,0,38,12,1,20
+swap,1003,Other CD45+ leukocytes,26,0,0,6,0,7,356,6,76
+swap,1003,Other non-leukocyte cells,1,0,0,1,0,2,5,11,11
+swap,1003,Unknown,3,0,0,2,0,8,11,4,126
+swap,1004,CD20+ B cells,257,0,0,0,0,8,137,1,37
+swap,1004,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,0
+swap,1004,CD1c+ CD206+ myeloid-like cells,1,0,0,0,0,0,2,0,0
+swap,1004,CD66+ myeloid-like cells,4,0,1,30,0,1,28,2,21
+swap,1004,Podoplanin+ stromal-like cells,0,0,0,0,3,0,0,0,14
+swap,1004,αSMA+ stromal-like cells,3,0,0,1,0,40,12,1,19
+swap,1004,Other CD45+ leukocytes,18,0,0,8,1,10,353,7,80
+swap,1004,Other non-leukocyte cells,2,0,0,0,1,2,2,11,13
+swap,1004,Unknown,4,0,0,0,3,3,10,4,130
+swap,1005,CD20+ B cells,274,0,0,0,0,2,144,4,16
+swap,1005,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,0
+swap,1005,CD1c+ CD206+ myeloid-like cells,2,0,0,0,0,0,1,0,0
+swap,1005,CD66+ myeloid-like cells,0,0,0,34,0,2,23,2,26
+swap,1005,Podoplanin+ stromal-like cells,0,0,0,0,7,0,2,0,8
+swap,1005,αSMA+ stromal-like cells,5,0,0,0,0,35,15,0,21
+swap,1005,Other CD45+ leukocytes,17,0,0,12,0,9,360,3,76
+swap,1005,Other non-leukocyte cells,1,0,0,0,0,0,7,12,11
+swap,1005,Unknown,3,0,0,0,2,2,14,6,127
+swap,1006,CD20+ B cells,269,0,0,0,0,2,124,10,35
+swap,1006,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,0
+swap,1006,CD1c+ CD206+ myeloid-like cells,1,0,0,0,0,1,1,0,0
+swap,1006,CD66+ myeloid-like cells,0,0,0,33,0,2,37,2,13
+swap,1006,Podoplanin+ stromal-like cells,0,0,0,0,9,0,2,0,6
+swap,1006,αSMA+ stromal-like cells,6,0,0,0,0,39,13,0,18
+swap,1006,Other CD45+ leukocytes,20,0,0,10,0,15,350,8,74
+swap,1006,Other non-leukocyte cells,1,0,0,0,0,2,3,12,13
+swap,1006,Unknown,4,0,0,2,3,4,13,5,123
+swap,1007,CD20+ B cells,286,0,0,1,0,3,124,2,24
+swap,1007,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,0
+swap,1007,CD1c+ CD206+ myeloid-like cells,0,0,2,0,0,0,1,0,0
+swap,1007,CD66+ myeloid-like cells,2,0,0,38,0,2,29,0,16
+swap,1007,Podoplanin+ stromal-like cells,0,0,0,0,3,0,1,0,13
+swap,1007,αSMA+ stromal-like cells,5,0,0,1,0,37,13,1,19
+swap,1007,Other CD45+ leukocytes,26,0,0,16,0,9,349,3,74
+swap,1007,Other non-leukocyte cells,2,0,0,1,0,0,2,11,15
+swap,1007,Unknown,5,0,0,0,3,2,16,3,125
+swap,1008,CD20+ B cells,276,0,0,0,0,3,135,3,23
+swap,1008,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,0
+swap,1008,CD1c+ CD206+ myeloid-like cells,0,0,1,0,0,0,2,0,0
+swap,1008,CD66+ myeloid-like cells,2,0,0,29,0,0,34,0,22
+swap,1008,Podoplanin+ stromal-like cells,0,0,0,0,5,0,1,0,11
+swap,1008,αSMA+ stromal-like cells,6,0,0,1,0,39,11,1,18
+swap,1008,Other CD45+ leukocytes,24,0,0,12,0,14,350,3,74
+swap,1008,Other non-leukocyte cells,2,0,0,0,0,1,3,11,14
+swap,1008,Unknown,4,0,0,0,1,5,16,5,123
+swap,1009,CD20+ B cells,262,0,0,1,0,2,148,5,22
+swap,1009,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,0
+swap,1009,CD1c+ CD206+ myeloid-like cells,2,0,0,0,0,0,1,0,0
+swap,1009,CD66+ myeloid-like cells,3,0,0,31,1,1,32,1,18
+swap,1009,Podoplanin+ stromal-like cells,0,0,0,1,6,0,0,1,9
+swap,1009,αSMA+ stromal-like cells,5,0,0,0,0,42,9,1,19
+swap,1009,Other CD45+ leukocytes,16,0,0,8,0,9,365,4,75
+swap,1009,Other non-leukocyte cells,1,0,0,0,0,1,5,11,13
+swap,1009,Unknown,5,0,0,0,1,3,12,3,130
+swap,1010,CD20+ B cells,272,0,0,0,0,5,122,9,32
+swap,1010,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,0
+swap,1010,CD1c+ CD206+ myeloid-like cells,1,0,0,0,0,1,1,0,0
+swap,1010,CD66+ myeloid-like cells,1,0,0,32,0,1,41,3,9
+swap,1010,Podoplanin+ stromal-like cells,0,0,0,0,7,0,1,1,8
+swap,1010,αSMA+ stromal-like cells,4,0,0,0,0,40,14,0,18
+swap,1010,Other CD45+ leukocytes,25,0,0,10,0,9,348,3,82
+swap,1010,Other non-leukocyte cells,1,0,0,0,0,0,5,11,14
+swap,1010,Unknown,4,0,0,1,3,1,13,2,130
+swap,1011,CD20+ B cells,277,1,0,1,0,4,149,1,7
+swap,1011,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,0
+swap,1011,CD1c+ CD206+ myeloid-like cells,0,0,2,0,0,0,1,0,0
+swap,1011,CD66+ myeloid-like cells,1,0,1,30,1,1,39,1,13
+swap,1011,Podoplanin+ stromal-like cells,0,0,0,1,5,0,1,1,9
+swap,1011,αSMA+ stromal-like cells,9,0,0,0,0,40,11,0,16
+swap,1011,Other CD45+ leukocytes,19,0,0,10,1,17,383,0,47
+swap,1011,Other non-leukocyte cells,0,0,0,1,0,1,6,12,11
+swap,1011,Unknown,2,0,0,1,4,4,19,1,123
+swap,1012,CD20+ B cells,274,0,1,1,0,2,132,5,25
+swap,1012,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,0
+swap,1012,CD1c+ CD206+ myeloid-like cells,1,0,1,0,0,0,1,0,0
+swap,1012,CD66+ myeloid-like cells,1,0,0,28,2,2,31,3,20
+swap,1012,Podoplanin+ stromal-like cells,0,0,0,0,4,0,2,0,11
+swap,1012,αSMA+ stromal-like cells,5,0,0,1,1,41,10,2,16
+swap,1012,Other CD45+ leukocytes,22,0,0,15,1,7,343,4,85
+swap,1012,Other non-leukocyte cells,1,0,0,0,0,2,3,11,14
+swap,1012,Unknown,6,0,0,0,1,7,12,2,126
+swap,1013,CD20+ B cells,257,0,0,0,1,5,148,6,23
+swap,1013,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,0
+swap,1013,CD1c+ CD206+ myeloid-like cells,1,0,0,0,0,0,1,0,1
+swap,1013,CD66+ myeloid-like cells,1,0,1,37,0,1,30,2,15
+swap,1013,Podoplanin+ stromal-like cells,0,0,0,0,6,0,1,0,10
+swap,1013,αSMA+ stromal-like cells,4,0,0,0,0,41,11,0,20
+swap,1013,Other CD45+ leukocytes,26,0,0,11,2,8,348,3,79
+swap,1013,Other non-leukocyte cells,2,0,0,0,0,2,1,12,14
+swap,1013,Unknown,7,0,0,1,3,4,11,4,124
+swap,1014,CD20+ B cells,266,1,0,0,0,6,148,10,9
+swap,1014,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,0
+swap,1014,CD1c+ CD206+ myeloid-like cells,2,0,1,0,0,0,0,0,0
+swap,1014,CD66+ myeloid-like cells,0,0,0,35,1,3,36,2,10
+swap,1014,Podoplanin+ stromal-like cells,0,0,0,1,6,0,1,0,9
+swap,1014,αSMA+ stromal-like cells,5,0,0,0,0,41,14,1,15
+swap,1014,Other CD45+ leukocytes,26,0,0,19,0,16,363,7,46
+swap,1014,Other non-leukocyte cells,2,0,0,0,0,1,4,11,13
+swap,1014,Unknown,4,0,0,0,1,1,16,5,127
+swap,1015,CD20+ B cells,246,0,1,0,0,2,152,7,32
+swap,1015,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,0
+swap,1015,CD1c+ CD206+ myeloid-like cells,1,0,1,0,0,0,1,0,0
+swap,1015,CD66+ myeloid-like cells,3,0,0,32,0,3,30,4,15
+swap,1015,Podoplanin+ stromal-like cells,0,0,0,0,6,0,0,0,11
+swap,1015,αSMA+ stromal-like cells,6,0,0,2,0,40,11,2,15
+swap,1015,Other CD45+ leukocytes,22,0,0,12,1,9,356,3,74
+swap,1015,Other non-leukocyte cells,0,0,0,1,0,1,5,12,12
+swap,1015,Unknown,5,0,0,0,2,3,11,4,129
+swap,1016,CD20+ B cells,241,0,0,0,0,7,154,4,34
+swap,1016,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,0
+swap,1016,CD1c+ CD206+ myeloid-like cells,3,0,0,0,0,0,0,0,0
+swap,1016,CD66+ myeloid-like cells,3,0,0,30,2,3,27,2,20
+swap,1016,Podoplanin+ stromal-like cells,0,0,0,0,4,0,1,1,11
+swap,1016,αSMA+ stromal-like cells,7,0,0,1,0,39,11,0,18
+swap,1016,Other CD45+ leukocytes,17,0,0,12,0,8,353,7,80
+swap,1016,Other non-leukocyte cells,2,0,0,0,0,1,3,11,14
+swap,1016,Unknown,4,0,0,0,0,7,14,1,128
+swap,1017,CD20+ B cells,253,0,0,0,0,8,146,5,28
+swap,1017,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,0
+swap,1017,CD1c+ CD206+ myeloid-like cells,1,0,1,0,0,0,1,0,0
+swap,1017,CD66+ myeloid-like cells,2,0,0,32,0,1,28,1,23
+swap,1017,Podoplanin+ stromal-like cells,0,0,0,0,5,0,1,0,11
+swap,1017,αSMA+ stromal-like cells,5,0,0,1,0,40,13,0,17
+swap,1017,Other CD45+ leukocytes,18,0,0,13,0,4,358,7,77
+swap,1017,Other non-leukocyte cells,1,0,0,0,0,0,5,11,14
+swap,1017,Unknown,3,0,0,1,1,3,13,4,129
+swap,1018,CD20+ B cells,263,0,0,1,0,5,145,7,19
+swap,1018,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,0
+swap,1018,CD1c+ CD206+ myeloid-like cells,0,0,0,0,0,1,2,0,0
+swap,1018,CD66+ myeloid-like cells,4,0,0,30,1,1,24,3,24
+swap,1018,Podoplanin+ stromal-like cells,0,0,0,0,5,0,0,1,11
+swap,1018,αSMA+ stromal-like cells,4,0,0,2,0,40,12,0,18
+swap,1018,Other CD45+ leukocytes,24,0,0,8,0,6,359,6,74
+swap,1018,Other non-leukocyte cells,0,0,0,1,0,1,2,11,16
+swap,1018,Unknown,5,0,0,0,3,3,15,0,128
+swap,1019,CD20+ B cells,273,0,0,0,0,2,126,7,32
+swap,1019,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,0
+swap,1019,CD1c+ CD206+ myeloid-like cells,0,0,0,0,0,0,3,0,0
+swap,1019,CD66+ myeloid-like cells,3,0,0,29,0,0,42,1,12
+swap,1019,Podoplanin+ stromal-like cells,0,0,0,0,7,0,2,0,8
+swap,1019,αSMA+ stromal-like cells,6,0,0,1,0,35,17,2,15
+swap,1019,Other CD45+ leukocytes,22,0,0,15,0,14,340,4,82
+swap,1019,Other non-leukocyte cells,1,0,0,0,1,0,5,11,13
+swap,1019,Unknown,3,0,0,0,1,6,16,4,124
+swap,1020,CD20+ B cells,271,1,0,0,0,6,139,3,20
+swap,1020,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,0,0
+swap,1020,CD1c+ CD206+ myeloid-like cells,1,0,0,0,0,1,1,0,0
+swap,1020,CD66+ myeloid-like cells,2,0,0,34,0,2,31,1,17
+swap,1020,Podoplanin+ stromal-like cells,0,0,0,0,6,0,1,1,9
+swap,1020,αSMA+ stromal-like cells,8,0,0,0,0,41,10,0,17
+swap,1020,Other CD45+ leukocytes,27,0,0,20,1,9,338,3,79
+swap,1020,Other non-leukocyte cells,1,0,0,1,0,2,3,11,13
+swap,1020,Unknown,3,0,0,0,3,4,15,0,129

@@ -243,7 +243,7 @@ def main():
     if final_method not in {"cellsam", "watershed"}:
         raise ValueError("--final-method must be cellsam or watershed")
     weights = None
-    if final_method == "cellsam":
+    if final_method == "cellsam" or {"all","cellsam"}.intersection((args.benchmark_methods or "").split(",")):
         weights=Path(args.model).resolve() if args.model else CELLSAM_DEFAULT_MODEL
         if not weights.exists():
             raise FileNotFoundError(
@@ -271,8 +271,10 @@ def main():
             benchmark_options += ["--ground-truth-dir", args.benchmark_ground_truth_dir]
         if args.benchmark_evaluator_python:
             benchmark_options += ["--evaluator-python", args.benchmark_evaluator_python]
-        if args.model:
+        if weights:
             benchmark_options += ["--checkpoint", weights]
+            if os.environ.get("CELLSAM_PYTHON_BIN") and not any(v.startswith("cellsam=") for v in args.benchmark_method_python):
+                benchmark_options += ["--method-python", "cellsam=" + os.environ["CELLSAM_PYTHON_BIN"]]
         if os.environ.get("MEDIAR_ROOT"):
             benchmark_options += ["--mediar-root", os.environ["MEDIAR_ROOT"]]
         for item in args.benchmark_method_python:

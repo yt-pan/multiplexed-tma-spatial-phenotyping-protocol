@@ -7,10 +7,10 @@ NS22,Cellpose-SAM,CD45 high,110,78
 NS22,Cellpose-SAM,CD45 low,110,62
 NS22,Cellpose-SAM,CK high,110,81
 NS22,Cellpose-SAM,both below median,144,93
-NS22,CellSAM,CD45 high,110,83
-NS22,CellSAM,CD45 low,110,73
-NS22,CellSAM,CK high,110,87
-NS22,CellSAM,both below median,144,106
+NS22,CellSAM,CD45 high,110,89
+NS22,CellSAM,CD45 low,110,77
+NS22,CellSAM,CK high,110,92
+NS22,CellSAM,both below median,144,109
 NS22,Cellpose,CD45 high,110,30
 NS22,Cellpose,CD45 low,110,4
 NS22,Cellpose,CK high,110,19
@@ -35,10 +35,10 @@ NS58,Cellpose-SAM,CD45 high,74,30
 NS58,Cellpose-SAM,CD45 low,74,43
 NS58,Cellpose-SAM,CK high,74,31
 NS58,Cellpose-SAM,both below median,91,55
-NS58,CellSAM,CD45 high,74,39
-NS58,CellSAM,CD45 low,74,52
-NS58,CellSAM,CK high,74,41
-NS58,CellSAM,both below median,91,63
+NS58,CellSAM,CD45 high,74,34
+NS58,CellSAM,CD45 low,74,44
+NS58,CellSAM,CK high,74,42
+NS58,CellSAM,both below median,91,55
 NS58,Cellpose,CD45 high,74,10
 NS58,Cellpose,CD45 low,74,15
 NS58,Cellpose,CK high,74,26
@@ -63,10 +63,10 @@ NS93,Cellpose-SAM,CD45 high,176,121
 NS93,Cellpose-SAM,CD45 low,176,116
 NS93,Cellpose-SAM,CK high,176,96
 NS93,Cellpose-SAM,both below median,223,156
-NS93,CellSAM,CD45 high,176,126
-NS93,CellSAM,CD45 low,176,108
-NS93,CellSAM,CK high,176,99
-NS93,CellSAM,both below median,223,149
+NS93,CellSAM,CD45 high,176,122
+NS93,CellSAM,CD45 low,176,99
+NS93,CellSAM,CK high,176,108
+NS93,CellSAM,both below median,223,130
 NS93,Cellpose,CD45 high,176,37
 NS93,Cellpose,CD45 low,176,10
 NS93,Cellpose,CK high,176,28

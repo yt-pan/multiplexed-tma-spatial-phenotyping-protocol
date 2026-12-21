@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "mode": "benchmark",
-  "result_status": "archived benchmark outputs from the earlier CellSAM checkpoint. New runs use CellSAM v1.2 and are recorded separately.",
+  "result_status": "CellSAM v1.2 results generated with the recorded cellsam_general.pt checkpoint.",
   "methods": [
     "cellsam",
     "cellpose_sam",
@@ -16,19 +16,24 @@
   "selected_count": 3,
   "seed": 17,
   "metrics": "ground_truth",
-  "ground_truth_dir": "/mnt/c/Users/kiri/OneDrive/PJ/comet_tma/publish_work/protocol_release_tree/benchmark/results/he",
+  "ground_truth_dir": "benchmark/results/he",
   "registry": {
     "cellsam": {
       "display_name": "CellSAM",
       "backend": "cellsam",
       "environment": "cellsam",
       "package": "cellSAM==0.0.dev1",
-      "source_commit": "b7ece01ca2a3b6110dc459ce28605fc3b84a3d1d",
-      "checkpoint": "cellsam_base_v1.1.pt",
-      "checkpoint_sha256": "fc09b0c4ed0351fd9e61c0e12f465fd3053ea381080f1eda601984011758cce4",
+      "source_commit": "362a8e521bcd7313d5cb280bcd4cfc12977c1e9f",
+      "checkpoint": "cellsam_general.pt",
+      "checkpoint_sha256": "e3e3b5ab41cd35fa80d7442fa83f0c092ddffabe2468c016590b9dfc1b5ddd3e",
       "citation": "Marks et al., Nature Methods 22, 2585-2593 (2025)",
-      "status": "tested_in_rc7",
-      "provides_nucleus_mask": false
+      "status": "tested_in_rc8_v12",
+      "provides_nucleus_mask": false,
+      "model_version": "1.2",
+      "checkpoint_options": {
+        "cellsam_general.pt": "e3e3b5ab41cd35fa80d7442fa83f0c092ddffabe2468c016590b9dfc1b5ddd3e",
+        "cellsam_extra.pt": "daf54067939cc982303124f6fd98b96d481d1bc82d458fd5a5c39b7e6db49f8e"
+      }
     },
     "cellpose_sam": {
       "display_name": "Cellpose-SAM",
@@ -104,12 +109,12 @@
     }
   },
   "method_python": {
-    "cellsam": "/home/kiri/.cache/comet-tma/envs/cellsam/bin/python",
-    "cellpose_sam": "/home/kiri/.cache/comet-tma/envs/cellpose/bin/python",
-    "cellpose": "/home/kiri/.cache/comet-tma/envs/cellpose-legacy/bin/python",
-    "stardist": "/home/kiri/.cache/comet-tma/envs/stardist/bin/python",
-    "mediar": "/home/kiri/.cache/comet-tma/envs/mediar/bin/python",
-    "instanseg": "/home/kiri/.cache/comet-tma/envs/instanseg/bin/python"
+    "cellsam": "$HOME/miniforge3/envs/comet-tma-seg/cellsam/bin/python",
+    "cellpose_sam": "$HOME/.cache/comet-tma/envs/cellpose/bin/python",
+    "cellpose": "$HOME/.cache/comet-tma/envs/cellpose-legacy/bin/python",
+    "stardist": "$HOME/.cache/comet-tma/envs/stardist/bin/python",
+    "mediar": "$HOME/.cache/comet-tma/envs/mediar/bin/python",
+    "instanseg": "$HOME/.cache/comet-tma/envs/instanseg/bin/python"
   },
   "method_checkpoints": {},
   "method_checkpoint_sha256": {},
@@ -118,11 +123,15 @@
   "precomputed_nucleus": {},
   "channel_selection": {
     "nuclear_index": 0,
-    "support_index": 1
+    "support_index": 1,
+    "cellsam_input_order": [
+      "zero",
+      "nuclear",
+      "CD45"
+    ]
   },
-  "checkpoint_path": "/mnt/c/Users/kiri/.cellsam_assets/cellsam_base_v1.1.pt",
-  "checkpoint_sha256": "fc09b0c4ed0351fd9e61c0e12f465fd3053ea381080f1eda601984011758cce4",
-  "work_run": "/mnt/c/Users/kiri/OneDrive/PJ/comet_tma/work_comet_primary/segmentation",
+  "checkpoint_path": "~/.deepcell/models/cellsam_v1.2/cellsam_general.pt",
+  "checkpoint_sha256": "e3e3b5ab41cd35fa80d7442fa83f0c092ddffabe2468c016590b9dfc1b5ddd3e",
   "selection": {
     "rule": "highest mean instance F1 across NS22, NS58 and NS93",
     "selected_method": "cellpose_sam",
@@ -147,5 +156,6 @@
       "merged_pred"
     ],
     "n_fields": 3
-  }
+  },
+  "aggregation": "Equal-weight arithmetic mean of three field scores. Split and merge counts are also means per field."
 }

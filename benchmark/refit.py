@@ -6,7 +6,9 @@ import pandas as pd
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
 RUNS=['full','crop','swap']
-LABELS=['CD20+ B cells','Other CD45+ leukocytes','E-cadherin+ epithelium','Unknown']
+TYPES=pd.read_csv(ROOT/'examples/core03/signature.csv').Cell_type.tolist()
+LABELS=['CD20+ B cells',*[c for c in TYPES if c!='CD20+ B cells'],'Unknown']
+K=len(LABELS)
 
 def prepare(source,dest):
     """Keep exact decimal strings, row order and source identifiers."""
@@ -49,18 +51,18 @@ def summarize(archive,out):
         with np.load(archive/f'{tag}_refits.npz') as data:
             ids=data['ids']; calls=data['calls']; seeds=data['seeds']
             if list(data['classes'])!=LABELS or list(seeds)!=[0,*range(1001,1021)]:raise ValueError(tag)
-        if calls.shape!=(21,len(ids)) or np.any((calls<0)|(calls>3)):raise ValueError('Missing fit')
+        if calls.shape!=(21,len(ids)) or np.any((calls<0)|(calls>=K)):raise ValueError('Missing fit')
         old=calls[0]
         for seed,y in zip(seeds,calls):
             changes=(y!=old)
-            records.append([tag,seed,len(y),changes.sum(),changes.mean(),(y==3).sum(),
-                            (changes&(y==3)).sum(),(changes&(old==3)).sum(),(changes&(old!=3)&(y!=3)).sum()])
-            mat=np.bincount(4*old.astype(int)+y,minlength=16).reshape((4,4))
+            records.append([tag,seed,len(y),changes.sum(),changes.mean(),(y==K-1).sum(),
+                            (changes&(y==K-1)).sum(),(changes&(old==K-1)).sum(),(changes&(old!=K-1)&(y!=K-1)).sum()])
+            mat=np.bincount(K*old.astype(int)+y,minlength=K*K).reshape((K,K))
             for i,lab in enumerate(LABELS):trans.append([tag,seed,lab,*mat[i]])
         flips=(calls[1:]!=old).sum(axis=0)
         for i,lab in enumerate(LABELS+['All']):
-            z=flips[old==i] if i<4 else flips
-            per.append([tag,lab,len(z),int((z>0).sum()),int((z>=10).sum()),float(z.mean()/20)])
+            z=flips[old==i] if i<K else flips
+            per.append([tag,lab,len(z),int((z>0).sum()),int((z>=10).sum()),float(z.mean()/20) if len(z) else np.nan])
     for name,cols,rows in [('refits',['run','permutation_seed','n','changed','fraction','unknown','to_unknown','from_unknown','named_switch'],records),
                            ('per_class',['run','baseline','n','ever_changed','changed_at_least_ten','mean_fraction'],per),
                            ('transitions',['run','permutation_seed','baseline',*LABELS],trans)]:

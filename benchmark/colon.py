@@ -1,5 +1,6 @@
 """External phenotype agreement, Schürch et al., Mendeley mpjzbtfgfr.1."""
 from pathlib import Path
+from digest_stream import digest_stream
 import argparse,os,subprocess,hashlib,sys,concurrent.futures
 import pandas as pd
 import numpy as np
@@ -19,7 +20,7 @@ def read(src):
         with urlopen(Request(URL,headers={"Referer":"https://data.mendeley.com/datasets/mpjzbtfgfr/1"}),timeout=180) as f:
             src.write_bytes(f.read())
     with src.open("rb") as f:
-        if hashlib.file_digest(f,"sha256").hexdigest()!=SHA:raise ValueError("Wrong CRC file")
+        if digest_stream(f,"sha256").hexdigest()!=SHA:raise ValueError("Wrong CRC file")
     cols={"CellID":"cell_id","File Name":"core_id","patients":"patient","X:X":"centroid_x","Y:Y":"centroid_y","ClusterName":"original"}
     for col in pd.read_csv(src,nrows=0):
         if col.split(" - ")[0] in ["CD45","CD20","Cytokeratin"]:cols[col]=col.split(" - ")[0]

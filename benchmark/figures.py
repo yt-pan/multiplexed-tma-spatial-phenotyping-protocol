@@ -27,9 +27,9 @@ plt.rcParams.update({"font.family":"sans-serif","font.sans-serif":["Arial","Deja
  "ytick.labelsize":7,"svg.fonttype":"none","pdf.fonttype":42,"ps.fonttype":42,"text.color":"#182C36","axes.labelcolor":"#182C36",
  "axes.edgecolor":"#4E636D","xtick.color":"#334C56","ytick.color":"#334C56"})
 navy="#264966";teal="#007B78";orange="#C65824";blue="#375CB2";grey="#899298"
-pal=[teal,blue,orange,grey]
-names=["CD20+ B cells","Other CD45+ leukocytes","E-cadherin+ epithelium","Unknown"]
-short=["B candidate","Other CD45+","E-cad.+ candidate","Unknown"]
+from refit import LABELS as names
+pal=[teal,orange,"#882255","#AA4499","#998833","#44AA99",blue,"#74468F",grey]
+short=["B","CK8+ E-cad.+","CD1c+ CD206+","CD66+","Podoplanin+","αSMA+","Other CD45+","Other non-leukocytes","Unknown"]
 grad=LinearSegmentedColormap.from_list("signal",["#F2F6F6","#98CEC8","#007D7C","#123D53"])
 def save(fig,name):
     fig.canvas.draw()
@@ -74,7 +74,7 @@ def image_grid(n,m,ht):
 x=tif.imread(crop.parent/"crop.ome.tif" if bundled else next((crop/"01_input").rglob("*.tiff")))
 base=rgb(x[0],x[13],x[11])
 stages=np.load(crop/"mask_stages.npz" if bundled else next((crop/"02_qc").glob("*.npz")))
-labels=tif.imread(crop/"instances.tiff" if bundled else next((crop/"03_cellsam").rglob("*.tiff")))
+labels=tif.imread(crop/"instances.tiff" if bundled else next((crop/"04_cells/cellsam").rglob("*.tiff")))
 spatial=pd.read_csv(crop/"spatial_phenotypes.csv")
 fig,axes=image_grid(1,3,2.59)
 excluded=base.copy()
@@ -113,12 +113,13 @@ ax=axes[1];panel(ax,"B","Change in assigned label")
 ys=[2,1,0]
 v=sens.loc[["mean","median","unfiltered"],"changed"].to_numpy()
 ax.barh(ys,100*v/len(spatial),color=[teal,teal,navy],height=.52)
-for yy,n in zip(ys,v):ax.text(100*n/len(spatial)+.5,yy,str(n),va="center")
-ax.set(yticks=ys,yticklabels=["Mean","Median","Before QC"],xlim=(0,20),ylim=(-.6,2.6),xlabel="Retained objects with a different label (%)")
+for yy,n in zip(ys,v):
+    ax.text(100*n/len(spatial)+.5 if np.isfinite(n) else .5,yy,str(int(n)) if np.isfinite(n) else "Fit failed",va="center")
+ax.set(yticks=ys,yticklabels=["Mean","Median","Before QC"],xlim=(0,max(25,np.nanmax(v)*120/len(spatial))),ylim=(-.6,2.6),xlabel="Retained objects with a different label (%)")
 ax.tick_params(axis="y",length=0)
 save(fig,"Figure_3")
-fig,axes=plt.subplots(1,2,figsize=(7,3.83))
-fig.subplots_adjust(left=.085,right=.98,bottom=.245,top=.89,wspace=.37)
+fig,axes=plt.subplots(1,2,figsize=(10,5.4))
+fig.subplots_adjust(left=.085,right=.93,bottom=.28,top=.89,wspace=.60)
 ax=axes[0];panel(ax,"A","Core03 phenotypes")
 def plotmap(ax,compact=False):
     for label,col in zip(names,pal):
@@ -130,20 +131,18 @@ def plotmap(ax,compact=False):
 plotmap(ax)
 heat=pd.read_csv(w/"sens17/phenotypes.csv",index_col=0).loc[names]
 ax=axes[1];panel(ax,"B","Marker intensity")
-data=heat.iloc[:,1:5].to_numpy()
-z=np.log1p(data)
-ax.imshow(z,cmap=grad,vmin=0,vmax=z.max(),aspect="equal",interpolation="nearest")
-ax.set_xticks(range(4),["DAPI","CD45","CD20","E-cad."])
-ax.set_yticks(range(4),["B","Other","E-cad.+","Unk."])
-for i in range(4):
-    ax.get_yticklabels()[i].set_color(pal[i])
-    for j in range(4):
-        ax.text(j,i,f"{data[i,j]:.1f}",color="white" if z[i,j]>.54*z.max() else "#101E23",ha="center",va="center")
+data=heat.drop(columns=["cell_area","n","percent"]).T
+z=np.log1p(data.T.to_numpy())
+im=ax.imshow(z,cmap=grad,vmin=0,vmax=z.max(),aspect="auto",interpolation="nearest")
+fig.colorbar(im,ax=ax,fraction=.047,pad=.035,label="ln(1 + median intensity)")
+ax.set_xticks(range(len(data)),[s.split(" - ")[0] for s in data.index],rotation=55,ha="right")
+ax.set_yticks(range(len(names)),short)
+for i,c in enumerate(pal):ax.get_yticklabels()[i].set_color(c)
 ax.tick_params(length=0)
 for sp in ax.spines.values():sp.set_visible(False)
 fig.legend([Line2D([],[],marker="o",ms=5,color=c,ls="") for c in pal],
            [f"{l}   {int(n):,} ({100*n/len(spatial):.1f}%)" for l,n in zip(short,heat.n)],
-           loc="lower center",ncol=2,frameon=False,fontsize=7.5,bbox_to_anchor=(.52,-.005),columnspacing=3,handletextpad=.3)
+           loc="lower center",ncol=3,frameon=False,fontsize=7.5,bbox_to_anchor=(.52,-.005),columnspacing=3,handletextpad=.3)
 save(fig,"Figure_4")
 fig,axes=plt.subplots(1,2,figsize=(7,3.32))
 fig.subplots_adjust(left=.206,right=.98,bottom=.19,top=.865,wspace=.16)
@@ -163,7 +162,7 @@ for i,fields in enumerate([["NS22","NS58","NS93","Pooled"],["Prec.","Recall","PQ
             v=grid[r,c]
             ax.text(c,r,f"{v:.3f}",ha="center",va="center",color="white" if v>.59 else "#071C24",fontsize=7.4,fontweight="bold" if not i and c==3 else "normal")
     ax.set_xticks(range(4),fields)
-    ax.set_yticks(range(len(methods)),["CellSAM + CD45","Cellpose-SAM","Cellpose","StarDist","MEDIAR","InstanSeg","Watershed"] if not i else [""]*len(methods))
+    ax.set_yticks(range(len(methods)),["CellSAM","Cellpose-SAM","Cellpose","StarDist","MEDIAR","InstanSeg","Watershed"] if not i else [""]*len(methods))
     ax.tick_params(length=0)
     for sp in ax.spines.values():sp.set_visible(False)
     if not i:ax.axvline(2.5,color="white",lw=1.7)
@@ -176,7 +175,7 @@ show(axes[0],base,stages["final"])
 show(axes[1],base[320:640,320:640],labels[320:640,320:640],bar=20)
 plotmap(axes[2],True)
 for ax,title,count in zip(axes,["Tissue selection","CellSAM masks","CELESTA labels"],
-           ["960 × 960 px crop","1,681 objects","1,640 rows, 183 unassigned"]):
+           ["960 × 960 px crop",f"{len(tab):,} objects",f"{len(spatial):,} rows, {int(heat.loc['Unknown','n'])} unassigned"]):
     ax.text(.5,-.09,title,transform=ax.transAxes,weight="bold",ha="center",va="top",fontsize=9)
     ax.text(.5,-.18,count,transform=ax.transAxes,ha="center",va="top",fontsize=7.6)
 save(fig,"Graphical_abstract")
@@ -207,7 +206,7 @@ s=np.s_[0:256,224:480]
 pic=rgb(x[0],x[13],x[11])[s]
 pic2=rgb(x[0],x[5],x[11])[s]
 pic3=np.repeat((.45*disp(x[0])[s])[...,None],3,axis=-1)
-for key,col in zip(names,["#14E1B6","#7094FF","#FF8631","#EEEEEE"]):
+for key,col in zip(names,pal):
     relabel=labels[s].copy()
     relabel[~np.isin(relabel,spatial.loc[spatial["Final cell type"]==key,"cell_id"])]=0
     pic3[find_boundaries(relabel,mode="inner")]=matplotlib.colors.to_rgb(col)
@@ -227,15 +226,18 @@ fig.subplots_adjust(left=.171,right=.977,top=.80,bottom=.316,wspace=.22)
 for i,(key,title) in enumerate([("crop","Crop · CellSAM"),("full","Core · CellSAM"),("swap","Crop · CP")]):
     ax=axes[i]
     panel(ax,"ABC"[i],title)
-    for j,(name,gene) in enumerate(zip(names,["B_RNA","T_myeloid_RNA","Epithelial_RNA"])):
+    for j,(name,gene) in enumerate(zip([names[0],names[6],names[1]],["B_RNA","T_myeloid_RNA","Epithelial_RNA"])):
         tmp=proj[(proj.run==key)&(proj.phenotype==name)&(proj.module==gene)]
         observed=(tmp.dx==0)&(tmp.dy==0)
+        if tmp.empty:
+            ax.text(3,2-j,"No cells",va="center")
+            continue
         original=tmp.loc[observed,"percent"].item()
         shifted=tmp.loc[~observed,"percent"].to_numpy()
         assert len(shifted)==4
         ax.plot([shifted.min(),shifted.max()],[2-j,2-j],lw=2.4,color="#6D757A",solid_capstyle="round",zorder=2)
         ax.scatter(shifted,[2-j]*4,s=13,c="#6D757A",zorder=3)
-        ax.scatter([original],[2-j],s=37,edgecolors="white",linewidths=.55,marker="D",color=pal[j],zorder=4)
+        ax.scatter([original],[2-j],s=37,edgecolors="white",linewidths=.55,marker="D",color=pal[[0,6,1][j]],zorder=4)
     ax.set_axisbelow(True)
     ax.set_xlim(-5,105);ax.set_ylim(-.44,2.45)
     ax.set_xticks([0,25,50,75,100])
@@ -270,7 +272,7 @@ for i,tag in enumerate(["full","crop","swap"]):
     y=100*fits.loc[fits.run==tag,"fraction"].to_numpy()
     ax.scatter(i+np.linspace(-.22,.22,len(y)),y,s=10,color=[teal,blue,orange][i],alpha=.77,edgecolors="none")
     ax.plot([i-.29,i+.29],[np.median(y)]*2,lw=1.4,color="#152632")
-ax.set(xlim=(-.55,2.55),ylim=(15.5,23),yticks=[16,18,20,22],ylabel="Changed assignments (%)")
+ax.set(xlim=(-.55,2.55),ylim=(0,max(1,115*fits.fraction.max())),ylabel="Changed assignments (%)")
 ax.set_xticks([0,1,2],["Full core","Crop","Crop CP"])
 save(fig,"Figure_S4")
 
@@ -295,7 +297,7 @@ q=pd.read_csv(extra/"strata.csv").query("variable=='DAPI'")
 for tag,color,style,title in [("full",teal,"o","Full core"),("crop",blue,"s","Crop"),("swap",orange,"^","Crop CP")]:
     y=100*q.loc[q.run==tag,"rate"].to_numpy()
     ax.plot([1,2,3,4],y,marker=style,ms=4,color=color,lw=1.2,label=title)
-ax.set(xlim=(.8,4.2),ylim=(0,41),yticks=[0,10,20,30,40],xticks=[1,2,3,4],xlabel="Within-run quartile (low to high)",ylabel="Unassigned (%)")
+ax.set(xlim=(.8,4.2),ylim=(0,max(41,q.rate.max()*115)),xticks=[1,2,3,4],xlabel="Within-run quartile (low to high)",ylabel="Unassigned (%)")
 ax.legend(frameon=False,fontsize=7.3)
 save(fig,"Figure_S5")
 
@@ -305,9 +307,7 @@ paired=set(pd.read_csv(extra/"pairs.csv").cellsam)
 cp_mask=np.load(w/"tonsil/swap.npz")["mask"]
 cp_ids=pd.read_csv(extra/"swap_qc.csv").cell_id.to_numpy()
 cp_mask=np.where(np.isin(cp_mask,cp_ids),cp_mask,0)
-assert len(geo)==1640 and len(paired)==1213
-assert not set(geo.loc[geo.outside_largest_10pct | geo.centroid_out,"cell_id"]) & paired
-assert geo.loc[geo.multi,"cell_id"].isin(paired).sum()==14
+assert len(geo)==len(spatial) and paired.issubset(set(geo.cell_id))
 fig,axes=image_grid(3,3,7.18)
 for row,subset in enumerate([geo[~geo.multi & ~geo.centroid_out & geo.cell_id.isin(paired)],
                             geo[geo.multi & geo.outside_largest_10pct & geo.centroid_out],

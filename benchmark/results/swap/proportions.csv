@@ -1,5 +1,10 @@
 Final cell type,CellSAM,Cellpose-SAM
-Other CD45+ leukocytes,775,662
-CD20+ B cells,661,477
-Unknown,183,126
-E-cadherin+ epithelium,21,18
+CD20+ B cells,630,440.0
+Other CD45+ leukocytes,398,477.0
+CD66+ myeloid-like cells,234,87.0
+Unknown,165,154.0
+αSMA+ stromal-like cells,52,76.0
+Podoplanin+ stromal-like cells,52,17.0
+Other non-leukocyte cells,39,31.0
+CD1c+ CD206+ myeloid-like cells,4,3.0
+CK8+ E-cadherin+ epithelial cells,1,

@@ -82,6 +82,15 @@ class SegmentationChecks(unittest.TestCase):
                          "e3e3b5ab41cd35fa80d7442fa83f0c092ddffabe2468c016590b9dfc1b5ddd3e")
         self.assertEqual(data["methods"]["cellsam"]["model_version"], "1.2")
 
+    def test_cellsam_rejects_unrecognized_weights(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)/"cellsam_general.pt"
+            with self.assertRaises(FileNotFoundError):
+                methods.verified_cellsam(path)
+            path.write_bytes(b"invalid")
+            with self.assertRaisesRegex(ValueError, "v1.2"):
+                methods.verified_cellsam(path)
+
     def test_partial_benchmark_then_final_completion(self):
         import subprocess, sys
         with tempfile.TemporaryDirectory() as temp:

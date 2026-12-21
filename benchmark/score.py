@@ -62,7 +62,7 @@ def watershed(dapi,support):
 def score(w,mm):
     prefix="mm" if mm else ""
     folder=w/("mm" if mm else "fields")
-    rows=[]; strata=[]
+    rows=[]; strata=[]; variants=[]
     for name in (["MM01","MM02","MM03"] if mm else ["NS22","NS58","NS93"]):
         key=("MIBI-Melanoma_MM-" if mm else "Lunaphore-Breast Cancer_NS-")+name[2:]
         gt=tif.imread(w/"he"/(key+"_GTLabelImage.tif"))
@@ -77,6 +77,10 @@ def score(w,mm):
             # under methods_cd45.
             for method in ["Cellpose", "StarDist", "MEDIAR", "InstanSeg"]:
                 masks[method]=tif.imread(w/"methods_cd45"/method/(name+".tif"))
+            for support in ["CD45","zero","CK","ECAD"]:
+                pred=tif.imread(w/"sam"/f"{name}_{support}.tif")
+                stats,_,_=compare(gt,pred)
+                variants.append(dict(field=name,method="CellSAM",support=support,**stats))
         for method,pred in masks.items():
             stats,ids,hit=compare(gt,pred)
             rows.append(dict(field=name,method=method,**stats))
@@ -92,6 +96,11 @@ def score(w,mm):
     result=metrics(pd.concat([df,pooled],ignore_index=True))
     result.to_csv(w/(prefix+"scores.csv"),index=False)
     print(result[result.field=="Pooled"].round(4).to_string(index=False))
+    if variants:
+        d=pd.DataFrame(variants)
+        total=d.groupby(["method","support"],as_index=False).sum(numeric_only=True).assign(field="Pooled")
+        (w/"supplementary").mkdir(exist_ok=True)
+        metrics(pd.concat([d,total],ignore_index=True)).to_csv(w/"supplementary/segmentation_marker_variants_scores.csv",index=False)
     if strata:pd.DataFrame(strata).to_csv(w/"strata.csv",index=False)
 
 if __name__=="__main__":

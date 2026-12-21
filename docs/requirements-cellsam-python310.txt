@@ -58,7 +58,7 @@ six==1.17.0
 slicerator==1.1.0
 sortedcontainers==2.4.0
 stack_data==0.6.3
-sympy==1.13.3
+sympy==1.14.0
 tblib==3.1.0
 threadpoolctl==3.6.0
 tifffile==2025.5.10
@@ -74,3 +74,4 @@ wheel==0.45.1
 zict==3.0.0
 zipp==3.21.0
 kornia==0.8.2
+kornia_rs==0.2.0

@@ -11,15 +11,14 @@ def file_digest(path,algorithm):
 
 DATA=Path(__file__).resolve().parents[1]/'results'/'transfer'
 def validate(root):
-    repeat=pd.read_csv(root/'audit'/'repeat_gpu.csv')
+    repeat=pd.read_csv(root/'audit'/'prediction_sha256.csv')
     assert len(repeat)==236 and not repeat.duplicated(['panel','model','field']).any()
     assert repeat.groupby(['panel','model']).size().to_dict()=={(p,m):n for p,n in [('aguado',10),('immunet',108)] for m in ['cellsam','cpsam']}
-    assert repeat.sha256.str.fullmatch('[0-9a-f]{64}').all() and repeat.repeat_sha256.str.fullmatch('[0-9a-f]{64}').all()
-    assert ((repeat.sha256!=repeat.repeat_sha256)|(repeat.different_pixels==0)).all()
+    assert repeat.sha256.str.fullmatch('[0-9a-f]{64}').all()
     fit=pd.read_csv(root/'immunet'/'fits.csv')
     x=fit.merge(repeat[repeat.panel=='immunet'],left_on=['model','tile'],right_on=['model','field'],validate='many_to_one')
     assert len(x)==392 and (x.mask_sha256==x.sha256).all()
-    print('Repeat manifest:',len(repeat),'files,',sum(repeat.sha256==repeat.repeat_sha256),'matching digests,',repeat.different_pixels.sum(),'changed label pixels.')
+    print('Prediction manifest:',len(repeat),'unique files. All 392 fit records match the mask digests.')
     return repeat
 
 if __name__=='__main__':

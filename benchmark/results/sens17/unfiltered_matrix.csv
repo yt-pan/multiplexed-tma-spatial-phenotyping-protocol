@@ -1,5 +1,10 @@
-reference,CD20+ B cells,E-cadherin+ epithelium,Other CD45+ leukocytes,Unknown
-CD20+ B cells,656,0,3,2
-E-cadherin+ epithelium,0,20,1,0
-Other CD45+ leukocytes,1,0,774,0
-Unknown,0,0,2,181
+reference,CD1c+ CD206+ myeloid-like cells,CD20+ B cells,CD66+ myeloid-like cells,CK8+ E-cadherin+ epithelial cells,Other CD45+ leukocytes,Other non-leukocyte cells,Podoplanin+ stromal-like cells,Unknown,αSMA+ stromal-like cells
+CD1c+ CD206+ myeloid-like cells,4,0,0,0,0,0,0,0,0
+CD20+ B cells,0,624,0,1,4,0,0,0,1
+CD66+ myeloid-like cells,0,0,223,0,7,0,1,1,2
+CK8+ E-cadherin+ epithelial cells,0,0,0,0,0,0,0,1,0
+Other CD45+ leukocytes,0,0,3,0,393,0,0,0,2
+Other non-leukocyte cells,0,0,0,0,0,36,0,2,1
+Podoplanin+ stromal-like cells,0,0,0,0,0,0,51,1,0
+Unknown,0,0,0,0,3,2,1,159,0
+αSMA+ stromal-like cells,0,0,0,0,0,0,0,0,52

@@ -1,4 +1,4 @@
-"""Re-extract all 16 channels of Core03 without changing the three-marker fit."""
+"""Re-extract all 16 channels of Core03 without changing the 15-marker fit."""
 import argparse,hashlib,sys,json
 from pathlib import Path
 import numpy as np
@@ -11,10 +11,10 @@ from extract_single_cell_features import per_label_top_stats
 
 def extract(source,out):
     with source.open('rb') as f:
-        if hashlib.file_digest(f,'sha256').hexdigest()!=json.loads((SAMPLE/'download.json').read_text())['sha256']:
+        if hashlib.sha256(f.read()).hexdigest()!=json.loads((SAMPLE/'download.json').read_text())['sha256']:
             raise ValueError("Unrecognized source image")
     out.mkdir(parents=True)
-    channels=pd.read_csv(SAMPLE/'source_channels.csv').name.tolist()
+    channels=pd.read_csv(SAMPLE/'source_channels.csv').name.replace({' #945;SMA - TRITC':'αSMA - TRITC'}).tolist()
     for tag in ['crop','swap','full']:
         with np.load(ROOT/f'benchmark/results/tonsil/{tag}.npz') as a:
             m,ids=a['mask'],a['ids']

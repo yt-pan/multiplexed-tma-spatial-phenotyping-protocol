@@ -1,361 +1,781 @@
 run,quality,dx,dy,module,phenotype,n,positive,transcripts
-crop,QV20,0,0,B_RNA,CD20+ B cells,661,584,3891
-crop,QV20,0,0,B_RNA,E-cadherin+ epithelium,21,6,31
-crop,QV20,0,0,B_RNA,Other CD45+ leukocytes,775,100,215
-crop,QV20,0,0,B_RNA,Unknown,183,41,139
-crop,QV20,0,0,T_myeloid_RNA,CD20+ B cells,661,123,207
-crop,QV20,0,0,T_myeloid_RNA,E-cadherin+ epithelium,21,4,4
-crop,QV20,0,0,T_myeloid_RNA,Other CD45+ leukocytes,775,622,1887
-crop,QV20,0,0,T_myeloid_RNA,Unknown,183,119,298
-crop,QV20,0,0,Epithelial_RNA,CD20+ B cells,661,25,29
-crop,QV20,0,0,Epithelial_RNA,E-cadherin+ epithelium,21,0,0
-crop,QV20,0,0,Epithelial_RNA,Other CD45+ leukocytes,775,12,13
-crop,QV20,0,0,Epithelial_RNA,Unknown,183,4,4
-crop,QV20,-50,0,B_RNA,CD20+ B cells,661,526,3250
-crop,QV20,-50,0,B_RNA,E-cadherin+ epithelium,21,7,44
-crop,QV20,-50,0,B_RNA,Other CD45+ leukocytes,775,112,252
-crop,QV20,-50,0,B_RNA,Unknown,183,46,213
-crop,QV20,-50,0,T_myeloid_RNA,CD20+ B cells,661,175,373
-crop,QV20,-50,0,T_myeloid_RNA,E-cadherin+ epithelium,21,11,32
-crop,QV20,-50,0,T_myeloid_RNA,Other CD45+ leukocytes,775,588,1691
-crop,QV20,-50,0,T_myeloid_RNA,Unknown,183,119,302
-crop,QV20,-50,0,Epithelial_RNA,CD20+ B cells,661,24,27
-crop,QV20,-50,0,Epithelial_RNA,E-cadherin+ epithelium,21,1,1
-crop,QV20,-50,0,Epithelial_RNA,Other CD45+ leukocytes,775,11,12
-crop,QV20,-50,0,Epithelial_RNA,Unknown,183,5,6
-crop,QV20,50,0,B_RNA,CD20+ B cells,661,580,3680
-crop,QV20,50,0,B_RNA,E-cadherin+ epithelium,21,7,35
-crop,QV20,50,0,B_RNA,Other CD45+ leukocytes,775,189,575
-crop,QV20,50,0,B_RNA,Unknown,183,65,270
-crop,QV20,50,0,T_myeloid_RNA,CD20+ B cells,661,125,251
-crop,QV20,50,0,T_myeloid_RNA,E-cadherin+ epithelium,21,11,31
-crop,QV20,50,0,T_myeloid_RNA,Other CD45+ leukocytes,775,559,1565
-crop,QV20,50,0,T_myeloid_RNA,Unknown,183,125,366
-crop,QV20,50,0,Epithelial_RNA,CD20+ B cells,661,25,27
-crop,QV20,50,0,Epithelial_RNA,E-cadherin+ epithelium,21,0,0
-crop,QV20,50,0,Epithelial_RNA,Other CD45+ leukocytes,775,12,17
-crop,QV20,50,0,Epithelial_RNA,Unknown,183,5,5
-crop,QV20,0,-50,B_RNA,CD20+ B cells,661,583,3767
-crop,QV20,0,-50,B_RNA,E-cadherin+ epithelium,21,10,34
-crop,QV20,0,-50,B_RNA,Other CD45+ leukocytes,775,170,434
-crop,QV20,0,-50,B_RNA,Unknown,183,60,262
-crop,QV20,0,-50,T_myeloid_RNA,CD20+ B cells,661,114,198
-crop,QV20,0,-50,T_myeloid_RNA,E-cadherin+ epithelium,21,17,50
-crop,QV20,0,-50,T_myeloid_RNA,Other CD45+ leukocytes,775,594,1622
-crop,QV20,0,-50,T_myeloid_RNA,Unknown,183,127,371
-crop,QV20,0,-50,Epithelial_RNA,CD20+ B cells,661,22,26
-crop,QV20,0,-50,Epithelial_RNA,E-cadherin+ epithelium,21,0,0
-crop,QV20,0,-50,Epithelial_RNA,Other CD45+ leukocytes,775,12,14
-crop,QV20,0,-50,Epithelial_RNA,Unknown,183,6,7
-crop,QV20,0,50,B_RNA,CD20+ B cells,661,533,3358
-crop,QV20,0,50,B_RNA,E-cadherin+ epithelium,21,9,39
-crop,QV20,0,50,B_RNA,Other CD45+ leukocytes,775,126,270
-crop,QV20,0,50,B_RNA,Unknown,183,38,176
-crop,QV20,0,50,T_myeloid_RNA,CD20+ B cells,661,169,392
-crop,QV20,0,50,T_myeloid_RNA,E-cadherin+ epithelium,21,13,28
-crop,QV20,0,50,T_myeloid_RNA,Other CD45+ leukocytes,775,596,1667
-crop,QV20,0,50,T_myeloid_RNA,Unknown,183,127,400
-crop,QV20,0,50,Epithelial_RNA,CD20+ B cells,661,26,28
-crop,QV20,0,50,Epithelial_RNA,E-cadherin+ epithelium,21,0,0
-crop,QV20,0,50,Epithelial_RNA,Other CD45+ leukocytes,775,12,14
-crop,QV20,0,50,Epithelial_RNA,Unknown,183,5,6
-crop,all,0,0,B_RNA,CD20+ B cells,661,592,4659
-crop,all,0,0,B_RNA,E-cadherin+ epithelium,21,6,37
-crop,all,0,0,B_RNA,Other CD45+ leukocytes,775,108,262
-crop,all,0,0,B_RNA,Unknown,183,45,165
-crop,all,0,0,T_myeloid_RNA,CD20+ B cells,661,133,241
-crop,all,0,0,T_myeloid_RNA,E-cadherin+ epithelium,21,4,4
-crop,all,0,0,T_myeloid_RNA,Other CD45+ leukocytes,775,643,2156
-crop,all,0,0,T_myeloid_RNA,Unknown,183,124,331
-crop,all,0,0,Epithelial_RNA,CD20+ B cells,661,34,41
-crop,all,0,0,Epithelial_RNA,E-cadherin+ epithelium,21,0,0
-crop,all,0,0,Epithelial_RNA,Other CD45+ leukocytes,775,21,22
-crop,all,0,0,Epithelial_RNA,Unknown,183,5,5
-crop,all,-50,0,B_RNA,CD20+ B cells,661,536,3927
-crop,all,-50,0,B_RNA,E-cadherin+ epithelium,21,7,49
-crop,all,-50,0,B_RNA,Other CD45+ leukocytes,775,123,295
-crop,all,-50,0,B_RNA,Unknown,183,50,254
-crop,all,-50,0,T_myeloid_RNA,CD20+ B cells,661,183,428
-crop,all,-50,0,T_myeloid_RNA,E-cadherin+ epithelium,21,11,38
-crop,all,-50,0,T_myeloid_RNA,Other CD45+ leukocytes,775,609,1938
-crop,all,-50,0,T_myeloid_RNA,Unknown,183,126,342
-crop,all,-50,0,Epithelial_RNA,CD20+ B cells,661,31,37
-crop,all,-50,0,Epithelial_RNA,E-cadherin+ epithelium,21,1,1
-crop,all,-50,0,Epithelial_RNA,Other CD45+ leukocytes,775,17,18
-crop,all,-50,0,Epithelial_RNA,Unknown,183,8,11
-crop,all,50,0,B_RNA,CD20+ B cells,661,585,4405
-crop,all,50,0,B_RNA,E-cadherin+ epithelium,21,7,49
-crop,all,50,0,B_RNA,Other CD45+ leukocytes,775,200,675
-crop,all,50,0,B_RNA,Unknown,183,70,337
-crop,all,50,0,T_myeloid_RNA,CD20+ B cells,661,135,279
-crop,all,50,0,T_myeloid_RNA,E-cadherin+ epithelium,21,11,34
-crop,all,50,0,T_myeloid_RNA,Other CD45+ leukocytes,775,575,1786
-crop,all,50,0,T_myeloid_RNA,Unknown,183,127,418
-crop,all,50,0,Epithelial_RNA,CD20+ B cells,661,32,37
-crop,all,50,0,Epithelial_RNA,E-cadherin+ epithelium,21,0,0
-crop,all,50,0,Epithelial_RNA,Other CD45+ leukocytes,775,16,23
-crop,all,50,0,Epithelial_RNA,Unknown,183,7,7
-crop,all,0,-50,B_RNA,CD20+ B cells,661,591,4504
-crop,all,0,-50,B_RNA,E-cadherin+ epithelium,21,10,44
-crop,all,0,-50,B_RNA,Other CD45+ leukocytes,775,184,514
-crop,all,0,-50,B_RNA,Unknown,183,62,310
-crop,all,0,-50,T_myeloid_RNA,CD20+ B cells,661,125,230
-crop,all,0,-50,T_myeloid_RNA,E-cadherin+ epithelium,21,17,55
-crop,all,0,-50,T_myeloid_RNA,Other CD45+ leukocytes,775,619,1859
-crop,all,0,-50,T_myeloid_RNA,Unknown,183,129,408
-crop,all,0,-50,Epithelial_RNA,CD20+ B cells,661,30,36
-crop,all,0,-50,Epithelial_RNA,E-cadherin+ epithelium,21,0,0
-crop,all,0,-50,Epithelial_RNA,Other CD45+ leukocytes,775,19,22
-crop,all,0,-50,Epithelial_RNA,Unknown,183,8,9
-crop,all,0,50,B_RNA,CD20+ B cells,661,544,4036
-crop,all,0,50,B_RNA,E-cadherin+ epithelium,21,10,48
-crop,all,0,50,B_RNA,Other CD45+ leukocytes,775,136,323
-crop,all,0,50,B_RNA,Unknown,183,41,209
-crop,all,0,50,T_myeloid_RNA,CD20+ B cells,661,176,437
-crop,all,0,50,T_myeloid_RNA,E-cadherin+ epithelium,21,13,29
-crop,all,0,50,T_myeloid_RNA,Other CD45+ leukocytes,775,621,1912
-crop,all,0,50,T_myeloid_RNA,Unknown,183,129,460
-crop,all,0,50,Epithelial_RNA,CD20+ B cells,661,32,37
-crop,all,0,50,Epithelial_RNA,E-cadherin+ epithelium,21,0,0
-crop,all,0,50,Epithelial_RNA,Other CD45+ leukocytes,775,17,20
-crop,all,0,50,Epithelial_RNA,Unknown,183,8,10
-full,QV20,0,0,B_RNA,CD20+ B cells,12431,10704,68546
-full,QV20,0,0,B_RNA,E-cadherin+ epithelium,1440,546,1740
-full,QV20,0,0,B_RNA,Other CD45+ leukocytes,6543,1755,5055
-full,QV20,0,0,B_RNA,Unknown,5963,2690,10822
-full,QV20,0,0,T_myeloid_RNA,CD20+ B cells,12431,3715,6577
-full,QV20,0,0,T_myeloid_RNA,E-cadherin+ epithelium,1440,287,438
-full,QV20,0,0,T_myeloid_RNA,Other CD45+ leukocytes,6543,4547,11901
-full,QV20,0,0,T_myeloid_RNA,Unknown,5963,3047,7172
-full,QV20,0,0,Epithelial_RNA,CD20+ B cells,12431,476,527
-full,QV20,0,0,Epithelial_RNA,E-cadherin+ epithelium,1440,145,184
-full,QV20,0,0,Epithelial_RNA,Other CD45+ leukocytes,6543,134,153
-full,QV20,0,0,Epithelial_RNA,Unknown,5963,259,291
-full,QV20,-50,0,B_RNA,CD20+ B cells,12431,9902,57525
-full,QV20,-50,0,B_RNA,E-cadherin+ epithelium,1440,752,2930
-full,QV20,-50,0,B_RNA,Other CD45+ leukocytes,6543,2223,7270
-full,QV20,-50,0,B_RNA,Unknown,5963,3250,14403
-full,QV20,-50,0,T_myeloid_RNA,CD20+ B cells,12431,4359,8249
-full,QV20,-50,0,T_myeloid_RNA,E-cadherin+ epithelium,1440,436,764
-full,QV20,-50,0,T_myeloid_RNA,Other CD45+ leukocytes,6543,4094,9927
-full,QV20,-50,0,T_myeloid_RNA,Unknown,5963,2817,6128
-full,QV20,-50,0,Epithelial_RNA,CD20+ B cells,12431,494,545
-full,QV20,-50,0,Epithelial_RNA,E-cadherin+ epithelium,1440,144,174
-full,QV20,-50,0,Epithelial_RNA,Other CD45+ leukocytes,6543,169,191
-full,QV20,-50,0,Epithelial_RNA,Unknown,5963,202,228
-full,QV20,50,0,B_RNA,CD20+ B cells,12431,9930,57397
-full,QV20,50,0,B_RNA,E-cadherin+ epithelium,1440,754,2646
-full,QV20,50,0,B_RNA,Other CD45+ leukocytes,6543,2187,7265
-full,QV20,50,0,B_RNA,Unknown,5963,3338,14851
-full,QV20,50,0,T_myeloid_RNA,CD20+ B cells,12431,4339,8192
-full,QV20,50,0,T_myeloid_RNA,E-cadherin+ epithelium,1440,473,849
-full,QV20,50,0,T_myeloid_RNA,Other CD45+ leukocytes,6543,3957,9624
-full,QV20,50,0,T_myeloid_RNA,Unknown,5963,2850,6206
-full,QV20,50,0,Epithelial_RNA,CD20+ B cells,12431,497,559
-full,QV20,50,0,Epithelial_RNA,E-cadherin+ epithelium,1440,116,148
-full,QV20,50,0,Epithelial_RNA,Other CD45+ leukocytes,6543,179,204
-full,QV20,50,0,Epithelial_RNA,Unknown,5963,196,216
-full,QV20,0,-50,B_RNA,CD20+ B cells,12431,9850,57090
-full,QV20,0,-50,B_RNA,E-cadherin+ epithelium,1440,708,2376
-full,QV20,0,-50,B_RNA,Other CD45+ leukocytes,6543,2237,7355
-full,QV20,0,-50,B_RNA,Unknown,5963,3302,15023
-full,QV20,0,-50,T_myeloid_RNA,CD20+ B cells,12431,4385,8142
-full,QV20,0,-50,T_myeloid_RNA,E-cadherin+ epithelium,1440,451,768
-full,QV20,0,-50,T_myeloid_RNA,Other CD45+ leukocytes,6543,4100,9951
-full,QV20,0,-50,T_myeloid_RNA,Unknown,5963,2810,6206
-full,QV20,0,-50,Epithelial_RNA,CD20+ B cells,12431,491,546
-full,QV20,0,-50,Epithelial_RNA,E-cadherin+ epithelium,1440,138,174
-full,QV20,0,-50,Epithelial_RNA,Other CD45+ leukocytes,6543,161,182
-full,QV20,0,-50,Epithelial_RNA,Unknown,5963,192,212
-full,QV20,0,50,B_RNA,CD20+ B cells,12431,9809,56852
-full,QV20,0,50,B_RNA,E-cadherin+ epithelium,1440,723,2644
-full,QV20,0,50,B_RNA,Other CD45+ leukocytes,6543,2203,7319
-full,QV20,0,50,B_RNA,Unknown,5963,3322,14830
-full,QV20,0,50,T_myeloid_RNA,CD20+ B cells,12431,4262,8033
-full,QV20,0,50,T_myeloid_RNA,E-cadherin+ epithelium,1440,438,763
-full,QV20,0,50,T_myeloid_RNA,Other CD45+ leukocytes,6543,4015,9740
-full,QV20,0,50,T_myeloid_RNA,Unknown,5963,2926,6465
-full,QV20,0,50,Epithelial_RNA,CD20+ B cells,12431,509,558
-full,QV20,0,50,Epithelial_RNA,E-cadherin+ epithelium,1440,155,189
-full,QV20,0,50,Epithelial_RNA,Other CD45+ leukocytes,6543,146,166
-full,QV20,0,50,Epithelial_RNA,Unknown,5963,194,217
-full,all,0,0,B_RNA,CD20+ B cells,12431,10877,79981
-full,all,0,0,B_RNA,E-cadherin+ epithelium,1440,577,2016
-full,all,0,0,B_RNA,Other CD45+ leukocytes,6543,1852,5797
-full,all,0,0,B_RNA,Unknown,5963,2782,12469
-full,all,0,0,T_myeloid_RNA,CD20+ B cells,12431,4004,7556
-full,all,0,0,T_myeloid_RNA,E-cadherin+ epithelium,1440,307,502
-full,all,0,0,T_myeloid_RNA,Other CD45+ leukocytes,6543,4701,13477
-full,all,0,0,T_myeloid_RNA,Unknown,5963,3175,8055
-full,all,0,0,Epithelial_RNA,CD20+ B cells,12431,549,631
-full,all,0,0,Epithelial_RNA,E-cadherin+ epithelium,1440,166,224
-full,all,0,0,Epithelial_RNA,Other CD45+ leukocytes,6543,160,192
-full,all,0,0,Epithelial_RNA,Unknown,5963,279,330
-full,all,-50,0,B_RNA,CD20+ B cells,12431,10067,67375
-full,all,-50,0,B_RNA,E-cadherin+ epithelium,1440,778,3410
-full,all,-50,0,B_RNA,Other CD45+ leukocytes,6543,2316,8323
-full,all,-50,0,B_RNA,Unknown,5963,3338,16518
-full,all,-50,0,T_myeloid_RNA,CD20+ B cells,12431,4633,9347
-full,all,-50,0,T_myeloid_RNA,E-cadherin+ epithelium,1440,468,881
-full,all,-50,0,T_myeloid_RNA,Other CD45+ leukocytes,6543,4243,11238
-full,all,-50,0,T_myeloid_RNA,Unknown,5963,2961,6988
-full,all,-50,0,Epithelial_RNA,CD20+ B cells,12431,570,653
-full,all,-50,0,Epithelial_RNA,E-cadherin+ epithelium,1440,168,208
-full,all,-50,0,Epithelial_RNA,Other CD45+ leukocytes,6543,193,223
-full,all,-50,0,Epithelial_RNA,Unknown,5963,232,275
-full,all,50,0,B_RNA,CD20+ B cells,12431,10079,67173
-full,all,50,0,B_RNA,E-cadherin+ epithelium,1440,777,3044
-full,all,50,0,B_RNA,Other CD45+ leukocytes,6543,2279,8317
-full,all,50,0,B_RNA,Unknown,5963,3415,17053
-full,all,50,0,T_myeloid_RNA,CD20+ B cells,12431,4613,9282
-full,all,50,0,T_myeloid_RNA,E-cadherin+ epithelium,1440,505,968
-full,all,50,0,T_myeloid_RNA,Other CD45+ leukocytes,6543,4100,10882
-full,all,50,0,T_myeloid_RNA,Unknown,5963,2992,7051
-full,all,50,0,Epithelial_RNA,CD20+ B cells,12431,568,661
-full,all,50,0,Epithelial_RNA,E-cadherin+ epithelium,1440,135,183
-full,all,50,0,Epithelial_RNA,Other CD45+ leukocytes,6543,205,236
-full,all,50,0,Epithelial_RNA,Unknown,5963,225,261
-full,all,0,-50,B_RNA,CD20+ B cells,12431,10011,66949
-full,all,0,-50,B_RNA,E-cadherin+ epithelium,1440,729,2746
-full,all,0,-50,B_RNA,Other CD45+ leukocytes,6543,2331,8438
-full,all,0,-50,B_RNA,Unknown,5963,3374,17144
-full,all,0,-50,T_myeloid_RNA,CD20+ B cells,12431,4641,9250
-full,all,0,-50,T_myeloid_RNA,E-cadherin+ epithelium,1440,475,873
-full,all,0,-50,T_myeloid_RNA,Other CD45+ leukocytes,6543,4259,11249
-full,all,0,-50,T_myeloid_RNA,Unknown,5963,2948,7040
-full,all,0,-50,Epithelial_RNA,CD20+ B cells,12431,563,647
-full,all,0,-50,Epithelial_RNA,E-cadherin+ epithelium,1440,163,211
-full,all,0,-50,Epithelial_RNA,Other CD45+ leukocytes,6543,184,215
-full,all,0,-50,Epithelial_RNA,Unknown,5963,218,249
-full,all,0,50,B_RNA,CD20+ B cells,12431,9958,66634
-full,all,0,50,B_RNA,E-cadherin+ epithelium,1440,753,3038
-full,all,0,50,B_RNA,Other CD45+ leukocytes,6543,2302,8354
-full,all,0,50,B_RNA,Unknown,5963,3414,17038
-full,all,0,50,T_myeloid_RNA,CD20+ B cells,12431,4547,9114
-full,all,0,50,T_myeloid_RNA,E-cadherin+ epithelium,1440,465,882
-full,all,0,50,T_myeloid_RNA,Other CD45+ leukocytes,6543,4166,11005
-full,all,0,50,T_myeloid_RNA,Unknown,5963,3045,7345
-full,all,0,50,Epithelial_RNA,CD20+ B cells,12431,588,668
-full,all,0,50,Epithelial_RNA,E-cadherin+ epithelium,1440,172,223
-full,all,0,50,Epithelial_RNA,Other CD45+ leukocytes,6543,171,203
-full,all,0,50,Epithelial_RNA,Unknown,5963,219,253
-swap,QV20,0,0,B_RNA,CD20+ B cells,477,454,3825
-swap,QV20,0,0,B_RNA,E-cadherin+ epithelium,18,3,14
-swap,QV20,0,0,B_RNA,Other CD45+ leukocytes,662,128,298
-swap,QV20,0,0,B_RNA,Unknown,126,32,99
-swap,QV20,0,0,T_myeloid_RNA,CD20+ B cells,477,88,131
-swap,QV20,0,0,T_myeloid_RNA,E-cadherin+ epithelium,18,4,5
-swap,QV20,0,0,T_myeloid_RNA,Other CD45+ leukocytes,662,577,1890
-swap,QV20,0,0,T_myeloid_RNA,Unknown,126,90,237
-swap,QV20,0,0,Epithelial_RNA,CD20+ B cells,477,25,29
-swap,QV20,0,0,Epithelial_RNA,E-cadherin+ epithelium,18,0,0
-swap,QV20,0,0,Epithelial_RNA,Other CD45+ leukocytes,662,14,15
-swap,QV20,0,0,Epithelial_RNA,Unknown,126,2,3
-swap,QV20,-50,0,B_RNA,CD20+ B cells,477,425,3338
-swap,QV20,-50,0,B_RNA,E-cadherin+ epithelium,18,4,26
-swap,QV20,-50,0,B_RNA,Other CD45+ leukocytes,662,122,282
-swap,QV20,-50,0,B_RNA,Unknown,126,29,159
-swap,QV20,-50,0,T_myeloid_RNA,CD20+ B cells,477,129,284
-swap,QV20,-50,0,T_myeloid_RNA,E-cadherin+ epithelium,18,14,36
-swap,QV20,-50,0,T_myeloid_RNA,Other CD45+ leukocytes,662,545,1760
-swap,QV20,-50,0,T_myeloid_RNA,Unknown,126,97,258
-swap,QV20,-50,0,Epithelial_RNA,CD20+ B cells,477,23,25
-swap,QV20,-50,0,Epithelial_RNA,E-cadherin+ epithelium,18,1,2
-swap,QV20,-50,0,Epithelial_RNA,Other CD45+ leukocytes,662,9,10
-swap,QV20,-50,0,Epithelial_RNA,Unknown,126,6,7
-swap,QV20,50,0,B_RNA,CD20+ B cells,477,446,3616
-swap,QV20,50,0,B_RNA,E-cadherin+ epithelium,18,5,19
-swap,QV20,50,0,B_RNA,Other CD45+ leukocytes,662,195,650
-swap,QV20,50,0,B_RNA,Unknown,126,45,239
-swap,QV20,50,0,T_myeloid_RNA,CD20+ B cells,477,94,172
-swap,QV20,50,0,T_myeloid_RNA,E-cadherin+ epithelium,18,12,38
-swap,QV20,50,0,T_myeloid_RNA,Other CD45+ leukocytes,662,512,1568
-swap,QV20,50,0,T_myeloid_RNA,Unknown,126,93,297
-swap,QV20,50,0,Epithelial_RNA,CD20+ B cells,477,24,26
-swap,QV20,50,0,Epithelial_RNA,E-cadherin+ epithelium,18,0,0
-swap,QV20,50,0,Epithelial_RNA,Other CD45+ leukocytes,662,16,20
-swap,QV20,50,0,Epithelial_RNA,Unknown,126,3,3
-swap,QV20,0,-50,B_RNA,CD20+ B cells,477,453,3786
-swap,QV20,0,-50,B_RNA,E-cadherin+ epithelium,18,7,18
-swap,QV20,0,-50,B_RNA,Other CD45+ leukocytes,662,193,482
-swap,QV20,0,-50,B_RNA,Unknown,126,41,234
-swap,QV20,0,-50,T_myeloid_RNA,CD20+ B cells,477,80,117
-swap,QV20,0,-50,T_myeloid_RNA,E-cadherin+ epithelium,18,15,49
-swap,QV20,0,-50,T_myeloid_RNA,Other CD45+ leukocytes,662,549,1656
-swap,QV20,0,-50,T_myeloid_RNA,Unknown,126,91,282
-swap,QV20,0,-50,Epithelial_RNA,CD20+ B cells,477,22,23
-swap,QV20,0,-50,Epithelial_RNA,E-cadherin+ epithelium,18,0,0
-swap,QV20,0,-50,Epithelial_RNA,Other CD45+ leukocytes,662,11,14
-swap,QV20,0,-50,Epithelial_RNA,Unknown,126,5,6
-swap,QV20,0,50,B_RNA,CD20+ B cells,477,426,3379
-swap,QV20,0,50,B_RNA,E-cadherin+ epithelium,18,8,23
-swap,QV20,0,50,B_RNA,Other CD45+ leukocytes,662,129,309
-swap,QV20,0,50,B_RNA,Unknown,126,28,139
-swap,QV20,0,50,T_myeloid_RNA,CD20+ B cells,477,132,283
-swap,QV20,0,50,T_myeloid_RNA,E-cadherin+ epithelium,18,12,26
-swap,QV20,0,50,T_myeloid_RNA,Other CD45+ leukocytes,662,552,1762
-swap,QV20,0,50,T_myeloid_RNA,Unknown,126,100,322
-swap,QV20,0,50,Epithelial_RNA,CD20+ B cells,477,22,26
-swap,QV20,0,50,Epithelial_RNA,E-cadherin+ epithelium,18,0,0
-swap,QV20,0,50,Epithelial_RNA,Other CD45+ leukocytes,662,12,14
-swap,QV20,0,50,Epithelial_RNA,Unknown,126,4,5
-swap,all,0,0,B_RNA,CD20+ B cells,477,457,4578
-swap,all,0,0,B_RNA,E-cadherin+ epithelium,18,4,19
-swap,all,0,0,B_RNA,Other CD45+ leukocytes,662,138,354
-swap,all,0,0,B_RNA,Unknown,126,34,119
-swap,all,0,0,T_myeloid_RNA,CD20+ B cells,477,95,154
-swap,all,0,0,T_myeloid_RNA,E-cadherin+ epithelium,18,4,5
-swap,all,0,0,T_myeloid_RNA,Other CD45+ leukocytes,662,593,2157
-swap,all,0,0,T_myeloid_RNA,Unknown,126,92,254
-swap,all,0,0,Epithelial_RNA,CD20+ B cells,477,33,40
-swap,all,0,0,Epithelial_RNA,E-cadherin+ epithelium,18,0,0
-swap,all,0,0,Epithelial_RNA,Other CD45+ leukocytes,662,19,22
-swap,all,0,0,Epithelial_RNA,Unknown,126,4,5
-swap,all,-50,0,B_RNA,CD20+ B cells,477,428,4031
-swap,all,-50,0,B_RNA,E-cadherin+ epithelium,18,4,30
-swap,all,-50,0,B_RNA,Other CD45+ leukocytes,662,132,330
-swap,all,-50,0,B_RNA,Unknown,126,32,182
-swap,all,-50,0,T_myeloid_RNA,CD20+ B cells,477,134,326
-swap,all,-50,0,T_myeloid_RNA,E-cadherin+ epithelium,18,15,41
-swap,all,-50,0,T_myeloid_RNA,Other CD45+ leukocytes,662,566,2013
-swap,all,-50,0,T_myeloid_RNA,Unknown,126,97,287
-swap,all,-50,0,Epithelial_RNA,CD20+ B cells,477,30,35
-swap,all,-50,0,Epithelial_RNA,E-cadherin+ epithelium,18,1,2
-swap,all,-50,0,Epithelial_RNA,Other CD45+ leukocytes,662,17,18
-swap,all,-50,0,Epithelial_RNA,Unknown,126,7,10
-swap,all,50,0,B_RNA,CD20+ B cells,477,449,4325
-swap,all,50,0,B_RNA,E-cadherin+ epithelium,18,5,24
-swap,all,50,0,B_RNA,Other CD45+ leukocytes,662,208,777
-swap,all,50,0,B_RNA,Unknown,126,47,294
-swap,all,50,0,T_myeloid_RNA,CD20+ B cells,477,101,192
-swap,all,50,0,T_myeloid_RNA,E-cadherin+ epithelium,18,12,42
-swap,all,50,0,T_myeloid_RNA,Other CD45+ leukocytes,662,528,1779
-swap,all,50,0,T_myeloid_RNA,Unknown,126,95,334
-swap,all,50,0,Epithelial_RNA,CD20+ B cells,477,31,36
-swap,all,50,0,Epithelial_RNA,E-cadherin+ epithelium,18,0,0
-swap,all,50,0,Epithelial_RNA,Other CD45+ leukocytes,662,20,26
-swap,all,50,0,Epithelial_RNA,Unknown,126,4,5
-swap,all,0,-50,B_RNA,CD20+ B cells,477,458,4534
-swap,all,0,-50,B_RNA,E-cadherin+ epithelium,18,7,24
-swap,all,0,-50,B_RNA,Other CD45+ leukocytes,662,206,573
-swap,all,0,-50,B_RNA,Unknown,126,43,274
-swap,all,0,-50,T_myeloid_RNA,CD20+ B cells,477,86,135
-swap,all,0,-50,T_myeloid_RNA,E-cadherin+ epithelium,18,15,52
-swap,all,0,-50,T_myeloid_RNA,Other CD45+ leukocytes,662,566,1885
-swap,all,0,-50,T_myeloid_RNA,Unknown,126,92,312
-swap,all,0,-50,Epithelial_RNA,CD20+ B cells,477,29,31
-swap,all,0,-50,Epithelial_RNA,E-cadherin+ epithelium,18,0,0
-swap,all,0,-50,Epithelial_RNA,Other CD45+ leukocytes,662,19,24
-swap,all,0,-50,Epithelial_RNA,Unknown,126,6,7
-swap,all,0,50,B_RNA,CD20+ B cells,477,429,4068
-swap,all,0,50,B_RNA,E-cadherin+ epithelium,18,8,28
-swap,all,0,50,B_RNA,Other CD45+ leukocytes,662,139,367
-swap,all,0,50,B_RNA,Unknown,126,30,165
-swap,all,0,50,T_myeloid_RNA,CD20+ B cells,477,138,315
-swap,all,0,50,T_myeloid_RNA,E-cadherin+ epithelium,18,12,27
-swap,all,0,50,T_myeloid_RNA,Other CD45+ leukocytes,662,567,2004
-swap,all,0,50,T_myeloid_RNA,Unknown,126,101,363
-swap,all,0,50,Epithelial_RNA,CD20+ B cells,477,29,36
-swap,all,0,50,Epithelial_RNA,E-cadherin+ epithelium,18,0,0
-swap,all,0,50,Epithelial_RNA,Other CD45+ leukocytes,662,18,21
-swap,all,0,50,Epithelial_RNA,Unknown,126,5,6
+full,all,0,0,B_RNA,CD20+ B cells,12196,10777,79239
+full,all,0,0,B_RNA,CK8+ E-cadherin+ epithelial cells,781,302,1065
+full,all,0,0,B_RNA,CD1c+ CD206+ myeloid-like cells,257,155,589
+full,all,0,0,B_RNA,CD66+ myeloid-like cells,1413,364,980
+full,all,0,0,B_RNA,Podoplanin+ stromal-like cells,1949,761,2526
+full,all,0,0,B_RNA,αSMA+ stromal-like cells,1753,717,2730
+full,all,0,0,B_RNA,Other CD45+ leukocytes,2813,805,2667
+full,all,0,0,B_RNA,Other non-leukocyte cells,1480,482,2184
+full,all,0,0,B_RNA,Unknown,4417,2101,9223
+full,all,0,0,T_myeloid_RNA,CD20+ B cells,12196,4044,7749
+full,all,0,0,T_myeloid_RNA,CK8+ E-cadherin+ epithelial cells,781,136,202
+full,all,0,0,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,257,87,132
+full,all,0,0,T_myeloid_RNA,CD66+ myeloid-like cells,1413,1102,3502
+full,all,0,0,T_myeloid_RNA,Podoplanin+ stromal-like cells,1949,1193,3280
+full,all,0,0,T_myeloid_RNA,αSMA+ stromal-like cells,1753,635,1282
+full,all,0,0,T_myeloid_RNA,Other CD45+ leukocytes,2813,2083,6210
+full,all,0,0,T_myeloid_RNA,Other non-leukocyte cells,1480,816,1972
+full,all,0,0,T_myeloid_RNA,Unknown,4417,2308,5662
+full,all,0,0,Epithelial_RNA,CD20+ B cells,12196,547,626
+full,all,0,0,Epithelial_RNA,CK8+ E-cadherin+ epithelial cells,781,155,204
+full,all,0,0,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,257,6,6
+full,all,0,0,Epithelial_RNA,CD66+ myeloid-like cells,1413,43,51
+full,all,0,0,Epithelial_RNA,Podoplanin+ stromal-like cells,1949,94,119
+full,all,0,0,Epithelial_RNA,αSMA+ stromal-like cells,1753,53,59
+full,all,0,0,Epithelial_RNA,Other CD45+ leukocytes,2813,70,82
+full,all,0,0,Epithelial_RNA,Other non-leukocyte cells,1480,48,55
+full,all,0,0,Epithelial_RNA,Unknown,4417,169,197
+full,QV20,0,0,B_RNA,CD20+ B cells,12196,10641,67817
+full,QV20,0,0,B_RNA,CK8+ E-cadherin+ epithelial cells,781,289,913
+full,QV20,0,0,B_RNA,CD1c+ CD206+ myeloid-like cells,257,148,525
+full,QV20,0,0,B_RNA,CD66+ myeloid-like cells,1413,345,856
+full,QV20,0,0,B_RNA,Podoplanin+ stromal-like cells,1949,735,2212
+full,QV20,0,0,B_RNA,αSMA+ stromal-like cells,1753,679,2385
+full,QV20,0,0,B_RNA,Other CD45+ leukocytes,2813,762,2320
+full,QV20,0,0,B_RNA,Other non-leukocyte cells,1480,462,1890
+full,QV20,0,0,B_RNA,Unknown,4417,2036,8044
+full,QV20,0,0,T_myeloid_RNA,CD20+ B cells,12196,3780,6794
+full,QV20,0,0,T_myeloid_RNA,CK8+ E-cadherin+ epithelial cells,781,128,174
+full,QV20,0,0,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,257,78,116
+full,QV20,0,0,T_myeloid_RNA,CD66+ myeloid-like cells,1413,1066,3076
+full,QV20,0,0,T_myeloid_RNA,Podoplanin+ stromal-like cells,1949,1144,2893
+full,QV20,0,0,T_myeloid_RNA,αSMA+ stromal-like cells,1753,598,1115
+full,QV20,0,0,T_myeloid_RNA,Other CD45+ leukocytes,2813,2025,5466
+full,QV20,0,0,T_myeloid_RNA,Other non-leukocyte cells,1480,780,1740
+full,QV20,0,0,T_myeloid_RNA,Unknown,4417,2220,5065
+full,QV20,0,0,Epithelial_RNA,CD20+ B cells,12196,475,523
+full,QV20,0,0,Epithelial_RNA,CK8+ E-cadherin+ epithelial cells,781,135,170
+full,QV20,0,0,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,257,6,6
+full,QV20,0,0,Epithelial_RNA,CD66+ myeloid-like cells,1413,35,40
+full,QV20,0,0,Epithelial_RNA,Podoplanin+ stromal-like cells,1949,85,104
+full,QV20,0,0,Epithelial_RNA,αSMA+ stromal-like cells,1753,47,52
+full,QV20,0,0,Epithelial_RNA,Other CD45+ leukocytes,2813,58,64
+full,QV20,0,0,Epithelial_RNA,Other non-leukocyte cells,1480,42,45
+full,QV20,0,0,Epithelial_RNA,Unknown,4417,155,170
+full,all,-50,0,B_RNA,CD20+ B cells,12196,9932,66939
+full,all,-50,0,B_RNA,CK8+ E-cadherin+ epithelial cells,781,428,1886
+full,all,-50,0,B_RNA,CD1c+ CD206+ myeloid-like cells,257,130,600
+full,all,-50,0,B_RNA,CD66+ myeloid-like cells,1413,457,1597
+full,all,-50,0,B_RNA,Podoplanin+ stromal-like cells,1949,913,3770
+full,all,-50,0,B_RNA,αSMA+ stromal-like cells,1753,949,4199
+full,all,-50,0,B_RNA,Other CD45+ leukocytes,2813,965,3453
+full,all,-50,0,B_RNA,Other non-leukocyte cells,1480,632,2793
+full,all,-50,0,B_RNA,Unknown,4417,2541,12277
+full,all,-50,0,T_myeloid_RNA,CD20+ B cells,12196,4695,9660
+full,all,-50,0,T_myeloid_RNA,CK8+ E-cadherin+ epithelial cells,781,166,257
+full,all,-50,0,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,257,106,237
+full,all,-50,0,T_myeloid_RNA,CD66+ myeloid-like cells,1413,971,2611
+full,all,-50,0,T_myeloid_RNA,Podoplanin+ stromal-like cells,1949,1076,2468
+full,all,-50,0,T_myeloid_RNA,αSMA+ stromal-like cells,1753,808,1823
+full,all,-50,0,T_myeloid_RNA,Other CD45+ leukocytes,2813,1917,5273
+full,all,-50,0,T_myeloid_RNA,Other non-leukocyte cells,1480,717,1712
+full,all,-50,0,T_myeloid_RNA,Unknown,4417,2135,4986
+full,all,-50,0,Epithelial_RNA,CD20+ B cells,12196,568,648
+full,all,-50,0,Epithelial_RNA,CK8+ E-cadherin+ epithelial cells,781,137,176
+full,all,-50,0,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,257,3,5
+full,all,-50,0,Epithelial_RNA,CD66+ myeloid-like cells,1413,50,53
+full,all,-50,0,Epithelial_RNA,Podoplanin+ stromal-like cells,1949,62,78
+full,all,-50,0,Epithelial_RNA,αSMA+ stromal-like cells,1753,80,91
+full,all,-50,0,Epithelial_RNA,Other CD45+ leukocytes,2813,76,92
+full,all,-50,0,Epithelial_RNA,Other non-leukocyte cells,1480,52,60
+full,all,-50,0,Epithelial_RNA,Unknown,4417,159,187
+full,QV20,-50,0,B_RNA,CD20+ B cells,12196,9767,57177
+full,QV20,-50,0,B_RNA,CK8+ E-cadherin+ epithelial cells,781,411,1620
+full,QV20,-50,0,B_RNA,CD1c+ CD206+ myeloid-like cells,257,124,504
+full,QV20,-50,0,B_RNA,CD66+ myeloid-like cells,1413,437,1377
+full,QV20,-50,0,B_RNA,Podoplanin+ stromal-like cells,1949,879,3320
+full,QV20,-50,0,B_RNA,αSMA+ stromal-like cells,1753,925,3668
+full,QV20,-50,0,B_RNA,Other CD45+ leukocytes,2813,926,2991
+full,QV20,-50,0,B_RNA,Other non-leukocyte cells,1480,610,2462
+full,QV20,-50,0,B_RNA,Unknown,4417,2483,10661
+full,QV20,-50,0,T_myeloid_RNA,CD20+ B cells,12196,4436,8526
+full,QV20,-50,0,T_myeloid_RNA,CK8+ E-cadherin+ epithelial cells,781,154,217
+full,QV20,-50,0,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,257,101,212
+full,QV20,-50,0,T_myeloid_RNA,CD66+ myeloid-like cells,1413,929,2287
+full,QV20,-50,0,T_myeloid_RNA,Podoplanin+ stromal-like cells,1949,1030,2183
+full,QV20,-50,0,T_myeloid_RNA,αSMA+ stromal-like cells,1753,776,1626
+full,QV20,-50,0,T_myeloid_RNA,Other CD45+ leukocytes,2813,1872,4678
+full,QV20,-50,0,T_myeloid_RNA,Other non-leukocyte cells,1480,688,1506
+full,QV20,-50,0,T_myeloid_RNA,Unknown,4417,2029,4351
+full,QV20,-50,0,Epithelial_RNA,CD20+ B cells,12196,493,539
+full,QV20,-50,0,Epithelial_RNA,CK8+ E-cadherin+ epithelial cells,781,117,147
+full,QV20,-50,0,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,257,3,3
+full,QV20,-50,0,Epithelial_RNA,CD66+ myeloid-like cells,1413,44,47
+full,QV20,-50,0,Epithelial_RNA,Podoplanin+ stromal-like cells,1949,53,64
+full,QV20,-50,0,Epithelial_RNA,αSMA+ stromal-like cells,1753,73,79
+full,QV20,-50,0,Epithelial_RNA,Other CD45+ leukocytes,2813,68,78
+full,QV20,-50,0,Epithelial_RNA,Other non-leukocyte cells,1480,46,51
+full,QV20,-50,0,Epithelial_RNA,Unknown,4417,139,160
+full,all,50,0,B_RNA,CD20+ B cells,12196,9943,66840
+full,all,50,0,B_RNA,CK8+ E-cadherin+ epithelial cells,781,403,1435
+full,all,50,0,B_RNA,CD1c+ CD206+ myeloid-like cells,257,135,559
+full,all,50,0,B_RNA,CD66+ myeloid-like cells,1413,469,1698
+full,all,50,0,B_RNA,Podoplanin+ stromal-like cells,1949,947,4072
+full,all,50,0,B_RNA,αSMA+ stromal-like cells,1753,970,4290
+full,all,50,0,B_RNA,Other CD45+ leukocytes,2813,918,3444
+full,all,50,0,B_RNA,Other non-leukocyte cells,1480,577,2568
+full,all,50,0,B_RNA,Unknown,4417,2557,12429
+full,all,50,0,T_myeloid_RNA,CD20+ B cells,12196,4627,9493
+full,all,50,0,T_myeloid_RNA,CK8+ E-cadherin+ epithelial cells,781,179,269
+full,all,50,0,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,257,122,254
+full,all,50,0,T_myeloid_RNA,CD66+ myeloid-like cells,1413,929,2646
+full,all,50,0,T_myeloid_RNA,Podoplanin+ stromal-like cells,1949,1084,2694
+full,all,50,0,T_myeloid_RNA,αSMA+ stromal-like cells,1753,821,1747
+full,all,50,0,T_myeloid_RNA,Other CD45+ leukocytes,2813,1853,4904
+full,all,50,0,T_myeloid_RNA,Other non-leukocyte cells,1480,716,1691
+full,all,50,0,T_myeloid_RNA,Unknown,4417,2157,4984
+full,all,50,0,Epithelial_RNA,CD20+ B cells,12196,576,660
+full,all,50,0,Epithelial_RNA,CK8+ E-cadherin+ epithelial cells,781,116,158
+full,all,50,0,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,257,12,15
+full,all,50,0,Epithelial_RNA,CD66+ myeloid-like cells,1413,38,43
+full,all,50,0,Epithelial_RNA,Podoplanin+ stromal-like cells,1949,61,66
+full,all,50,0,Epithelial_RNA,αSMA+ stromal-like cells,1753,58,75
+full,all,50,0,Epithelial_RNA,Other CD45+ leukocytes,2813,89,108
+full,all,50,0,Epithelial_RNA,Other non-leukocyte cells,1480,45,50
+full,all,50,0,Epithelial_RNA,Unknown,4417,157,188
+full,QV20,50,0,B_RNA,CD20+ B cells,12196,9780,57024
+full,QV20,50,0,B_RNA,CK8+ E-cadherin+ epithelial cells,781,390,1246
+full,QV20,50,0,B_RNA,CD1c+ CD206+ myeloid-like cells,257,132,493
+full,QV20,50,0,B_RNA,CD66+ myeloid-like cells,1413,452,1484
+full,QV20,50,0,B_RNA,Podoplanin+ stromal-like cells,1949,919,3549
+full,QV20,50,0,B_RNA,αSMA+ stromal-like cells,1753,945,3762
+full,QV20,50,0,B_RNA,Other CD45+ leukocytes,2813,886,3035
+full,QV20,50,0,B_RNA,Other non-leukocyte cells,1480,561,2210
+full,QV20,50,0,B_RNA,Unknown,4417,2491,10820
+full,QV20,50,0,T_myeloid_RNA,CD20+ B cells,12196,4336,8365
+full,QV20,50,0,T_myeloid_RNA,CK8+ E-cadherin+ epithelial cells,781,163,229
+full,QV20,50,0,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,257,116,224
+full,QV20,50,0,T_myeloid_RNA,CD66+ myeloid-like cells,1413,907,2351
+full,QV20,50,0,T_myeloid_RNA,Podoplanin+ stromal-like cells,1949,1020,2373
+full,QV20,50,0,T_myeloid_RNA,αSMA+ stromal-like cells,1753,774,1518
+full,QV20,50,0,T_myeloid_RNA,Other CD45+ leukocytes,2813,1783,4341
+full,QV20,50,0,T_myeloid_RNA,Other non-leukocyte cells,1480,691,1479
+full,QV20,50,0,T_myeloid_RNA,Unknown,4417,2070,4424
+full,QV20,50,0,Epithelial_RNA,CD20+ B cells,12196,503,557
+full,QV20,50,0,Epithelial_RNA,CK8+ E-cadherin+ epithelial cells,781,102,130
+full,QV20,50,0,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,257,11,13
+full,QV20,50,0,Epithelial_RNA,CD66+ myeloid-like cells,1413,36,40
+full,QV20,50,0,Epithelial_RNA,Podoplanin+ stromal-like cells,1949,50,53
+full,QV20,50,0,Epithelial_RNA,αSMA+ stromal-like cells,1753,53,65
+full,QV20,50,0,Epithelial_RNA,Other CD45+ leukocytes,2813,73,87
+full,QV20,50,0,Epithelial_RNA,Other non-leukocyte cells,1480,40,44
+full,QV20,50,0,Epithelial_RNA,Unknown,4417,140,155
+full,all,0,-50,B_RNA,CD20+ B cells,12196,9854,66729
+full,all,0,-50,B_RNA,CK8+ E-cadherin+ epithelial cells,781,346,1178
+full,all,0,-50,B_RNA,CD1c+ CD206+ myeloid-like cells,257,153,673
+full,all,0,-50,B_RNA,CD66+ myeloid-like cells,1413,432,1468
+full,all,0,-50,B_RNA,Podoplanin+ stromal-like cells,1949,930,4089
+full,all,0,-50,B_RNA,αSMA+ stromal-like cells,1753,1005,4338
+full,all,0,-50,B_RNA,Other CD45+ leukocytes,2813,985,3503
+full,all,0,-50,B_RNA,Other non-leukocyte cells,1480,618,2676
+full,all,0,-50,B_RNA,Unknown,4417,2507,12473
+full,all,0,-50,T_myeloid_RNA,CD20+ B cells,12196,4606,9394
+full,all,0,-50,T_myeloid_RNA,CK8+ E-cadherin+ epithelial cells,781,164,250
+full,all,0,-50,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,257,120,264
+full,all,0,-50,T_myeloid_RNA,CD66+ myeloid-like cells,1413,962,2705
+full,all,0,-50,T_myeloid_RNA,Podoplanin+ stromal-like cells,1949,1102,2664
+full,all,0,-50,T_myeloid_RNA,αSMA+ stromal-like cells,1753,850,1859
+full,all,0,-50,T_myeloid_RNA,Other CD45+ leukocytes,2813,1891,5131
+full,all,0,-50,T_myeloid_RNA,Other non-leukocyte cells,1480,755,1816
+full,all,0,-50,T_myeloid_RNA,Unknown,4417,2113,4895
+full,all,0,-50,Epithelial_RNA,CD20+ B cells,12196,576,662
+full,all,0,-50,Epithelial_RNA,CK8+ E-cadherin+ epithelial cells,781,141,175
+full,all,0,-50,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,257,2,2
+full,all,0,-50,Epithelial_RNA,CD66+ myeloid-like cells,1413,48,58
+full,all,0,-50,Epithelial_RNA,Podoplanin+ stromal-like cells,1949,70,80
+full,all,0,-50,Epithelial_RNA,αSMA+ stromal-like cells,1753,67,79
+full,all,0,-50,Epithelial_RNA,Other CD45+ leukocytes,2813,67,77
+full,all,0,-50,Epithelial_RNA,Other non-leukocyte cells,1480,30,38
+full,all,0,-50,Epithelial_RNA,Unknown,4417,159,185
+full,QV20,0,-50,B_RNA,CD20+ B cells,12196,9717,56890
+full,QV20,0,-50,B_RNA,CK8+ E-cadherin+ epithelial cells,781,331,1007
+full,QV20,0,-50,B_RNA,CD1c+ CD206+ myeloid-like cells,257,151,595
+full,QV20,0,-50,B_RNA,CD66+ myeloid-like cells,1413,416,1279
+full,QV20,0,-50,B_RNA,Podoplanin+ stromal-like cells,1949,912,3578
+full,QV20,0,-50,B_RNA,αSMA+ stromal-like cells,1753,982,3786
+full,QV20,0,-50,B_RNA,Other CD45+ leukocytes,2813,944,3038
+full,QV20,0,-50,B_RNA,Other non-leukocyte cells,1480,605,2359
+full,QV20,0,-50,B_RNA,Unknown,4417,2449,10899
+full,QV20,0,-50,T_myeloid_RNA,CD20+ B cells,12196,4363,8298
+full,QV20,0,-50,T_myeloid_RNA,CK8+ E-cadherin+ epithelial cells,781,154,213
+full,QV20,0,-50,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,257,112,231
+full,QV20,0,-50,T_myeloid_RNA,CD66+ myeloid-like cells,1413,925,2397
+full,QV20,0,-50,T_myeloid_RNA,Podoplanin+ stromal-like cells,1949,1045,2344
+full,QV20,0,-50,T_myeloid_RNA,αSMA+ stromal-like cells,1753,800,1649
+full,QV20,0,-50,T_myeloid_RNA,Other CD45+ leukocytes,2813,1828,4555
+full,QV20,0,-50,T_myeloid_RNA,Other non-leukocyte cells,1480,726,1587
+full,QV20,0,-50,T_myeloid_RNA,Unknown,4417,2011,4290
+full,QV20,0,-50,Epithelial_RNA,CD20+ B cells,12196,504,560
+full,QV20,0,-50,Epithelial_RNA,CK8+ E-cadherin+ epithelial cells,781,116,141
+full,QV20,0,-50,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,257,2,2
+full,QV20,0,-50,Epithelial_RNA,CD66+ myeloid-like cells,1413,40,48
+full,QV20,0,-50,Epithelial_RNA,Podoplanin+ stromal-like cells,1949,60,65
+full,QV20,0,-50,Epithelial_RNA,αSMA+ stromal-like cells,1753,64,70
+full,QV20,0,-50,Epithelial_RNA,Other CD45+ leukocytes,2813,56,62
+full,QV20,0,-50,Epithelial_RNA,Other non-leukocyte cells,1480,26,31
+full,QV20,0,-50,Epithelial_RNA,Unknown,4417,139,160
+full,all,0,50,B_RNA,CD20+ B cells,12196,9875,66581
+full,all,0,50,B_RNA,CK8+ E-cadherin+ epithelial cells,781,358,1282
+full,all,0,50,B_RNA,CD1c+ CD206+ myeloid-like cells,257,151,616
+full,all,0,50,B_RNA,CD66+ myeloid-like cells,1413,479,1581
+full,all,0,50,B_RNA,Podoplanin+ stromal-like cells,1949,939,4129
+full,all,0,50,B_RNA,αSMA+ stromal-like cells,1753,987,4362
+full,all,0,50,B_RNA,Other CD45+ leukocytes,2813,943,3406
+full,all,0,50,B_RNA,Other non-leukocyte cells,1480,600,2538
+full,all,0,50,B_RNA,Unknown,4417,2579,12350
+full,all,0,50,T_myeloid_RNA,CD20+ B cells,12196,4642,9328
+full,all,0,50,T_myeloid_RNA,CK8+ E-cadherin+ epithelial cells,781,167,250
+full,all,0,50,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,257,102,245
+full,all,0,50,T_myeloid_RNA,CD66+ myeloid-like cells,1413,971,2747
+full,all,0,50,T_myeloid_RNA,Podoplanin+ stromal-like cells,1949,1096,2608
+full,all,0,50,T_myeloid_RNA,αSMA+ stromal-like cells,1753,822,1844
+full,all,0,50,T_myeloid_RNA,Other CD45+ leukocytes,2813,1813,4952
+full,all,0,50,T_myeloid_RNA,Other non-leukocyte cells,1480,770,1801
+full,all,0,50,T_myeloid_RNA,Unknown,4417,2180,5061
+full,all,0,50,Epithelial_RNA,CD20+ B cells,12196,569,641
+full,all,0,50,Epithelial_RNA,CK8+ E-cadherin+ epithelial cells,781,145,190
+full,all,0,50,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,257,6,6
+full,all,0,50,Epithelial_RNA,CD66+ myeloid-like cells,1413,52,59
+full,all,0,50,Epithelial_RNA,Podoplanin+ stromal-like cells,1949,63,76
+full,all,0,50,Epithelial_RNA,αSMA+ stromal-like cells,1753,66,76
+full,all,0,50,Epithelial_RNA,Other CD45+ leukocytes,2813,67,81
+full,all,0,50,Epithelial_RNA,Other non-leukocyte cells,1480,49,57
+full,all,0,50,Epithelial_RNA,Unknown,4417,158,180
+full,QV20,0,50,B_RNA,CD20+ B cells,12196,9721,56799
+full,QV20,0,50,B_RNA,CK8+ E-cadherin+ epithelial cells,781,344,1125
+full,QV20,0,50,B_RNA,CD1c+ CD206+ myeloid-like cells,257,144,535
+full,QV20,0,50,B_RNA,CD66+ myeloid-like cells,1413,463,1378
+full,QV20,0,50,B_RNA,Podoplanin+ stromal-like cells,1949,912,3624
+full,QV20,0,50,B_RNA,αSMA+ stromal-like cells,1753,944,3817
+full,QV20,0,50,B_RNA,Other CD45+ leukocytes,2813,916,2996
+full,QV20,0,50,B_RNA,Other non-leukocyte cells,1480,577,2228
+full,QV20,0,50,B_RNA,Unknown,4417,2509,10708
+full,QV20,0,50,T_myeloid_RNA,CD20+ B cells,12196,4358,8209
+full,QV20,0,50,T_myeloid_RNA,CK8+ E-cadherin+ epithelial cells,781,157,215
+full,QV20,0,50,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,257,100,226
+full,QV20,0,50,T_myeloid_RNA,CD66+ myeloid-like cells,1413,938,2434
+full,QV20,0,50,T_myeloid_RNA,Podoplanin+ stromal-like cells,1949,1044,2281
+full,QV20,0,50,T_myeloid_RNA,αSMA+ stromal-like cells,1753,785,1653
+full,QV20,0,50,T_myeloid_RNA,Other CD45+ leukocytes,2813,1743,4382
+full,QV20,0,50,T_myeloid_RNA,Other non-leukocyte cells,1480,732,1577
+full,QV20,0,50,T_myeloid_RNA,Unknown,4417,2092,4464
+full,QV20,0,50,Epithelial_RNA,CD20+ B cells,12196,493,538
+full,QV20,0,50,Epithelial_RNA,CK8+ E-cadherin+ epithelial cells,781,124,155
+full,QV20,0,50,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,257,6,6
+full,QV20,0,50,Epithelial_RNA,CD66+ myeloid-like cells,1413,41,44
+full,QV20,0,50,Epithelial_RNA,Podoplanin+ stromal-like cells,1949,56,65
+full,QV20,0,50,Epithelial_RNA,αSMA+ stromal-like cells,1753,62,67
+full,QV20,0,50,Epithelial_RNA,Other CD45+ leukocytes,2813,59,68
+full,QV20,0,50,Epithelial_RNA,Other non-leukocyte cells,1480,43,49
+full,QV20,0,50,Epithelial_RNA,Unknown,4417,142,155
+crop,all,0,0,B_RNA,CD20+ B cells,630,574,4604
+crop,all,0,0,B_RNA,CK8+ E-cadherin+ epithelial cells,1,1,2
+crop,all,0,0,B_RNA,CD1c+ CD206+ myeloid-like cells,4,3,33
+crop,all,0,0,B_RNA,CD66+ myeloid-like cells,234,31,60
+crop,all,0,0,B_RNA,Podoplanin+ stromal-like cells,52,7,13
+crop,all,0,0,B_RNA,αSMA+ stromal-like cells,52,21,111
+crop,all,0,0,B_RNA,Other CD45+ leukocytes,398,64,142
+crop,all,0,0,B_RNA,Other non-leukocyte cells,39,5,9
+crop,all,0,0,B_RNA,Unknown,165,38,170
+crop,all,0,0,T_myeloid_RNA,CD20+ B cells,630,122,239
+crop,all,0,0,T_myeloid_RNA,CK8+ E-cadherin+ epithelial cells,1,0,0
+crop,all,0,0,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,4,2,5
+crop,all,0,0,T_myeloid_RNA,CD66+ myeloid-like cells,234,206,849
+crop,all,0,0,T_myeloid_RNA,Podoplanin+ stromal-like cells,52,43,108
+crop,all,0,0,T_myeloid_RNA,αSMA+ stromal-like cells,52,35,85
+crop,all,0,0,T_myeloid_RNA,Other CD45+ leukocytes,398,346,1135
+crop,all,0,0,T_myeloid_RNA,Other non-leukocyte cells,39,27,66
+crop,all,0,0,T_myeloid_RNA,Unknown,165,106,279
+crop,all,0,0,Epithelial_RNA,CD20+ B cells,630,34,40
+crop,all,0,0,Epithelial_RNA,CK8+ E-cadherin+ epithelial cells,1,0,0
+crop,all,0,0,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,4,0,0
+crop,all,0,0,Epithelial_RNA,CD66+ myeloid-like cells,234,6,7
+crop,all,0,0,Epithelial_RNA,Podoplanin+ stromal-like cells,52,2,2
+crop,all,0,0,Epithelial_RNA,αSMA+ stromal-like cells,52,2,2
+crop,all,0,0,Epithelial_RNA,Other CD45+ leukocytes,398,12,13
+crop,all,0,0,Epithelial_RNA,Other non-leukocyte cells,39,2,2
+crop,all,0,0,Epithelial_RNA,Unknown,165,3,3
+crop,QV20,0,0,B_RNA,CD20+ B cells,630,567,3843
+crop,QV20,0,0,B_RNA,CK8+ E-cadherin+ epithelial cells,1,1,2
+crop,QV20,0,0,B_RNA,CD1c+ CD206+ myeloid-like cells,4,3,29
+crop,QV20,0,0,B_RNA,CD66+ myeloid-like cells,234,28,50
+crop,QV20,0,0,B_RNA,Podoplanin+ stromal-like cells,52,7,11
+crop,QV20,0,0,B_RNA,αSMA+ stromal-like cells,52,18,94
+crop,QV20,0,0,B_RNA,Other CD45+ leukocytes,398,58,118
+crop,QV20,0,0,B_RNA,Other non-leukocyte cells,39,5,8
+crop,QV20,0,0,B_RNA,Unknown,165,36,141
+crop,QV20,0,0,T_myeloid_RNA,CD20+ B cells,630,115,201
+crop,QV20,0,0,T_myeloid_RNA,CK8+ E-cadherin+ epithelial cells,1,0,0
+crop,QV20,0,0,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,4,2,5
+crop,QV20,0,0,T_myeloid_RNA,CD66+ myeloid-like cells,234,202,725
+crop,QV20,0,0,T_myeloid_RNA,Podoplanin+ stromal-like cells,52,42,95
+crop,QV20,0,0,T_myeloid_RNA,αSMA+ stromal-like cells,52,34,79
+crop,QV20,0,0,T_myeloid_RNA,Other CD45+ leukocytes,398,337,1005
+crop,QV20,0,0,T_myeloid_RNA,Other non-leukocyte cells,39,26,63
+crop,QV20,0,0,T_myeloid_RNA,Unknown,165,100,253
+crop,QV20,0,0,Epithelial_RNA,CD20+ B cells,630,26,29
+crop,QV20,0,0,Epithelial_RNA,CK8+ E-cadherin+ epithelial cells,1,0,0
+crop,QV20,0,0,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,4,0,0
+crop,QV20,0,0,Epithelial_RNA,CD66+ myeloid-like cells,234,4,5
+crop,QV20,0,0,Epithelial_RNA,Podoplanin+ stromal-like cells,52,0,0
+crop,QV20,0,0,Epithelial_RNA,αSMA+ stromal-like cells,52,2,2
+crop,QV20,0,0,Epithelial_RNA,Other CD45+ leukocytes,398,8,9
+crop,QV20,0,0,Epithelial_RNA,Other non-leukocyte cells,39,2,2
+crop,QV20,0,0,Epithelial_RNA,Unknown,165,1,1
+crop,all,-50,0,B_RNA,CD20+ B cells,630,521,3902
+crop,all,-50,0,B_RNA,CK8+ E-cadherin+ epithelial cells,1,1,1
+crop,all,-50,0,B_RNA,CD1c+ CD206+ myeloid-like cells,4,3,19
+crop,all,-50,0,B_RNA,CD66+ myeloid-like cells,234,31,66
+crop,all,-50,0,B_RNA,Podoplanin+ stromal-like cells,52,10,28
+crop,all,-50,0,B_RNA,αSMA+ stromal-like cells,52,16,131
+crop,all,-50,0,B_RNA,Other CD45+ leukocytes,398,71,170
+crop,all,-50,0,B_RNA,Other non-leukocyte cells,39,4,9
+crop,all,-50,0,B_RNA,Unknown,165,46,253
+crop,all,-50,0,T_myeloid_RNA,CD20+ B cells,630,182,476
+crop,all,-50,0,T_myeloid_RNA,CK8+ E-cadherin+ epithelial cells,1,0,0
+crop,all,-50,0,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,4,2,8
+crop,all,-50,0,T_myeloid_RNA,CD66+ myeloid-like cells,234,177,615
+crop,all,-50,0,T_myeloid_RNA,Podoplanin+ stromal-like cells,52,34,113
+crop,all,-50,0,T_myeloid_RNA,αSMA+ stromal-like cells,52,32,96
+crop,all,-50,0,T_myeloid_RNA,Other CD45+ leukocytes,398,331,1083
+crop,all,-50,0,T_myeloid_RNA,Other non-leukocyte cells,39,25,85
+crop,all,-50,0,T_myeloid_RNA,Unknown,165,119,309
+crop,all,-50,0,Epithelial_RNA,CD20+ B cells,630,29,35
+crop,all,-50,0,Epithelial_RNA,CK8+ E-cadherin+ epithelial cells,1,0,0
+crop,all,-50,0,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,4,0,0
+crop,all,-50,0,Epithelial_RNA,CD66+ myeloid-like cells,234,3,3
+crop,all,-50,0,Epithelial_RNA,Podoplanin+ stromal-like cells,52,1,1
+crop,all,-50,0,Epithelial_RNA,αSMA+ stromal-like cells,52,3,4
+crop,all,-50,0,Epithelial_RNA,Other CD45+ leukocytes,398,10,10
+crop,all,-50,0,Epithelial_RNA,Other non-leukocyte cells,39,1,1
+crop,all,-50,0,Epithelial_RNA,Unknown,165,8,12
+crop,QV20,-50,0,B_RNA,CD20+ B cells,630,515,3248
+crop,QV20,-50,0,B_RNA,CK8+ E-cadherin+ epithelial cells,1,1,1
+crop,QV20,-50,0,B_RNA,CD1c+ CD206+ myeloid-like cells,4,3,16
+crop,QV20,-50,0,B_RNA,CD66+ myeloid-like cells,234,26,52
+crop,QV20,-50,0,B_RNA,Podoplanin+ stromal-like cells,52,9,24
+crop,QV20,-50,0,B_RNA,αSMA+ stromal-like cells,52,15,109
+crop,QV20,-50,0,B_RNA,Other CD45+ leukocytes,398,64,144
+crop,QV20,-50,0,B_RNA,Other non-leukocyte cells,39,3,5
+crop,QV20,-50,0,B_RNA,Unknown,165,44,215
+crop,QV20,-50,0,T_myeloid_RNA,CD20+ B cells,630,174,416
+crop,QV20,-50,0,T_myeloid_RNA,CK8+ E-cadherin+ epithelial cells,1,0,0
+crop,QV20,-50,0,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,4,2,7
+crop,QV20,-50,0,T_myeloid_RNA,CD66+ myeloid-like cells,234,168,521
+crop,QV20,-50,0,T_myeloid_RNA,Podoplanin+ stromal-like cells,52,30,94
+crop,QV20,-50,0,T_myeloid_RNA,αSMA+ stromal-like cells,52,30,85
+crop,QV20,-50,0,T_myeloid_RNA,Other CD45+ leukocytes,398,325,964
+crop,QV20,-50,0,T_myeloid_RNA,Other non-leukocyte cells,39,24,75
+crop,QV20,-50,0,T_myeloid_RNA,Unknown,165,114,273
+crop,QV20,-50,0,Epithelial_RNA,CD20+ B cells,630,22,25
+crop,QV20,-50,0,Epithelial_RNA,CK8+ E-cadherin+ epithelial cells,1,0,0
+crop,QV20,-50,0,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,4,0,0
+crop,QV20,-50,0,Epithelial_RNA,CD66+ myeloid-like cells,234,2,2
+crop,QV20,-50,0,Epithelial_RNA,Podoplanin+ stromal-like cells,52,0,0
+crop,QV20,-50,0,Epithelial_RNA,αSMA+ stromal-like cells,52,3,4
+crop,QV20,-50,0,Epithelial_RNA,Other CD45+ leukocytes,398,5,5
+crop,QV20,-50,0,Epithelial_RNA,Other non-leukocyte cells,39,1,1
+crop,QV20,-50,0,Epithelial_RNA,Unknown,165,7,9
+crop,all,50,0,B_RNA,CD20+ B cells,630,560,4426
+crop,all,50,0,B_RNA,CK8+ E-cadherin+ epithelial cells,1,0,0
+crop,all,50,0,B_RNA,CD1c+ CD206+ myeloid-like cells,4,3,18
+crop,all,50,0,B_RNA,CD66+ myeloid-like cells,234,55,183
+crop,all,50,0,B_RNA,Podoplanin+ stromal-like cells,52,10,28
+crop,all,50,0,B_RNA,αSMA+ stromal-like cells,52,32,139
+crop,all,50,0,B_RNA,Other CD45+ leukocytes,398,109,376
+crop,all,50,0,B_RNA,Other non-leukocyte cells,39,11,47
+crop,all,50,0,B_RNA,Unknown,165,59,286
+crop,all,50,0,T_myeloid_RNA,CD20+ B cells,630,135,294
+crop,all,50,0,T_myeloid_RNA,CK8+ E-cadherin+ epithelial cells,1,0,0
+crop,all,50,0,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,4,2,5
+crop,all,50,0,T_myeloid_RNA,CD66+ myeloid-like cells,234,190,641
+crop,all,50,0,T_myeloid_RNA,Podoplanin+ stromal-like cells,52,37,113
+crop,all,50,0,T_myeloid_RNA,αSMA+ stromal-like cells,52,31,75
+crop,all,50,0,T_myeloid_RNA,Other CD45+ leukocytes,398,301,928
+crop,all,50,0,T_myeloid_RNA,Other non-leukocyte cells,39,30,85
+crop,all,50,0,T_myeloid_RNA,Unknown,165,111,370
+crop,all,50,0,Epithelial_RNA,CD20+ B cells,630,33,37
+crop,all,50,0,Epithelial_RNA,CK8+ E-cadherin+ epithelial cells,1,0,0
+crop,all,50,0,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,4,0,0
+crop,all,50,0,Epithelial_RNA,CD66+ myeloid-like cells,234,3,3
+crop,all,50,0,Epithelial_RNA,Podoplanin+ stromal-like cells,52,2,2
+crop,all,50,0,Epithelial_RNA,αSMA+ stromal-like cells,52,4,7
+crop,all,50,0,Epithelial_RNA,Other CD45+ leukocytes,398,13,18
+crop,all,50,0,Epithelial_RNA,Other non-leukocyte cells,39,1,1
+crop,all,50,0,Epithelial_RNA,Unknown,165,3,3
+crop,QV20,50,0,B_RNA,CD20+ B cells,630,551,3691
+crop,QV20,50,0,B_RNA,CK8+ E-cadherin+ epithelial cells,1,0,0
+crop,QV20,50,0,B_RNA,CD1c+ CD206+ myeloid-like cells,4,2,13
+crop,QV20,50,0,B_RNA,CD66+ myeloid-like cells,234,50,155
+crop,QV20,50,0,B_RNA,Podoplanin+ stromal-like cells,52,9,21
+crop,QV20,50,0,B_RNA,αSMA+ stromal-like cells,52,32,117
+crop,QV20,50,0,B_RNA,Other CD45+ leukocytes,398,103,323
+crop,QV20,50,0,B_RNA,Other non-leukocyte cells,39,10,40
+crop,QV20,50,0,B_RNA,Unknown,165,57,232
+crop,QV20,50,0,T_myeloid_RNA,CD20+ B cells,630,128,265
+crop,QV20,50,0,T_myeloid_RNA,CK8+ E-cadherin+ epithelial cells,1,0,0
+crop,QV20,50,0,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,4,2,5
+crop,QV20,50,0,T_myeloid_RNA,CD66+ myeloid-like cells,234,186,563
+crop,QV20,50,0,T_myeloid_RNA,Podoplanin+ stromal-like cells,52,36,106
+crop,QV20,50,0,T_myeloid_RNA,αSMA+ stromal-like cells,52,28,68
+crop,QV20,50,0,T_myeloid_RNA,Other CD45+ leukocytes,398,286,803
+crop,QV20,50,0,T_myeloid_RNA,Other non-leukocyte cells,39,30,74
+crop,QV20,50,0,T_myeloid_RNA,Unknown,165,108,327
+crop,QV20,50,0,Epithelial_RNA,CD20+ B cells,630,23,25
+crop,QV20,50,0,Epithelial_RNA,CK8+ E-cadherin+ epithelial cells,1,0,0
+crop,QV20,50,0,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,4,0,0
+crop,QV20,50,0,Epithelial_RNA,CD66+ myeloid-like cells,234,3,3
+crop,QV20,50,0,Epithelial_RNA,Podoplanin+ stromal-like cells,52,1,1
+crop,QV20,50,0,Epithelial_RNA,αSMA+ stromal-like cells,52,4,6
+crop,QV20,50,0,Epithelial_RNA,Other CD45+ leukocytes,398,10,13
+crop,QV20,50,0,Epithelial_RNA,Other non-leukocyte cells,39,1,1
+crop,QV20,50,0,Epithelial_RNA,Unknown,165,2,2
+crop,all,0,-50,B_RNA,CD20+ B cells,630,568,4539
+crop,all,0,-50,B_RNA,CK8+ E-cadherin+ epithelial cells,1,1,1
+crop,all,0,-50,B_RNA,CD1c+ CD206+ myeloid-like cells,4,2,22
+crop,all,0,-50,B_RNA,CD66+ myeloid-like cells,234,43,83
+crop,all,0,-50,B_RNA,Podoplanin+ stromal-like cells,52,10,22
+crop,all,0,-50,B_RNA,αSMA+ stromal-like cells,52,32,172
+crop,all,0,-50,B_RNA,Other CD45+ leukocytes,398,112,289
+crop,all,0,-50,B_RNA,Other non-leukocyte cells,39,12,34
+crop,all,0,-50,B_RNA,Unknown,165,57,306
+crop,all,0,-50,T_myeloid_RNA,CD20+ B cells,630,125,227
+crop,all,0,-50,T_myeloid_RNA,CK8+ E-cadherin+ epithelial cells,1,0,0
+crop,all,0,-50,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,4,2,7
+crop,all,0,-50,T_myeloid_RNA,CD66+ myeloid-like cells,234,209,705
+crop,all,0,-50,T_myeloid_RNA,Podoplanin+ stromal-like cells,52,42,129
+crop,all,0,-50,T_myeloid_RNA,αSMA+ stromal-like cells,52,26,73
+crop,all,0,-50,T_myeloid_RNA,Other CD45+ leukocytes,398,335,1027
+crop,all,0,-50,T_myeloid_RNA,Other non-leukocyte cells,39,31,114
+crop,all,0,-50,T_myeloid_RNA,Unknown,165,108,310
+crop,all,0,-50,Epithelial_RNA,CD20+ B cells,630,28,30
+crop,all,0,-50,Epithelial_RNA,CK8+ E-cadherin+ epithelial cells,1,0,0
+crop,all,0,-50,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,4,0,0
+crop,all,0,-50,Epithelial_RNA,CD66+ myeloid-like cells,234,8,8
+crop,all,0,-50,Epithelial_RNA,Podoplanin+ stromal-like cells,52,2,2
+crop,all,0,-50,Epithelial_RNA,αSMA+ stromal-like cells,52,3,5
+crop,all,0,-50,Epithelial_RNA,Other CD45+ leukocytes,398,11,13
+crop,all,0,-50,Epithelial_RNA,Other non-leukocyte cells,39,1,2
+crop,all,0,-50,Epithelial_RNA,Unknown,165,5,7
+crop,QV20,0,-50,B_RNA,CD20+ B cells,630,558,3798
+crop,QV20,0,-50,B_RNA,CK8+ E-cadherin+ epithelial cells,1,0,0
+crop,QV20,0,-50,B_RNA,CD1c+ CD206+ myeloid-like cells,4,2,18
+crop,QV20,0,-50,B_RNA,CD66+ myeloid-like cells,234,38,71
+crop,QV20,0,-50,B_RNA,Podoplanin+ stromal-like cells,52,9,18
+crop,QV20,0,-50,B_RNA,αSMA+ stromal-like cells,52,32,153
+crop,QV20,0,-50,B_RNA,Other CD45+ leukocytes,398,105,244
+crop,QV20,0,-50,B_RNA,Other non-leukocyte cells,39,11,26
+crop,QV20,0,-50,B_RNA,Unknown,165,55,258
+crop,QV20,0,-50,T_myeloid_RNA,CD20+ B cells,630,117,199
+crop,QV20,0,-50,T_myeloid_RNA,CK8+ E-cadherin+ epithelial cells,1,0,0
+crop,QV20,0,-50,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,4,2,5
+crop,QV20,0,-50,T_myeloid_RNA,CD66+ myeloid-like cells,234,204,614
+crop,QV20,0,-50,T_myeloid_RNA,Podoplanin+ stromal-like cells,52,41,109
+crop,QV20,0,-50,T_myeloid_RNA,αSMA+ stromal-like cells,52,25,64
+crop,QV20,0,-50,T_myeloid_RNA,Other CD45+ leukocytes,398,321,898
+crop,QV20,0,-50,T_myeloid_RNA,Other non-leukocyte cells,39,30,108
+crop,QV20,0,-50,T_myeloid_RNA,Unknown,165,108,277
+crop,QV20,0,-50,Epithelial_RNA,CD20+ B cells,630,21,22
+crop,QV20,0,-50,Epithelial_RNA,CK8+ E-cadherin+ epithelial cells,1,0,0
+crop,QV20,0,-50,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,4,0,0
+crop,QV20,0,-50,Epithelial_RNA,CD66+ myeloid-like cells,234,5,5
+crop,QV20,0,-50,Epithelial_RNA,Podoplanin+ stromal-like cells,52,1,1
+crop,QV20,0,-50,Epithelial_RNA,αSMA+ stromal-like cells,52,2,4
+crop,QV20,0,-50,Epithelial_RNA,Other CD45+ leukocytes,398,6,8
+crop,QV20,0,-50,Epithelial_RNA,Other non-leukocyte cells,39,1,1
+crop,QV20,0,-50,Epithelial_RNA,Unknown,165,5,6
+crop,all,0,50,B_RNA,CD20+ B cells,630,531,4067
+crop,all,0,50,B_RNA,CK8+ E-cadherin+ epithelial cells,1,1,1
+crop,all,0,50,B_RNA,CD1c+ CD206+ myeloid-like cells,4,1,10
+crop,all,0,50,B_RNA,CD66+ myeloid-like cells,234,44,119
+crop,all,0,50,B_RNA,Podoplanin+ stromal-like cells,52,5,13
+crop,all,0,50,B_RNA,αSMA+ stromal-like cells,52,19,131
+crop,all,0,50,B_RNA,Other CD45+ leukocytes,398,60,147
+crop,all,0,50,B_RNA,Other non-leukocyte cells,39,1,1
+crop,all,0,50,B_RNA,Unknown,165,50,215
+crop,all,0,50,T_myeloid_RNA,CD20+ B cells,630,178,438
+crop,all,0,50,T_myeloid_RNA,CK8+ E-cadherin+ epithelial cells,1,0,0
+crop,all,0,50,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,4,3,9
+crop,all,0,50,T_myeloid_RNA,CD66+ myeloid-like cells,234,200,670
+crop,all,0,50,T_myeloid_RNA,Podoplanin+ stromal-like cells,52,41,118
+crop,all,0,50,T_myeloid_RNA,αSMA+ stromal-like cells,52,41,128
+crop,all,0,50,T_myeloid_RNA,Other CD45+ leukocytes,398,334,1046
+crop,all,0,50,T_myeloid_RNA,Other non-leukocyte cells,39,30,91
+crop,all,0,50,T_myeloid_RNA,Unknown,165,121,400
+crop,all,0,50,Epithelial_RNA,CD20+ B cells,630,29,33
+crop,all,0,50,Epithelial_RNA,CK8+ E-cadherin+ epithelial cells,1,0,0
+crop,all,0,50,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,4,0,0
+crop,all,0,50,Epithelial_RNA,CD66+ myeloid-like cells,234,4,6
+crop,all,0,50,Epithelial_RNA,Podoplanin+ stromal-like cells,52,3,4
+crop,all,0,50,Epithelial_RNA,αSMA+ stromal-like cells,52,2,2
+crop,all,0,50,Epithelial_RNA,Other CD45+ leukocytes,398,12,14
+crop,all,0,50,Epithelial_RNA,Other non-leukocyte cells,39,2,3
+crop,all,0,50,Epithelial_RNA,Unknown,165,5,5
+crop,QV20,0,50,B_RNA,CD20+ B cells,630,520,3380
+crop,QV20,0,50,B_RNA,CK8+ E-cadherin+ epithelial cells,1,1,1
+crop,QV20,0,50,B_RNA,CD1c+ CD206+ myeloid-like cells,4,1,8
+crop,QV20,0,50,B_RNA,CD66+ myeloid-like cells,234,42,101
+crop,QV20,0,50,B_RNA,Podoplanin+ stromal-like cells,52,5,11
+crop,QV20,0,50,B_RNA,αSMA+ stromal-like cells,52,19,112
+crop,QV20,0,50,B_RNA,Other CD45+ leukocytes,398,54,120
+crop,QV20,0,50,B_RNA,Other non-leukocyte cells,39,1,1
+crop,QV20,0,50,B_RNA,Unknown,165,47,183
+crop,QV20,0,50,T_myeloid_RNA,CD20+ B cells,630,167,390
+crop,QV20,0,50,T_myeloid_RNA,CK8+ E-cadherin+ epithelial cells,1,0,0
+crop,QV20,0,50,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,4,3,7
+crop,QV20,0,50,T_myeloid_RNA,CD66+ myeloid-like cells,234,194,577
+crop,QV20,0,50,T_myeloid_RNA,Podoplanin+ stromal-like cells,52,38,97
+crop,QV20,0,50,T_myeloid_RNA,αSMA+ stromal-like cells,52,40,111
+crop,QV20,0,50,T_myeloid_RNA,Other CD45+ leukocytes,398,321,926
+crop,QV20,0,50,T_myeloid_RNA,Other non-leukocyte cells,39,30,82
+crop,QV20,0,50,T_myeloid_RNA,Unknown,165,118,352
+crop,QV20,0,50,Epithelial_RNA,CD20+ B cells,630,23,25
+crop,QV20,0,50,Epithelial_RNA,CK8+ E-cadherin+ epithelial cells,1,0,0
+crop,QV20,0,50,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,4,0,0
+crop,QV20,0,50,Epithelial_RNA,CD66+ myeloid-like cells,234,3,4
+crop,QV20,0,50,Epithelial_RNA,Podoplanin+ stromal-like cells,52,2,2
+crop,QV20,0,50,Epithelial_RNA,αSMA+ stromal-like cells,52,2,2
+crop,QV20,0,50,Epithelial_RNA,Other CD45+ leukocytes,398,8,9
+crop,QV20,0,50,Epithelial_RNA,Other non-leukocyte cells,39,2,3
+crop,QV20,0,50,Epithelial_RNA,Unknown,165,3,3
+swap,all,0,0,B_RNA,CD20+ B cells,440,424,4305
+swap,all,0,0,B_RNA,CD1c+ CD206+ myeloid-like cells,3,3,8
+swap,all,0,0,B_RNA,CD66+ myeloid-like cells,87,13,25
+swap,all,0,0,B_RNA,Podoplanin+ stromal-like cells,17,4,6
+swap,all,0,0,B_RNA,αSMA+ stromal-like cells,76,38,226
+swap,all,0,0,B_RNA,Other CD45+ leukocytes,477,104,297
+swap,all,0,0,B_RNA,Other non-leukocyte cells,31,5,7
+swap,all,0,0,B_RNA,Unknown,154,44,200
+swap,all,0,0,T_myeloid_RNA,CD20+ B cells,440,80,124
+swap,all,0,0,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,3,2,5
+swap,all,0,0,T_myeloid_RNA,CD66+ myeloid-like cells,87,79,350
+swap,all,0,0,T_myeloid_RNA,Podoplanin+ stromal-like cells,17,16,36
+swap,all,0,0,T_myeloid_RNA,αSMA+ stromal-like cells,76,48,143
+swap,all,0,0,T_myeloid_RNA,Other CD45+ leukocytes,477,430,1537
+swap,all,0,0,T_myeloid_RNA,Other non-leukocyte cells,31,27,75
+swap,all,0,0,T_myeloid_RNA,Unknown,154,104,307
+swap,all,0,0,Epithelial_RNA,CD20+ B cells,440,30,36
+swap,all,0,0,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,3,0,0
+swap,all,0,0,Epithelial_RNA,CD66+ myeloid-like cells,87,3,4
+swap,all,0,0,Epithelial_RNA,Podoplanin+ stromal-like cells,17,0,0
+swap,all,0,0,Epithelial_RNA,αSMA+ stromal-like cells,76,3,4
+swap,all,0,0,Epithelial_RNA,Other CD45+ leukocytes,477,14,16
+swap,all,0,0,Epithelial_RNA,Other non-leukocyte cells,31,1,1
+swap,all,0,0,Epithelial_RNA,Unknown,154,5,6
+swap,QV20,0,0,B_RNA,CD20+ B cells,440,421,3585
+swap,QV20,0,0,B_RNA,CD1c+ CD206+ myeloid-like cells,3,3,8
+swap,QV20,0,0,B_RNA,CD66+ myeloid-like cells,87,12,20
+swap,QV20,0,0,B_RNA,Podoplanin+ stromal-like cells,17,3,4
+swap,QV20,0,0,B_RNA,αSMA+ stromal-like cells,76,36,192
+swap,QV20,0,0,B_RNA,Other CD45+ leukocytes,477,97,254
+swap,QV20,0,0,B_RNA,Other non-leukocyte cells,31,5,6
+swap,QV20,0,0,B_RNA,Unknown,154,42,170
+swap,QV20,0,0,T_myeloid_RNA,CD20+ B cells,440,73,103
+swap,QV20,0,0,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,3,2,5
+swap,QV20,0,0,T_myeloid_RNA,CD66+ myeloid-like cells,87,79,294
+swap,QV20,0,0,T_myeloid_RNA,Podoplanin+ stromal-like cells,17,15,34
+swap,QV20,0,0,T_myeloid_RNA,αSMA+ stromal-like cells,76,47,131
+swap,QV20,0,0,T_myeloid_RNA,Other CD45+ leukocytes,477,420,1355
+swap,QV20,0,0,T_myeloid_RNA,Other non-leukocyte cells,31,26,69
+swap,QV20,0,0,T_myeloid_RNA,Unknown,154,98,276
+swap,QV20,0,0,Epithelial_RNA,CD20+ B cells,440,22,25
+swap,QV20,0,0,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,3,0,0
+swap,QV20,0,0,Epithelial_RNA,CD66+ myeloid-like cells,87,2,2
+swap,QV20,0,0,Epithelial_RNA,Podoplanin+ stromal-like cells,17,0,0
+swap,QV20,0,0,Epithelial_RNA,αSMA+ stromal-like cells,76,2,3
+swap,QV20,0,0,Epithelial_RNA,Other CD45+ leukocytes,477,11,12
+swap,QV20,0,0,Epithelial_RNA,Other non-leukocyte cells,31,1,1
+swap,QV20,0,0,Epithelial_RNA,Unknown,154,3,4
+swap,all,-50,0,B_RNA,CD20+ B cells,440,405,3845
+swap,all,-50,0,B_RNA,CD1c+ CD206+ myeloid-like cells,3,3,28
+swap,all,-50,0,B_RNA,CD66+ myeloid-like cells,87,13,26
+swap,all,-50,0,B_RNA,Podoplanin+ stromal-like cells,17,3,3
+swap,all,-50,0,B_RNA,αSMA+ stromal-like cells,76,26,196
+swap,all,-50,0,B_RNA,Other CD45+ leukocytes,477,98,232
+swap,all,-50,0,B_RNA,Other non-leukocyte cells,31,1,3
+swap,all,-50,0,B_RNA,Unknown,154,47,239
+swap,all,-50,0,T_myeloid_RNA,CD20+ B cells,440,113,247
+swap,all,-50,0,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,3,2,4
+swap,all,-50,0,T_myeloid_RNA,CD66+ myeloid-like cells,87,63,235
+swap,all,-50,0,T_myeloid_RNA,Podoplanin+ stromal-like cells,17,16,43
+swap,all,-50,0,T_myeloid_RNA,αSMA+ stromal-like cells,76,56,195
+swap,all,-50,0,T_myeloid_RNA,Other CD45+ leukocytes,477,422,1503
+swap,all,-50,0,T_myeloid_RNA,Other non-leukocyte cells,31,26,78
+swap,all,-50,0,T_myeloid_RNA,Unknown,154,117,366
+swap,all,-50,0,Epithelial_RNA,CD20+ B cells,440,28,33
+swap,all,-50,0,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,3,0,0
+swap,all,-50,0,Epithelial_RNA,CD66+ myeloid-like cells,87,3,3
+swap,all,-50,0,Epithelial_RNA,Podoplanin+ stromal-like cells,17,0,0
+swap,all,-50,0,Epithelial_RNA,αSMA+ stromal-like cells,76,3,5
+swap,all,-50,0,Epithelial_RNA,Other CD45+ leukocytes,477,14,14
+swap,all,-50,0,Epithelial_RNA,Other non-leukocyte cells,31,1,1
+swap,all,-50,0,Epithelial_RNA,Unknown,154,6,9
+swap,QV20,-50,0,B_RNA,CD20+ B cells,440,403,3193
+swap,QV20,-50,0,B_RNA,CD1c+ CD206+ myeloid-like cells,3,3,22
+swap,QV20,-50,0,B_RNA,CD66+ myeloid-like cells,87,10,19
+swap,QV20,-50,0,B_RNA,Podoplanin+ stromal-like cells,17,3,3
+swap,QV20,-50,0,B_RNA,αSMA+ stromal-like cells,76,25,161
+swap,QV20,-50,0,B_RNA,Other CD45+ leukocytes,477,91,202
+swap,QV20,-50,0,B_RNA,Other non-leukocyte cells,31,1,2
+swap,QV20,-50,0,B_RNA,Unknown,154,44,202
+swap,QV20,-50,0,T_myeloid_RNA,CD20+ B cells,440,109,218
+swap,QV20,-50,0,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,3,2,3
+swap,QV20,-50,0,T_myeloid_RNA,CD66+ myeloid-like cells,87,60,194
+swap,QV20,-50,0,T_myeloid_RNA,Podoplanin+ stromal-like cells,17,14,34
+swap,QV20,-50,0,T_myeloid_RNA,αSMA+ stromal-like cells,76,55,173
+swap,QV20,-50,0,T_myeloid_RNA,Other CD45+ leukocytes,477,403,1326
+swap,QV20,-50,0,T_myeloid_RNA,Other non-leukocyte cells,31,25,68
+swap,QV20,-50,0,T_myeloid_RNA,Unknown,154,117,321
+swap,QV20,-50,0,Epithelial_RNA,CD20+ B cells,440,21,23
+swap,QV20,-50,0,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,3,0,0
+swap,QV20,-50,0,Epithelial_RNA,CD66+ myeloid-like cells,87,2,2
+swap,QV20,-50,0,Epithelial_RNA,Podoplanin+ stromal-like cells,17,0,0
+swap,QV20,-50,0,Epithelial_RNA,αSMA+ stromal-like cells,76,3,5
+swap,QV20,-50,0,Epithelial_RNA,Other CD45+ leukocytes,477,8,8
+swap,QV20,-50,0,Epithelial_RNA,Other non-leukocyte cells,31,1,1
+swap,QV20,-50,0,Epithelial_RNA,Unknown,154,5,6
+swap,all,50,0,B_RNA,CD20+ B cells,440,418,4060
+swap,all,50,0,B_RNA,CD1c+ CD206+ myeloid-like cells,3,2,8
+swap,all,50,0,B_RNA,CD66+ myeloid-like cells,87,17,35
+swap,all,50,0,B_RNA,Podoplanin+ stromal-like cells,17,4,5
+swap,all,50,0,B_RNA,αSMA+ stromal-like cells,76,49,327
+swap,all,50,0,B_RNA,Other CD45+ leukocytes,477,151,562
+swap,all,50,0,B_RNA,Other non-leukocyte cells,31,8,35
+swap,all,50,0,B_RNA,Unknown,154,60,385
+swap,all,50,0,T_myeloid_RNA,CD20+ B cells,440,85,142
+swap,all,50,0,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,3,1,2
+swap,all,50,0,T_myeloid_RNA,CD66+ myeloid-like cells,87,78,278
+swap,all,50,0,T_myeloid_RNA,Podoplanin+ stromal-like cells,17,17,56
+swap,all,50,0,T_myeloid_RNA,αSMA+ stromal-like cells,76,47,138
+swap,all,50,0,T_myeloid_RNA,Other CD45+ leukocytes,477,374,1249
+swap,all,50,0,T_myeloid_RNA,Other non-leukocyte cells,31,25,70
+swap,all,50,0,T_myeloid_RNA,Unknown,154,111,397
+swap,all,50,0,Epithelial_RNA,CD20+ B cells,440,28,33
+swap,all,50,0,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,3,0,0
+swap,all,50,0,Epithelial_RNA,CD66+ myeloid-like cells,87,0,0
+swap,all,50,0,Epithelial_RNA,Podoplanin+ stromal-like cells,17,0,0
+swap,all,50,0,Epithelial_RNA,αSMA+ stromal-like cells,76,7,11
+swap,all,50,0,Epithelial_RNA,Other CD45+ leukocytes,477,14,17
+swap,all,50,0,Epithelial_RNA,Other non-leukocyte cells,31,2,2
+swap,all,50,0,Epithelial_RNA,Unknown,154,4,4
+swap,QV20,50,0,B_RNA,CD20+ B cells,440,415,3400
+swap,QV20,50,0,B_RNA,CD1c+ CD206+ myeloid-like cells,3,2,7
+swap,QV20,50,0,B_RNA,CD66+ myeloid-like cells,87,14,30
+swap,QV20,50,0,B_RNA,Podoplanin+ stromal-like cells,17,4,4
+swap,QV20,50,0,B_RNA,αSMA+ stromal-like cells,76,48,264
+swap,QV20,50,0,B_RNA,Other CD45+ leukocytes,477,144,468
+swap,QV20,50,0,B_RNA,Other non-leukocyte cells,31,8,29
+swap,QV20,50,0,B_RNA,Unknown,154,56,320
+swap,QV20,50,0,T_myeloid_RNA,CD20+ B cells,440,78,125
+swap,QV20,50,0,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,3,1,2
+swap,QV20,50,0,T_myeloid_RNA,CD66+ myeloid-like cells,87,76,244
+swap,QV20,50,0,T_myeloid_RNA,Podoplanin+ stromal-like cells,17,17,49
+swap,QV20,50,0,T_myeloid_RNA,αSMA+ stromal-like cells,76,46,124
+swap,QV20,50,0,T_myeloid_RNA,Other CD45+ leukocytes,477,362,1104
+swap,QV20,50,0,T_myeloid_RNA,Other non-leukocyte cells,31,24,62
+swap,QV20,50,0,T_myeloid_RNA,Unknown,154,109,351
+swap,QV20,50,0,Epithelial_RNA,CD20+ B cells,440,21,23
+swap,QV20,50,0,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,3,0,0
+swap,QV20,50,0,Epithelial_RNA,CD66+ myeloid-like cells,87,0,0
+swap,QV20,50,0,Epithelial_RNA,Podoplanin+ stromal-like cells,17,0,0
+swap,QV20,50,0,Epithelial_RNA,αSMA+ stromal-like cells,76,7,9
+swap,QV20,50,0,Epithelial_RNA,Other CD45+ leukocytes,477,11,13
+swap,QV20,50,0,Epithelial_RNA,Other non-leukocyte cells,31,1,1
+swap,QV20,50,0,Epithelial_RNA,Unknown,154,3,3
+swap,all,0,-50,B_RNA,CD20+ B cells,440,425,4180
+swap,all,0,-50,B_RNA,CD1c+ CD206+ myeloid-like cells,3,2,22
+swap,all,0,-50,B_RNA,CD66+ myeloid-like cells,87,9,18
+swap,all,0,-50,B_RNA,Podoplanin+ stromal-like cells,17,3,3
+swap,all,0,-50,B_RNA,αSMA+ stromal-like cells,76,55,385
+swap,all,0,-50,B_RNA,Other CD45+ leukocytes,477,155,434
+swap,all,0,-50,B_RNA,Other non-leukocyte cells,31,6,21
+swap,all,0,-50,B_RNA,Unknown,154,59,346
+swap,all,0,-50,T_myeloid_RNA,CD20+ B cells,440,74,112
+swap,all,0,-50,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,3,1,1
+swap,all,0,-50,T_myeloid_RNA,CD66+ myeloid-like cells,87,79,296
+swap,all,0,-50,T_myeloid_RNA,Podoplanin+ stromal-like cells,17,16,56
+swap,all,0,-50,T_myeloid_RNA,αSMA+ stromal-like cells,76,44,135
+swap,all,0,-50,T_myeloid_RNA,Other CD45+ leukocytes,477,407,1349
+swap,all,0,-50,T_myeloid_RNA,Other non-leukocyte cells,31,28,93
+swap,all,0,-50,T_myeloid_RNA,Unknown,154,114,359
+swap,all,0,-50,Epithelial_RNA,CD20+ B cells,440,28,30
+swap,all,0,-50,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,3,0,0
+swap,all,0,-50,Epithelial_RNA,CD66+ myeloid-like cells,87,4,4
+swap,all,0,-50,Epithelial_RNA,Podoplanin+ stromal-like cells,17,0,0
+swap,all,0,-50,Epithelial_RNA,αSMA+ stromal-like cells,76,5,7
+swap,all,0,-50,Epithelial_RNA,Other CD45+ leukocytes,477,11,13
+swap,all,0,-50,Epithelial_RNA,Other non-leukocyte cells,31,1,1
+swap,all,0,-50,Epithelial_RNA,Unknown,154,5,7
+swap,QV20,0,-50,B_RNA,CD20+ B cells,440,422,3491
+swap,QV20,0,-50,B_RNA,CD1c+ CD206+ myeloid-like cells,3,2,20
+swap,QV20,0,-50,B_RNA,CD66+ myeloid-like cells,87,8,15
+swap,QV20,0,-50,B_RNA,Podoplanin+ stromal-like cells,17,2,2
+swap,QV20,0,-50,B_RNA,αSMA+ stromal-like cells,76,54,325
+swap,QV20,0,-50,B_RNA,Other CD45+ leukocytes,477,146,369
+swap,QV20,0,-50,B_RNA,Other non-leukocyte cells,31,6,17
+swap,QV20,0,-50,B_RNA,Unknown,154,54,283
+swap,QV20,0,-50,T_myeloid_RNA,CD20+ B cells,440,69,99
+swap,QV20,0,-50,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,3,1,1
+swap,QV20,0,-50,T_myeloid_RNA,CD66+ myeloid-like cells,87,75,249
+swap,QV20,0,-50,T_myeloid_RNA,Podoplanin+ stromal-like cells,17,16,47
+swap,QV20,0,-50,T_myeloid_RNA,αSMA+ stromal-like cells,76,44,125
+swap,QV20,0,-50,T_myeloid_RNA,Other CD45+ leukocytes,477,394,1191
+swap,QV20,0,-50,T_myeloid_RNA,Other non-leukocyte cells,31,27,85
+swap,QV20,0,-50,T_myeloid_RNA,Unknown,154,111,319
+swap,QV20,0,-50,Epithelial_RNA,CD20+ B cells,440,21,22
+swap,QV20,0,-50,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,3,0,0
+swap,QV20,0,-50,Epithelial_RNA,CD66+ myeloid-like cells,87,2,2
+swap,QV20,0,-50,Epithelial_RNA,Podoplanin+ stromal-like cells,17,0,0
+swap,QV20,0,-50,Epithelial_RNA,αSMA+ stromal-like cells,76,4,5
+swap,QV20,0,-50,Epithelial_RNA,Other CD45+ leukocytes,477,6,8
+swap,QV20,0,-50,Epithelial_RNA,Other non-leukocyte cells,31,0,0
+swap,QV20,0,-50,Epithelial_RNA,Unknown,154,5,6
+swap,all,0,50,B_RNA,CD20+ B cells,440,406,3892
+swap,all,0,50,B_RNA,CD1c+ CD206+ myeloid-like cells,3,1,14
+swap,all,0,50,B_RNA,CD66+ myeloid-like cells,87,13,40
+swap,all,0,50,B_RNA,Podoplanin+ stromal-like cells,17,1,4
+swap,all,0,50,B_RNA,αSMA+ stromal-like cells,76,34,211
+swap,all,0,50,B_RNA,Other CD45+ leukocytes,477,105,265
+swap,all,0,50,B_RNA,Other non-leukocyte cells,31,4,7
+swap,all,0,50,B_RNA,Unknown,154,42,195
+swap,all,0,50,T_myeloid_RNA,CD20+ B cells,440,113,239
+swap,all,0,50,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,3,3,6
+swap,all,0,50,T_myeloid_RNA,CD66+ myeloid-like cells,87,79,292
+swap,all,0,50,T_myeloid_RNA,Podoplanin+ stromal-like cells,17,15,56
+swap,all,0,50,T_myeloid_RNA,αSMA+ stromal-like cells,76,60,208
+swap,all,0,50,T_myeloid_RNA,Other CD45+ leukocytes,477,405,1400
+swap,all,0,50,T_myeloid_RNA,Other non-leukocyte cells,31,27,97
+swap,all,0,50,T_myeloid_RNA,Unknown,154,123,433
+swap,all,0,50,Epithelial_RNA,CD20+ B cells,440,26,31
+swap,all,0,50,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,3,0,0
+swap,all,0,50,Epithelial_RNA,CD66+ myeloid-like cells,87,2,3
+swap,all,0,50,Epithelial_RNA,Podoplanin+ stromal-like cells,17,1,1
+swap,all,0,50,Epithelial_RNA,αSMA+ stromal-like cells,76,2,2
+swap,all,0,50,Epithelial_RNA,Other CD45+ leukocytes,477,14,18
+swap,all,0,50,Epithelial_RNA,Other non-leukocyte cells,31,1,1
+swap,all,0,50,Epithelial_RNA,Unknown,154,7,8
+swap,QV20,0,50,B_RNA,CD20+ B cells,440,404,3236
+swap,QV20,0,50,B_RNA,CD1c+ CD206+ myeloid-like cells,3,1,13
+swap,QV20,0,50,B_RNA,CD66+ myeloid-like cells,87,12,31
+swap,QV20,0,50,B_RNA,Podoplanin+ stromal-like cells,17,1,4
+swap,QV20,0,50,B_RNA,αSMA+ stromal-like cells,76,34,174
+swap,QV20,0,50,B_RNA,Other CD45+ leukocytes,477,98,226
+swap,QV20,0,50,B_RNA,Other non-leukocyte cells,31,4,6
+swap,QV20,0,50,B_RNA,Unknown,154,37,160
+swap,QV20,0,50,T_myeloid_RNA,CD20+ B cells,440,107,214
+swap,QV20,0,50,T_myeloid_RNA,CD1c+ CD206+ myeloid-like cells,3,3,6
+swap,QV20,0,50,T_myeloid_RNA,CD66+ myeloid-like cells,87,77,253
+swap,QV20,0,50,T_myeloid_RNA,Podoplanin+ stromal-like cells,17,14,45
+swap,QV20,0,50,T_myeloid_RNA,αSMA+ stromal-like cells,76,59,183
+swap,QV20,0,50,T_myeloid_RNA,Other CD45+ leukocytes,477,394,1240
+swap,QV20,0,50,T_myeloid_RNA,Other non-leukocyte cells,31,27,85
+swap,QV20,0,50,T_myeloid_RNA,Unknown,154,120,385
+swap,QV20,0,50,Epithelial_RNA,CD20+ B cells,440,21,24
+swap,QV20,0,50,Epithelial_RNA,CD1c+ CD206+ myeloid-like cells,3,0,0
+swap,QV20,0,50,Epithelial_RNA,CD66+ myeloid-like cells,87,2,2
+swap,QV20,0,50,Epithelial_RNA,Podoplanin+ stromal-like cells,17,0,0
+swap,QV20,0,50,Epithelial_RNA,αSMA+ stromal-like cells,76,1,1
+swap,QV20,0,50,Epithelial_RNA,Other CD45+ leukocytes,477,9,12
+swap,QV20,0,50,Epithelial_RNA,Other non-leukocyte cells,31,0,0
+swap,QV20,0,50,Epithelial_RNA,Unknown,154,5,6

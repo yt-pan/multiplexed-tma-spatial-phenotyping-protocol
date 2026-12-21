@@ -15,7 +15,7 @@ from segmentation_benchmark_qc import instance_geometry
 R=ROOT/'benchmark/results'
 E=ROOT/'examples/core03'
 FLAGS=['multi','outside_largest_10pct','centroid_out','centroid_other']
-DISPLAY=['B candidate','Other CD45+','E-cadherin+ candidate','Unknown']
+DISPLAY=LABELS
 def write(out,name,data):
     pd.DataFrame(data).to_csv(out/f'{name}.csv',index=False,lineterminator='\n',float_format='%.9f')
 
@@ -44,13 +44,13 @@ def paired(maps,frames,out):
     x,y=frames['crop'],frames['swap']
     keep=np.isin(a,x.index)&np.isin(b,y.index)
     a,b=a[keep],b[keep]
-    if len(a)!=1213 or len(set(a))!=len(a) or len(set(b))!=len(b):raise ValueError("Pair count")
+    if len(a)!=pd.read_json(R/"swap/agreement.json",typ="series").both_retained or len(set(a))!=len(a) or len(set(b))!=len(b):raise ValueError("Pair count")
     ab=dict(zip(a,b))
     left,right=x.loc[a],y.loc[b]
     shift=np.linalg.norm(left[['centroid_x','centroid_y']].to_numpy()-right[['centroid_x','centroid_y']].to_numpy(),axis=1)*.28
     z=pd.DataFrame(dict(cellsam=a,cpsam=b,delta_um=shift,same_call=left.phenotype.to_numpy()==right.phenotype.to_numpy(),
         area_ratio=right.area.to_numpy()/left.area.to_numpy(),flag_left=left.multi.to_numpy(),flag_right=right.multi.to_numpy()))
-    if z.same_call.sum()!=1149:raise ValueError("Assignment comparison")
+    if z.same_call.sum()!=pd.read_json(R/"swap/agreement.json",typ="series").same:raise ValueError("Assignment comparison")
     for tag,l,r in [('paired',left,right),('all',x,y)]:
         nn1=dict(zip(l.index,l.index.to_numpy()[neighbors(l)]))
         nn2=dict(zip(r.index,r.index.to_numpy()[neighbors(r)]))
@@ -95,7 +95,7 @@ def tissue_models(out,geometry):
 
 def cells(out):
     frames={};maps={};geo=[];groups=[];markers=[];rna=[];profile=[];strata=[];sens=[]
-    source=pd.read_csv(E/'source_channels.csv').name.tolist()
+    source=pd.read_csv(E/'source_channels.csv').name.replace({' #945;SMA - TRITC':'αSMA - TRITC'}).tolist()
     for run in RUNS:
         with np.load(R/f'tonsil/{run}.npz') as a:
             m=a['mask'];ids=a['ids'];lab=a['labels']

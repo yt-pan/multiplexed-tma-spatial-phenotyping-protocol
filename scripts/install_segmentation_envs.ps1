@@ -50,7 +50,7 @@ foreach ($method in $Methods) {
         "cellsam" {
             $python = New-Python310Environment "cellsam"
             Invoke-CheckedCommand $python -m pip install --upgrade pip
-            Invoke-CheckedCommand $python -m pip install -r (Join-Path $ProtocolRoot 'docs/requirements-cellsam-python310.txt')
+            Invoke-CheckedCommand $python -m pip install --no-deps -r (Join-Path $ProtocolRoot 'docs/requirements-cellsam-python310.txt')
             Invoke-CheckedCommand $python -m pip install --no-deps --index-url https://download.pytorch.org/whl/cu128 torch==2.7.0+cu128 torchvision==0.22.0+cu128
             Invoke-CheckedCommand $python -m pip install --no-deps https://github.com/facebookresearch/segment-anything/archive/dca509fe793f601edb92606367a655c15ac00fdf.zip "git+https://github.com/vanvalenlab/cellSAM.git@362a8e521bcd7313d5cb280bcd4cfc12977c1e9f"
             Write-Host "Installed CellSAM v1.2 source. Provide cellsam_general.pt or cellsam_extra.pt separately and verify the registry hash."

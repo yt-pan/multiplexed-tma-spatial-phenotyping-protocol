@@ -12,7 +12,7 @@ inference is planned. Use a new directory for each analysis. Keep the protocol
 checkout and the generated results in separate directories.
 
 ```bash
-git clone --branch 1.0.0-rc.8 \
+git clone --branch release/1.0.0-rc.8 \
   https://github.com/yt-pan/multiplexed-tma-spatial-phenotyping-protocol.git
 cd multiplexed-tma-spatial-phenotyping-protocol
 sha256sum -c SHA256SUMS.txt
@@ -21,7 +21,7 @@ sha256sum -c SHA256SUMS.txt
 Expected checksum output
 
 ```text
-SHA256SUMS.txt: OK
+README.md: OK
 ```
 
 Choose a user-owned environment directory. The example uses a conventional
@@ -60,32 +60,33 @@ CellSAM and Cellpose-SAM use separate environments because their model APIs
 and PyTorch builds differ.
 
 ```bash
-mamba create -y -p "$COMET_TMA_ENV_ROOT/cellsam" python=3.10 pip
-mamba run -p "$COMET_TMA_ENV_ROOT/cellsam" python -m pip install \
-  -r docs/requirements-cellsam-python310.txt
-mamba run -p "$COMET_TMA_ENV_ROOT/cellsam" python -m pip install --no-deps \
-  --index-url https://download.pytorch.org/whl/cu128 \
-  torch==2.7.0+cu128 torchvision==0.22.0+cu128
+bash scripts/install_segmentation_envs.sh --manager mamba --env-root "$COMET_TMA_ENV_ROOT" --methods cellsam,cellpose-sam
 export CELLSAM_PYTHON_BIN="$COMET_TMA_ENV_ROOT/cellsam/bin/python"
-
-mamba create -y -p "$COMET_TMA_ENV_ROOT/cellpose-sam" python=3.10 pip
-mamba run -p "$COMET_TMA_ENV_ROOT/cellpose-sam" python -m pip install --no-deps \
-  -r docs/requirements-cellpose-python310.txt
-mamba run -p "$COMET_TMA_ENV_ROOT/cellpose-sam" python -m pip install --no-deps \
-  --index-url https://download.pytorch.org/whl/cu126 \
-  torch==2.7.0+cu126 torchvision==0.22.0+cu126
-export CELLPOSE_SAM_PYTHON_BIN="$COMET_TMA_ENV_ROOT/cellpose-sam/bin/python"
+export CELLPOSE_SAM_PYTHON_BIN="$COMET_TMA_ENV_ROOT/cellpose/bin/python"
+export SAM="$CELLSAM_PYTHON_BIN"
+export CP="$CELLPOSE_SAM_PYTHON_BIN"
+export R_SCRIPT_BIN="$COMET_TMA_ENV_ROOT/celesta/bin/Rscript"
 ```
 
-The CellSAM environment installs the pinned upstream source and its `kornia`
-runtime. CellSAM v1.2 weights remain external. Use `cellsam_general.pt` by
-default, or pass `cellsam_extra.pt` with `--model`. The default Core03 path is
-`~/.deepcell/models/cellsam_v1.2/cellsam_general.pt`. The registry records the
-SHA-256 value for each accepted checkpoint.
+### CellSAM v1.2 weights
 
-Download the model weights from the upstream projects and retain their
-SHA-256 values in the run provenance. The release does not redistribute third-
-party checkpoints.
+Sign in to [CellSAM on Hugging Face](https://huggingface.co/vanvalenlab/cellsam)
+and review the non-commercial licence before downloading
+`cellsam-models_v1.2.tar.gz`. For the published comparisons, use the general
+checkpoint. Run these commands from the protocol directory with the archive
+in your Downloads folder.
+
+```bash
+mkdir -p "$HOME/.deepcell/models"
+tar -xzf "$HOME/Downloads/cellsam-models_v1.2.tar.gz" -C "$HOME/.deepcell/models" cellsam_v1.2/cellsam_general.pt
+echo "e3e3b5ab41cd35fa80d7442fa83f0c092ddffabe2468c016590b9dfc1b5ddd3e  $HOME/.deepcell/models/cellsam_v1.2/cellsam_general.pt" | sha256sum -c -
+```
+
+The expected output ends in `cellsam_general.pt: OK`. If you store the file
+elsewhere, use `--checkpoint` in Steps 3 and 4 or `--model` in
+`examples/core03/replay.py`. The ImmuNet commands use the default path
+above. The registry also accepts `cellsam_extra.pt` for separate experiments.
+All reported CellSAM results use `cellsam_general.pt`.
 
 ## CELESTA environment
 
@@ -128,7 +129,7 @@ package-managed environment.
 
 The method versions, source revisions, checkpoint names and hashes are listed
 in `docs/segmentation_methods.json`. The complete installation matrix is in
-the [selective installation guide](https://github.com/yt-pan/multiplexed-tma-spatial-phenotyping-protocol/blob/1.0.0-rc.8/docs/SEGMENTATION_INSTALL.md).
+the [selective installation guide](https://github.com/yt-pan/multiplexed-tma-spatial-phenotyping-protocol/blob/release/1.0.0-rc.8/docs/SEGMENTATION_INSTALL.md).
 
 ## Verify the installation
 
@@ -137,5 +138,5 @@ the [selective installation guide](https://github.com/yt-pan/multiplexed-tma-spa
 "$IM" tests/segmentation_regression.py
 ```
 
-Expected summary shapes are `Ran 22 tests ... OK` and `Ran 6 tests ... OK`.
+Expected summary shapes are `Ran 23 tests ... OK` and `Ran 8 tests ... OK`.
 The exact timing and test ordering can vary with the host system.

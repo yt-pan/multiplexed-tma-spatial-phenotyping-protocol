@@ -1,6 +1,7 @@
 """Fetch or verify Brown et al. images and masks and export channel pairs."""
 import argparse,json,hashlib,urllib.parse,subprocess
 from pathlib import Path
+from digest_stream import digest_stream
 import numpy as np
 import tifffile as tif
 
@@ -13,7 +14,7 @@ def fetch(root,platform):
             url="https://zenodo.org/records/21892721/files/"+urllib.parse.quote(p.name)+"?download=1"
             subprocess.run(["curl","-fLsS","--retry","3",url,"-o",str(p)+".part"],check=True)
             Path(str(p)+".part").replace(p)
-        if p.stat().st_size!=r["size"] or "md5:"+hashlib.file_digest(p.open("rb"),"md5").hexdigest()!=r["checksum"]:
+        if p.stat().st_size!=r["size"] or "md5:"+digest_stream(p.open("rb"),"md5").hexdigest()!=r["checksum"]:
             raise ValueError(f"Remove the incomplete file and retry: {p}")
 
 def comet(src,dst):

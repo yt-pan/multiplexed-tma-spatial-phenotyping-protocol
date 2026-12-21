@@ -41,7 +41,7 @@ def fit(job,title,frame,signature,mode):
         data.to_csv(job/'input.csv')
         env=dict(os.environ,R_PROFILE_USER=str(ROOT/'examples/core03/seed.R'),OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
         with (job/'fit.log').open('w') as log:
-            r=subprocess.run(['Rscript',ROOT/'scripts/step10_celesta/run_celesta.R','--input_table',job/'input.csv',
+            r=subprocess.run([os.environ.get('R_SCRIPT_BIN','Rscript'),ROOT/'scripts/step10_celesta/run_celesta.R','--input_table',job/'input.csv',
                  '--signature_matrix',signature.resolve(),'--output_dir',job,'--project_title',title,
                  '--max_iteration','10','--cell_change_threshold','0.01','--seed','17'],cwd=job,stdout=log,stderr=subprocess.STDOUT,env=env)
         if r.returncode:

@@ -80,9 +80,9 @@ def predict(method: str, nuclear: np.ndarray, support: np.ndarray, args, instans
     if method == "cellsam":
         from types import SimpleNamespace
         import torch
-        # CellSAM v1.2 is a trusted research checkpoint that may be loaded by
-        # PyTorch 2.6 changed torch.load's default. Keep the compatibility
-        # setting local to this worker process.
+        # Only permit the published v1.2 files before enabling PyTorch compatibility.
+        from segmentation_methods import verified_cellsam
+        args.checkpoint = str(verified_cellsam(args.checkpoint))
         original_torch_load = torch.load
         def trusted_torch_load(*load_args, **load_kwargs):
             load_kwargs.setdefault("weights_only", False)
@@ -100,10 +100,8 @@ def predict(method: str, nuclear: np.ndarray, support: np.ndarray, args, instans
             loaded = load_cellsam_input(args.input, options)
             model_input = loaded["img"]
         else:
-            # CellSAM's pipeline normalizer indexes three channels. For a two-channel
-            # COMET pair the support channel is retained in both non-nuclear slots.
-            loaded = np.stack([nuclear, support, support], axis=-1)
-            model_input = loaded
+            # Match the tissue-aware loader and the public transfer benchmark.
+            model_input = np.stack([np.zeros_like(nuclear), nuclear, support], axis=-1)
         result, _tiles = checked_predict(cellsam_pipeline, model_input, chunks=args.chunks, model_path=model_path,
                                          bbox_threshold=args.bbox_threshold, low_contrast_enhancement=False,
                                          swap_channels=False, use_wsi=True, gauge_cell_size=False,

@@ -1,5 +1,3 @@
-# Supplementary segmentation results
+# CellSAM v1.2 support channels
 
-`segmentation_marker_variants_scores.csv` preserves the earlier CellSAM
-marker-variant runs. The primary public comparison uses CD45 for every method
-and is reported in `../scores.csv`.
+The supplementary table varies the support channel on three COMET breast fields while keeping the nuclear plane and model fixed. The row with zero support uses an empty third plane. These are sensitivity checks. See the separate seven-method comparison under `../validation_primary/comet_breast/` for the mean over fields using CD45.

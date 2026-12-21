@@ -10,6 +10,8 @@ For a transfer check without using any evaluation labels, divide each per-object
 
 ## ImmuNet validation points
 
+The five-marker CELESTA analysis and the use of CellSAM v1.2 are updates to the initial design. The current signature and model were used for all reported tiles. The updated comparison is exploratory.
+
 Use the entire published validation split. Use training metadata to audit tile and slide overlap only. Archive all exclusions. Read tile channels according to the source order and check that the requested panel is present. Do not feed point labels or locations to segmentation or fitting. These are existing tissue tiles. Skip array extraction, tissue masking, area trimming and background subtraction. Report per-tile object counts and any fit failures. The purpose is to test recognition at sparse human annotations, not the performance of the authors' network or reconstruction of the lung B1 signature.
 
 Segment the unresized tile using DAPI and the pixelwise maximum of CD3 and CD20, scaling each input separately by the 99th percentile of positive pixels before combining. Zero first plane, nuclear second, support third. Use CellSAM and Cellpose-SAM with the benchmark settings, without tuning. Extract top-half means for all five panel markers, CD3, FOXP3, CD20, CD45RO and CD8, over each nonzero instance. Run CELESTA per tile with the complete five-marker signature matrix, using raw and percentile-scaled units. For the reported endpoint, collapse the four T-cell subtypes to T and retain B as B. Keep nonassignment. Failures yield no named calls and stay in the denominator. Include an independent segmentation-free signal check if useful.

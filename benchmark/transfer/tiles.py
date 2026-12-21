@@ -62,8 +62,8 @@ def prepare(source,dest,stream):
             panel=panel_for(k[0])
             ch='CD20' if panel=='lymphocyte' else 'CD56'
             dap=img[0].astype('float32')
-            markers={name: img[index].astype('float32') for name,index in MARKER_INDICES.items()}
-            other=markers['CD20'] if panel=='lymphocyte' else img[3].astype('float32')
+            markers={(ch if index==3 else name): img[index].astype('float32') for name,index in MARKER_INDICES.items()}
+            other=markers[ch]
             if not np.isfinite(img).all():raise ValueError(f.name)
             if not all(0<=a['x']<1332 and 0<=a['y']<996 for a in val[k]):raise ValueError(k)
             write(dest/'signals'/(tile+'.npz'),DAPI=dap,**markers)

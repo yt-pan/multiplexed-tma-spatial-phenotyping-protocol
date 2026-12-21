@@ -57,6 +57,9 @@ suppressPackageStartupMessages({
 })
 
 prior_marker_info <- read.csv(signature_matrix, header = TRUE, stringsAsFactors = FALSE, check.names = FALSE)
+if (any(rowSums(!is.na(prior_marker_info[, -(1:2), drop = FALSE])) == 0)) {
+  stop("Each signature must specify at least one marker. CELESTA assigns Unknown automatically.")
+}
 imaging_data <- read.csv(input_table, row.names = 1, header = TRUE, stringsAsFactors = FALSE, check.names = FALSE)
 
 # R set.seed alone does not control Rmixmod's C++ initialisation.

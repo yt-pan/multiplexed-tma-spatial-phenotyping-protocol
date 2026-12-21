@@ -1,6 +1,8 @@
 # COMET TMA 1.0.0-rc.8
 
-This tag publishes the audited COMET-TMA-1.0.0-rc.8 protocol source and its reproducibility evidence.
+The `release/1.0.0-rc.8` branch provides the audited COMET-TMA-1.0.0-rc.8 protocol source and its reproducibility evidence.
+
+The CellSAM analyses use v1.2 with the general checkpoint. The ImmuNet analysis fits CELESTA with CD3, FOXP3, CD20, CD45RO and CD8 before grouping T-cell subtypes for scoring.
 
 This candidate includes the selective segmentation installer fixes and fresh environment checks for Cellpose, StarDist, MEDIAR, InstanSeg and the evaluator.
 

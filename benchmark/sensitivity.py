@@ -70,8 +70,16 @@ if __name__=="__main__":
     rows=[]
     for name in ["top_50_mean","mean","median","unfiltered"]:
         t=pd.read_csv(out/("measure/singlecell_"+("top_50_mean" if name=="unfiltered" else name)+".csv")).set_index(ID).loc[ids]
-        pred=full.loc[ids] if name=="unfiltered" else phenotype(t.reset_index(),name).loc[ids]
-        rows.append(dict(aggregation=name,n=len(ids),changed=int((y!=pred).sum()),unknown=int((pred=="Unknown").sum()),
+        try:
+            pred=full.loc[ids] if name=="unfiltered" else phenotype(t.reset_index(),name).loc[ids]
+        except subprocess.CalledProcessError:
+            tail=(out/"run.log").read_text()[-1800:]
+            if "No fitted mixture with the five fixed initializations" not in tail:
+                raise
+            rows.append(dict(aggregation=name,n=len(ids),status="mixture failed",changed=np.nan,unknown=np.nan))
+            (out/(name+"_matrix.csv")).write_text("status\nmixture failed\n")
+            continue
+        rows.append(dict(aggregation=name,n=len(ids),status="ok",changed=int((y!=pred).sum()),unknown=int((pred=="Unknown").sum()),
             **{m:spearmanr(t[m],kept[m]).statistic for m in markers}))
         pd.crosstab(y.rename("reference"),pred.rename("alternative")).to_csv(out/(name+"_matrix.csv"))
     pd.DataFrame(rows).to_csv(out/"sensitivity.csv",index=False)

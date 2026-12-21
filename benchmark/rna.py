@@ -1,10 +1,11 @@
 """Orthogonal RNA readout on UnumLocalia's default Xenium boundaries."""
 from pathlib import Path
+from digest_stream import digest_stream
 import argparse,sys,os,subprocess,zipfile,hashlib
 import pandas as pd
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
-SIGNATURE=ROOT/"examples/core03/signature.csv"
+SIGNATURE=ROOT/"benchmark/shared_three_marker_signature.csv"
 PROTEINS=list(pd.read_csv(SIGNATURE).columns[2:])
 MODULES={"B_RNA":["MS4A1","CD79A"],"T_myeloid_RNA":["CD3E","CD8A","CD68"],"Epithelial_RNA":["EPCAM","CDH1"]}
 
@@ -16,7 +17,7 @@ def main():
     p.add_argument("--sensitivity",action="store_true",help="Exclude objects zero in all three proteins")
     args=p.parse_args()
     with args.zip.open("rb") as f:
-        if hashlib.file_digest(f,"md5").hexdigest()!="5d17e9daa5ee1490bfa4360e13a86929":
+        if digest_stream(f,"md5").hexdigest()!="5d17e9daa5ee1490bfa4360e13a86929":
             raise ValueError("Unexpected archive")
     os.environ.update(R_PROFILE_USER=str(ROOT/"examples/core03/seed.R"),MPLBACKEND="Agg",OMP_NUM_THREADS="1")
     dest=args.output.resolve()

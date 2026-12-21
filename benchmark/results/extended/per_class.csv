@@ -1,16 +1,31 @@
 run,baseline,n,ever_changed,changed_at_least_ten,mean_fraction
-full,CD20+ B cells,12431,6785,189,0.151576703
-full,Other CD45+ leukocytes,6543,3287,2459,0.289737124
-full,E-cadherin+ epithelium,1440,356,356,0.213159722
-full,Unknown,5963,784,389,0.065554251
-full,All,26377,11212,3393,0.169763430
-crop,CD20+ B cells,661,431,392,0.397049924
-crop,Other CD45+ leukocytes,775,278,7,0.074967742
-crop,E-cadherin+ epithelium,21,2,2,0.095238095
-crop,Unknown,183,13,11,0.050273224
-crop,All,1640,724,412,0.202286585
-swap,CD20+ B cells,477,330,321,0.462997904
-swap,Other CD45+ leukocytes,662,237,8,0.063293051
-swap,E-cadherin+ epithelium,18,1,1,0.050000000
-swap,Unknown,126,5,3,0.021825397
-swap,All,1283,573,333,0.207638348
+full,CD20+ B cells,12196,7112,119,0.107641850
+full,CK8+ E-cadherin+ epithelial cells,781,386,382,0.399359795
+full,CD1c+ CD206+ myeloid-like cells,257,256,256,0.776070039
+full,CD66+ myeloid-like cells,1413,1360,1356,0.748867657
+full,Podoplanin+ stromal-like cells,1949,1878,1874,0.750949205
+full,αSMA+ stromal-like cells,1753,1292,1283,0.583200228
+full,Other CD45+ leukocytes,2813,1962,1931,0.557216495
+full,Other non-leukocyte cells,1480,1145,1145,0.725608108
+full,Unknown,4417,3991,386,0.221779488
+full,All,27059,19382,8732,0.332207399
+crop,CD20+ B cells,630,446,54,0.243174603
+crop,CK8+ E-cadherin+ epithelial cells,1,1,1,0.650000000
+crop,CD1c+ CD206+ myeloid-like cells,4,4,4,0.750000000
+crop,CD66+ myeloid-like cells,234,196,189,0.564102564
+crop,Podoplanin+ stromal-like cells,52,45,45,0.676923077
+crop,αSMA+ stromal-like cells,52,38,38,0.586538462
+crop,Other CD45+ leukocytes,398,267,211,0.413442211
+crop,Other non-leukocyte cells,39,30,30,0.751282051
+crop,Unknown,165,100,18,0.149393939
+crop,All,1575,1127,590,0.363841270
+swap,CD20+ B cells,440,320,227,0.395454545
+swap,CK8+ E-cadherin+ epithelial cells,0,0,0,
+swap,CD1c+ CD206+ myeloid-like cells,3,3,3,0.833333333
+swap,CD66+ myeloid-like cells,87,67,67,0.632183908
+swap,Podoplanin+ stromal-like cells,17,14,14,0.682352941
+swap,αSMA+ stromal-like cells,76,43,43,0.482894737
+swap,Other CD45+ leukocytes,477,257,130,0.257127883
+swap,Other non-leukocyte cells,31,20,20,0.637096774
+swap,Unknown,154,92,24,0.175324675
+swap,All,1285,816,528,0.349571984

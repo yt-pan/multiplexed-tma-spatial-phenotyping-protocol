@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export PYTHONNOUSERSITE=1
 
 usage() {
     cat <<'EOF'
@@ -143,7 +144,7 @@ for method in "${SELECTED[@]}"; do
         cellsam)
             python="$(new_environment cellsam)"
             "$python" -m pip install --upgrade pip
-            "$python" -m pip install -r "$PROTOCOL_ROOT/docs/requirements-cellsam-python310.txt"
+            "$python" -m pip install --no-deps -r "$PROTOCOL_ROOT/docs/requirements-cellsam-python310.txt"
             "$python" -m pip install --no-deps --index-url https://download.pytorch.org/whl/cu128 torch==2.7.0+cu128 torchvision==0.22.0+cu128
             install_torch_runtime "$python" 128
             write_cuda_activation_hook "$ENV_ROOT/cellsam"

@@ -1,6 +1,9 @@
 """Read Pan-M Gold directly from the source archive. Supply gold.zip and a fresh output directory."""
 import sys,io,zipfile,hashlib
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from digest_stream import digest_stream
 import numpy as np,pandas as pd,tifffile as tif
 from measure import ROOT,Labels,fit,discrimination,save
 
@@ -11,13 +14,13 @@ if __name__=='__main__':
     archive=Path(sys.argv[1])
     out=Path(sys.argv[2]);out.mkdir(parents=True)
     with archive.open('rb') as stream:
-        assert hashlib.file_digest(stream,'sha256').hexdigest()=='cabad1337f2ff78b7ffc7cf1d841c5928f1176727faaa6cf520e0f0bea5df387'
+        assert digest_stream(stream,'sha256').hexdigest()=='cabad1337f2ff78b7ffc7cf1d841c5928f1176727faaa6cf520e0f0bea5df387'
     z=zipfile.ZipFile(archive)
     assert z.testzip() is None
     tab=pd.read_csv(z.open('gold_standard_labelled/gold_standard_groundtruth.csv'))
     assert len(tab)==1118874 and not tab.isna().any().any()
     inv=[];scores=[];fits=[];conf=[]
-    sig=ROOT/'examples/core03/signature.csv'
+    sig=ROOT/'benchmark/shared_three_marker_signature.csv'
     fields=list(pd.read_csv(sig).columns[2:])
     key=['CD45','CD20','ECAD']
     labels=list(pd.read_csv(sig).Cell_type)

@@ -105,14 +105,14 @@ def immune():
     fig.subplots_adjust(left=.093,right=.971,top=.842,bottom=.244,wspace=.335)
     a,b=axes
     axis(a,'A','T/B macro F1')
-    axis(b,'B','Calls at reference points')
+    axis(b,'B','CellSAM at reference points')
     keys=['raw','p99','otsu']
     x=np.arange(3)
     for m,name,col,off,glyph in [('cellsam','CellSAM',teal,-.10,'o'),('cpsam','Cellpose-SAM',blue,.10,'s')]:
         yy=main.loc[m].loc[keys].macro_F1.values
         c=ci.loc[m].loc[keys]
         a.errorbar(x+off,yy,yerr=[yy-c.lo.values,c.hi.values-yy],color=col,lw=1.25,capsize=2.8,fmt=glyph,ms=4.3,label=name)
-    a.set(ylim=(.5,.90),yticks=np.arange(.5,.91,.10),ylabel='Macro F1')
+    a.set(ylim=(0,1),yticks=np.arange(0,1.01,.2),ylabel='Macro F1')
     for k,name,col,off in [('correct_fraction','Correct T or B',teal,-.175),('negative_call_fraction','T/B at negative',orange,.175)]:
         y=main.loc['cellsam'].loc[keys][k].values*100
         b.bar(x+off,y,.32,color=col,label=name)
@@ -139,7 +139,7 @@ def sensitivity():
     fig.subplots_adjust(left=.192,right=.985,top=.795,bottom=.15,wspace=.135)
     for ax,z,l,title,labels in zip(aa,[tissue.values,np.array(rows)],'AB',['Source tissue','Matching rule'],[['Tonsil','Bladder','Melanoma','Lung'],['5 px','7 px','10 px','Unique','Nearest']]):
         cmap=LinearSegmentedColormap.from_list('F1',['#F3F6F6','#9ACDCA','#007772','#133E52'])
-        ax.imshow(z,aspect='auto',cmap=cmap,vmin=.50,vmax=.93)
+        ax.imshow(z,aspect='auto',cmap=cmap,vmin=0,vmax=1)
         for (r,c),v in np.ndenumerate(z):
             ax.text(c,r,f'{v:.3f}',ha='center',va='center',fontsize=7.4,color='white' if v>.728 else ink)
         ax.set(xticks=np.arange(len(labels)),xticklabels=labels,yticks=np.arange(6))

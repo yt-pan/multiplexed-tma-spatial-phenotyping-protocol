@@ -1,5 +1,5 @@
 method,status,cell_count,mask_pair_status
-cellsam,ok,1680,missing
+cellsam,ok,1624,missing
 cellpose_sam,ok,1296,missing
 cellpose,ok,11,missing
 stardist,ok,1251,missing

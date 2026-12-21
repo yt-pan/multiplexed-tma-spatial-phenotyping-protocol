@@ -354,6 +354,9 @@ def main() -> None:
                 "checkpoint": "user-provided",
                 "provides_nucleus_mask": method in precomputed_nucleus,
             }
+    if "cellsam" in methods and "cellsam" not in external_names:
+        if "cellsam" not in method_checkpoints and not args.checkpoint:
+            args.checkpoint = str(Path.home()/".deepcell/models/cellsam_v1.2/cellsam_general.pt")
     if args.mode == "final" and len(methods) != 1:
         raise ValueError("Final mode requires exactly one --final-method")
     source_files = discover(args.input_dir, args.file_pattern)
@@ -366,6 +369,16 @@ def main() -> None:
     rows, metric_rows = [], []
     reuse_root = args.reuse_from.resolve() if args.reuse_from else None
     reuse_manifest = load_existing_manifest(reuse_root / "segmentation_manifest.csv") if reuse_root else {}
+    if reuse_root and "cellsam" in methods and "cellsam" not in external_names:
+        provenance = json.loads((reuse_root/"segmentation_provenance.json").read_text(encoding="utf-8"))
+        previous_hash = (provenance.get("method_checkpoint_sha256", {}).get("cellsam")
+                         or provenance.get("checkpoint_sha256"))
+        requested = method_checkpoints.get("cellsam") or args.checkpoint
+        digest = file_sha256_or_none(requested)
+        if digest not in registry["cellsam"]["checkpoint_options"].values() or previous_hash != digest:
+            raise ValueError("CellSAM checkpoint mismatch. Use matching weights or rerun Step 3.")
+        if provenance.get("channel_selection") != dict(nuclear_index=args.nuclear_index, support_index=args.support_index):
+            raise ValueError("CellSAM channel selection changed. Rerun Step 3.")
     for method in methods:
         for source in selected:
             rel = str(source.relative_to(args.input_dir))
@@ -377,6 +390,8 @@ def main() -> None:
             if args.mode == "final" and reuse_root:
                 old = reuse_manifest.get((method, rel))
                 if old and old.get("source_sha256") == source_hash and old.get("status") == "ok" and Path(old.get("mask_path", "")).exists():
+                    if old.get("mask_sha256") != sha256(Path(old["mask_path"])):
+                        raise ValueError("Step 3 mask checksum mismatch: " + rel)
                     copy_mask(Path(old["mask_path"]), output_path)
                     old_nucleus = Path(old.get("nucleus_mask_path", ""))
                     if old_nucleus.is_file():

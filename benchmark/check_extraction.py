@@ -1,6 +1,7 @@
 """Exercise the real Step 1 reader on the Core03 source and verify the bundled crop."""
 import argparse, hashlib, json, subprocess, sys
 from pathlib import Path
+from digest_stream import digest_stream
 import xml.etree.ElementTree as ET
 import numpy as np
 import tifffile
@@ -21,7 +22,7 @@ if __name__=="__main__":
     cli.add_argument("output",type=Path)
     args=cli.parse_args()
     with args.source.open("rb") as f:
-        if hashlib.file_digest(f,"sha256").hexdigest()!=json.loads((EX/"download.json").read_text())["sha256"]:
+        if digest_stream(f,"sha256").hexdigest()!=json.loads((EX/"download.json").read_text())["sha256"]:
             raise ValueError("Use the original Core03 OME-TIFF")
     if args.output.exists():raise FileExistsError("Choose a new output directory")
     subprocess.run([sys.executable,ROOT/"scripts/step01_dearray/scripts/dearray_pyometiff_v2.py",

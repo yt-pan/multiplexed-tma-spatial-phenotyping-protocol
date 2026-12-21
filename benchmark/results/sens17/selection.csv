@@ -1,5 +1,10 @@
 preQC,False,True
-CD20+ B cells,657,15
-E-cadherin+ epithelium,20,1
-Other CD45+ leukocytes,780,17
-Unknown,183,8
+CD1c+ CD206+ myeloid-like cells,4,0
+CD20+ B cells,624,12
+CD66+ myeloid-like cells,226,8
+CK8+ E-cadherin+ epithelial cells,1,0
+Other CD45+ leukocytes,407,16
+Other non-leukocyte cells,38,2
+Podoplanin+ stromal-like cells,53,2
+Unknown,164,8
+αSMA+ stromal-like cells,58,1

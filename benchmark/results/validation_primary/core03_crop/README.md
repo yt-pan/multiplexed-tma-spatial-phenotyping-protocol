@@ -1,10 +1,5 @@
 # Core03 validation results
 
-The current Core03 workflow result is in `fullmarker_watershed/`. It starts
-from the bundled raw crop, measures all 15 protein channels and records the
-complete Step 2, Step 4, Step 5 and Steps 7–11 chain.
+Core03 is the bundled crop used for the complete no-ground-truth demonstration. The current CellSAM result was generated with CellSAM v1.2 and the recorded `cellsam_general.pt` checkpoint. The crop has no independent cell-level annotation, so the benchmark reports the CellSegmentationEvaluator summary together with the cell count and mask provenance.
 
-The files at this directory level are retained historical benchmark records
-from the earlier CellSAM/reference-mask audit. They are kept for comparison
-with the bundled `examples/core03/reference/` files and must not be used as the
-current full-marker tutorial summary.
+The compact `fullmarker_cellsam_v12/` record contains the complete CellSAM v1.2 run through tissue segmentation, cell segmentation, feature extraction, full-marker CELESTA assignment and export. `fullmarker_watershed/` contains the checkpoint-free seeded-watershed route.

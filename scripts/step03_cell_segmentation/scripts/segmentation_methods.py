@@ -203,3 +203,13 @@ def command_backend(command: str, input_path: Path, output_path: Path, method: s
     if not output_path.exists():
         raise RuntimeError(f"{method} command completed without creating {output_path}")
 
+
+
+def verified_cellsam(checkpoint=None):
+    """Return a checked v1.2 file for the built-in CellSAM backend."""
+    path = Path(checkpoint or "~/.deepcell/models/cellsam_v1.2/cellsam_general.pt").expanduser()
+    if not path.is_file():
+        raise FileNotFoundError(f"Supply the CellSAM v1.2 checkpoint at {path} or use --checkpoint")
+    if sha256(path) not in load_registry()["methods"]["cellsam"]["checkpoint_options"].values():
+        raise ValueError("Unrecognized CellSAM v1.2 checkpoint. Check docs/segmentation_methods.json")
+    return path

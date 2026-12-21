@@ -1,6 +1,9 @@
 """Scale sensitivity only, using five individually hashed, complete DAPI members."""
 import csv,hashlib,sys,io,tarfile,subprocess,os
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from digest_stream import digest_stream
 import numpy as np,pandas as pd,tifffile as tif
 from acquire import FILES
 from tissue import ROOT
@@ -9,7 +12,7 @@ def planes(folder):
     _,name,nb,expected=FILES['qual']
     path=folder/name
     with path.open('rb') as f:
-        if path.stat().st_size!=nb or hashlib.file_digest(f,'md5').hexdigest()!=expected:raise ValueError(path)
+        if path.stat().st_size!=nb or digest_stream(f,'md5').hexdigest()!=expected:raise ValueError(path)
     with PIN.open() as f:rows={r['name']:r for r in csv.DictReader(f)}
     want={f'images/COMET0{i}_DAPI.tif' for i in range(2,7)}
     with tarfile.open(path,mode='r|gz',bufsize=2**20) as t:

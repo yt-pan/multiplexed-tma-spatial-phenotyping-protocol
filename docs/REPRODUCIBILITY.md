@@ -2,23 +2,18 @@
 
 ## Scope
 
-The release-level analyses use public COMET images and public reference tables. The small example and full Core03 are nested regions of the same tonsil. The lung slide provides a distinct whole-slide test. The annotated breast and melanoma fields evaluate instance segmentation only. The colorectal CODEX and paired protein/RNA data evaluate assignment on existing measurements. No external user, unseen laboratory, clinical endpoint or prospective deployment was tested.
+The release-level analyses use public COMET images and public reference tables. The small example and full Core03 are nested regions of the same tonsil. B1 is an optional whole-slide example requiring a separate download. The annotated breast and melanoma fields evaluate instance segmentation only. The colorectal CODEX and paired protein/RNA data evaluate assignment on existing measurements. No external user, unseen laboratory, clinical endpoint or prospective deployment was tested.
 
 ## Controls and checkpoints
 
 | Test | Passing condition |
 |---|---|
 | Fresh crop | Exact tissue and instance label arrays, equal input and output tables within specified tolerances |
-| Full tonsil | 14,009,919 tissue pixels, maximum ID 79,460, uint32 merge, 243 small objects removed |
-| Lung B1 | 21 original channels, 22 after Step 2 and 25 after Step 5, maximum ID 10,285, 69 small and 4 large objects removed |
 | ID continuity | Every original intensity and instance pixel preserved in the merge. Areas and positive IDs matched to features. Exactly one assignment per retained ID |
-| No-proposal tiles | Full tonsil 27/144, B1 10/72. Inspect signal counts. Unexpected exceptions must halt inference |
-| Annotated fields | 15 CellSAM and 6 Cellpose-SAM predictions with identical TIFFs after independent Python environment rebuilds |
-| R reconstruction | Exact assignment files for all three example tables with the restored package library |
 | CODEX | All 140 region-level assignment files agreed between two fresh installations from R-sources.csv. Only mapped records count in the bootstrap |
-| Mixture sensitivity | 23 successful fits and two exhausted initializations on Core04. Failure is recorded explicitly |
+| Mixture sensitivity | All five crop fits succeeded. The separate provider-mask series had 18 successful fits and two exhausted initializations on Core04. Failure is recorded explicitly |
 
-Two builds with the same recorded R package versions can differ in compiled dependencies. Re-run the package checks and retain the exact environment specification with any regenerated assignment tables. The article uses the archived tables and the package versions recorded in `docs/R-packages.csv`.
+Two builds with the same recorded R package versions can differ in compiled dependencies. Re-run the package checks and retain the exact environment specification with any regenerated assignment tables. The tested R package versions are recorded in `docs/R-packages.csv`.
 
 Each summary in examples/core03/reference contains per-stage seconds and sampled process-tree RSS in MiB. Memory is sampled every 0.2 s, can include shared pages more than once and excludes GPU allocation. Input fetching, preparation of an isolated core and final readback are excluded. Concurrent processes affect timing. GPU allocation in benchmark runtime files covers the active PyTorch process. Output sizes vary with metadata and compression.
 
@@ -38,17 +33,17 @@ Use registered CYX, one time and z plane, uint16 intensity images with distinct 
 
 The 22 regression tests cover marker scaling, sparse point matching, tied signal rankings, file accounting, coordinate errors, high IDs, clipped subtraction, empty and ambiguous matches, sector summaries, area limits, input axes, no-proposal tiles versus exceptions, mixed cores and export joins. One group independently checks sparse instance matching against a Hungarian assignment on 100 random pairs. Use the [offline audit](../benchmark/README.md) for public-field results.
 
-## rc.3 scope
+## Core03 results
 
-The current Core03 full-marker run starts from the bundled raw crop and executes Step 2, Step 4, Step 5 and Steps 7–11 in sequence. It measures all 15 protein channels and uses the included seeded-watershed baseline for the selected cell mask. The separate historical reference tables remain as audit records. The B1 validation and the external transfer checks are retained separately. See [additional analyses](../benchmark/EXTENDED.md).
+The current Core03 full-marker run starts from the bundled raw crop and executes Step 2, Step 4, Step 5 and Steps 7–11 in sequence. It measures all 15 protein channels and uses the included seeded-watershed baseline for the selected cell mask. The CellSAM v1.2 reference crop contains 1,624 instances and 1,575 retained cells. The archive also contains the external transfer checks. See [additional analyses](../benchmark/EXTENDED.md).
 
 
-## rc.4 scope
+## External comparisons
 
 The new Step 9 option is opt-in. The default preserves raw values. Core03 now has a full-marker signature with all 15 protein measurements. The full-marker result is retained under `benchmark/results/validation_primary/core03_crop/fullmarker_watershed/`. See the [transfer checks](../benchmark/transfer/README.md) for the independent external measurements. The three additional comparisons use different endpoints.
 
 * Whole-cell labels in ten additional tonsil crops test instance agreement, including frame-touching cells.
-* A fixed-mask marker evaluation covers all 15 Pan-M fields. Only the separate ImmuNet comparison uses T and B points as references. It includes all 98 CD20 tiles. Ten CD56 tiles contribute only to localization. The trial tests two classes and sparse annotation positions.
+* A fixed-mask marker evaluation covers all 15 Pan-M fields. Only the separate ImmuNet comparison uses T and B points as references. It includes all 98 CD20 tiles. Ten CD56 tiles contribute only to localization. CELESTA uses five immune markers before pooling T-cell subtypes. Scores apply to the sampled points only.
 * The 32-slide tissue test is brightfield, and a second example is rendered HHGM. Five DAPI images support only a downsampling check. Never equate prediction consistency, fluorescence focus discrimination, tissue Dice and artifact detection.
 
 GPU results and mixture assignments can depend on software and hardware. Preserve the input axes, marker order, numerical units, mask settings, seeds, weights and runtime versions before comparing a new installation. The comparison code retains unknown calls and reports missed annotations. The design note records the panel correction and the post hoc slide-coordinate audit.

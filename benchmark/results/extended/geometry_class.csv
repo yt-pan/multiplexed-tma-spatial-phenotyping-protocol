@@ -1,13 +1,28 @@
 run,group,multi,outside_largest_10pct,centroid_out,centroid_other,n
-full,B candidate,552,161,227,227,12431
-full,Other CD45+,241,65,97,96,6543
-full,E-cadherin+ candidate,74,28,32,32,1440
-full,Unknown,259,70,102,102,5963
-crop,B candidate,37,12,17,17,661
-crop,Other CD45+,34,10,12,12,775
-crop,E-cadherin+ candidate,0,0,0,0,21
-crop,Unknown,6,3,1,1,183
-swap,B candidate,2,0,0,0,477
-swap,Other CD45+,1,0,0,0,662
-swap,E-cadherin+ candidate,0,0,0,0,18
-swap,Unknown,1,0,0,0,126
+full,CD20+ B cells,312,92,98,98,12196
+full,CK8+ E-cadherin+ epithelial cells,19,5,13,13,781
+full,CD1c+ CD206+ myeloid-like cells,8,3,3,3,257
+full,CD66+ myeloid-like cells,33,9,8,8,1413
+full,Podoplanin+ stromal-like cells,53,16,15,15,1949
+full,αSMA+ stromal-like cells,44,14,13,13,1753
+full,Other CD45+ leukocytes,50,11,11,11,2813
+full,Other non-leukocyte cells,40,9,10,10,1480
+full,Unknown,105,25,25,25,4417
+crop,CD20+ B cells,19,7,6,6,630
+crop,CK8+ E-cadherin+ epithelial cells,0,0,0,0,1
+crop,CD1c+ CD206+ myeloid-like cells,0,0,0,0,4
+crop,CD66+ myeloid-like cells,7,3,3,3,234
+crop,Podoplanin+ stromal-like cells,3,1,1,1,52
+crop,αSMA+ stromal-like cells,0,0,0,0,52
+crop,Other CD45+ leukocytes,6,2,1,1,398
+crop,Other non-leukocyte cells,1,1,1,1,39
+crop,Unknown,3,1,0,0,165
+swap,CD20+ B cells,2,0,0,0,440
+swap,CK8+ E-cadherin+ epithelial cells,0,0,0,0,0
+swap,CD1c+ CD206+ myeloid-like cells,0,0,0,0,3
+swap,CD66+ myeloid-like cells,0,0,0,0,87
+swap,Podoplanin+ stromal-like cells,0,0,0,0,17
+swap,αSMA+ stromal-like cells,0,0,0,0,76
+swap,Other CD45+ leukocytes,1,0,0,0,477
+swap,Other non-leukocyte cells,0,0,0,0,31
+swap,Unknown,1,0,0,0,154

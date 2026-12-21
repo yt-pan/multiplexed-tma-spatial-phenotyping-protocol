@@ -10,8 +10,8 @@ SIGNATURE=HERE/'immunet_signature.csv'
 def tile_fit(item):
     work,kind,tile=item
     folder=work/'fits'/kind/tile
-    folder.mkdir(parents=True,exist_ok=False)
     path=work/kind/f'{tile}_support.tif'
+    folder.mkdir(parents=True,exist_ok=False)
     m=tif.imread(path)
     assert m.shape==(996,1332)
     lab=Labels(m)
@@ -24,6 +24,12 @@ def tile_fit(item):
     records=[]
     for mode in ['raw','p99']:
         pred,info=fit(folder/mode,tile,lab.data[['Y','X',*MARKERS]],SIGNATURE,mode)
+        if info['status']=='ok':
+            calls=pd.read_csv(folder/mode/'celesta_cell_assignments.csv',index_col=0)['Final cell type']
+            calls=calls.loc[[f'{tile}_{i}' for i in lab.ids]]
+            levels=['Unknown',*pd.read_csv(SIGNATURE).Cell_type.tolist()]
+            arrays[mode+'_subtype']=pd.Categorical(calls,categories=levels).codes
+            if (arrays[mode+'_subtype']<0).any():raise ValueError('Unrecognized subtype')
         arrays[mode]=pd.Categorical(pred,categories=CALLS).codes
         if (arrays[mode]<0).any():raise ValueError('Unrecognized call')
         records.append(dict(tile=tile,model=kind,**info,mask_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
@@ -34,6 +40,10 @@ def tile_fit(item):
 def run(work,n):
     tiles=pd.read_csv(work/'tiles.csv').query("channel3=='CD20'").tile.tolist()
     assert len(set(tiles))==len(tiles)==98
+    for model in ('cellsam','cpsam'):
+        for tile in tiles:
+            path=work/model/f'{tile}_support.tif'
+            if not path.is_file():raise FileNotFoundError(path)
     with concurrent.futures.ThreadPoolExecutor(n) as pool:
         list(pool.map(tile_fit,[(work,kind,tile) for kind in ['cpsam','cellsam'] for tile in tiles]))
 if __name__=='__main__':run(Path(sys.argv[1]),int(sys.argv[2]) if len(sys.argv)>2 else 2)

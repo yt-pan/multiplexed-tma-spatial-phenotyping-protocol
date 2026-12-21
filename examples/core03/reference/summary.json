@@ -4,67 +4,72 @@
     960,
     960
   ],
-  "tissue_pixels": 857889,
-  "tissue_fraction_of_image": 0.930869140625,
-  "segmented_cells": 1681,
-  "maximum_label": 5580,
+  "tissue_pixels": 844226,
+  "tissue_fraction_of_image": 0.9160438368055556,
+  "segmented_cells": 1624,
+  "maximum_label": 5347,
   "merged_dtype": "uint16",
   "label_pixels_and_original_channels_verified": true,
-  "retained_cells": 1640,
-  "removed_cells": 41,
+  "retained_cells": 1575,
+  "removed_cells": 49,
   "phenotype_counts": {
-    "Other CD45+ leukocytes": 775,
-    "CD20+ B cells": 661,
-    "Unknown": 183,
-    "E-cadherin+ epithelium": 21
+    "CD20+ B cells": 630,
+    "Other CD45+ leukocytes": 398,
+    "CD66+ myeloid-like cells": 234,
+    "Unknown": 165,
+    "\u03b1SMA+ stromal-like cells": 52,
+    "Podoplanin+ stromal-like cells": 52,
+    "Other non-leukocyte cells": 39,
+    "CD1c+ CD206+ myeloid-like cells": 4,
+    "CK8+ E-cadherin+ epithelial cells": 1
   },
   "timings": {
     "06": {
       "status": "skipped, no calibrated pairs"
     },
     "02": {
-      "sampled_tree_RSS_MiB": 666,
-      "seconds": 68.12,
-      "exit": 0
-    },
-    "03": {
-      "sampled_tree_RSS_MiB": 4609,
-      "seconds": 88.19,
+      "sampled_tree_RSS_MiB": 709,
+      "seconds": 25.3,
       "exit": 0
     },
     "04": {
-      "sampled_tree_RSS_MiB": 211,
-      "seconds": 2.4,
+      "sampled_tree_RSS_MiB": 4489,
+      "seconds": 34.56,
       "exit": 0
     },
     "05": {
-      "sampled_tree_RSS_MiB": 360,
-      "seconds": 3.5,
+      "sampled_tree_RSS_MiB": 361,
+      "seconds": 1.81,
       "exit": 0
     },
     "07": {
-      "sampled_tree_RSS_MiB": 207,
-      "seconds": 5.68,
+      "sampled_tree_RSS_MiB": 189,
+      "seconds": 4.82,
       "exit": 0
     },
     "08": {
-      "sampled_tree_RSS_MiB": 140,
-      "seconds": 2.2,
+      "sampled_tree_RSS_MiB": 108,
+      "seconds": 1.01,
       "exit": 0
     },
     "09": {
-      "sampled_tree_RSS_MiB": 128,
-      "seconds": 1.76,
+      "sampled_tree_RSS_MiB": 94,
+      "seconds": 0.6,
+      "exit": 0
+    },
+    "04_qc": {
+      "sampled_tree_RSS_MiB": 150,
+      "seconds": 0.81,
       "exit": 0
     },
     "10": {
-      "sampled_tree_RSS_MiB": 249,
-      "seconds": 2.4,
+      "sampled_tree_RSS_MiB": 308,
+      "seconds": 1.81,
       "exit": 0
     },
     "11": {
-      "sampled_tree_RSS_MiB": 56,
-      "seconds": 0.46,
+      "sampled_tree_RSS_MiB": 74,
+      "seconds": 0.4,
       "exit": 0
     }
   }

@@ -26,7 +26,6 @@ Obtain TMA_downstream_analysis.ome.tiff through the [Lunaphore download center](
 
 ~~~bash
 python examples/core03/replay.py --b1 --output ../lung --source ../TMA_downstream_analysis.ome.tiff --final-method watershed --rscript "$HOME/.cache/comet-tma/envs/celesta/bin/Rscript"
-python examples/core03/compare.py ../lung
 ~~~
 
 Use b1.json, data/input/metadata/channel_metadata.csv and data/input/celesta/celesta_signature_matrix.csv. Step 2 uses indices 0 through 20. After appending tissue at 21, index 20 (−2) is CD45. Core03 uses nuclear 0 and support 13 with tissue 16. Avoid applying a negative index across panels.
@@ -47,7 +46,7 @@ Use b1.json, data/input/metadata/channel_metadata.csv and data/input/celesta/cel
 | 10 | 10_celesta | celesta_cell_assignments.csv and gmm_seeds.csv. |
 | 11 | 11_export | scope_input.csv plus the top-level spatial_phenotypes.csv and summary.json. |
 
-The runner checks original intensities, label pixels, dimensions, channel names, calibration, ID sets, areas, finite markers, coordinates and assignments. Step 7 discovers all non-mask intensity channels by default, so the bundled route measures DAPI and all 15 protein channels before Step 8 selects the 15-marker CELESTA signature. Explicit Step 7 channel arguments can be used for a deliberate subset. The additional compare command checks the summary against the chosen reference except timings. For the crop it checks exact masks and six tables with numeric tolerances rtol 10⁻⁹ and atol 10⁻⁸. For other inputs it checks aggregate checkpoints. Keep logs for any discrepancies.
+The runner checks original intensities, label pixels, dimensions, channel names, calibration, ID sets, areas, finite markers, coordinates and assignments. Step 7 discovers all non-mask intensity channels by default, so the bundled route measures DAPI and all 15 protein channels before Step 8 filters cells and Step 9 prepares the 15-marker CELESTA input. Explicit Step 7 channel arguments can be used for a deliberate subset. Run `python examples/core03/compare.py ../crop_cellsam` only for a Core03 run using CellSAM v1.2 with the general checkpoint. It compares summary values except timings. For the crop it checks exact masks and six tables with numeric tolerances rtol 10⁻⁹ and atol 10⁻⁸. For full Core03 it checks aggregate values. B1 has no distributed reference. Keep logs for any discrepancies.
 
 ## Input safeguards
 
@@ -72,3 +71,29 @@ The run produced 1,062 segmented objects, retained 793 cells after the area
 filter and passed 793 matching cell IDs into Step 11. The signature contains
 all 15 protein measurements. The resulting labels are broad marker-defined
 classes, and Core03 has no independent cell-level ground truth.
+
+## CellSAM v1.2 reference runs
+
+Use the general checkpoint described in [the installation guide](../../docs/INSTALL.md).
+Run the commands below after downloading Core03 with `fetch.py`. Keep the
+full core and the crop separate because they cover overlapping tissue.
+
+~~~bash
+export CELLSAM_PYTHON_BIN="$HOME/.cache/comet-tma/envs/cellsam/bin/python"
+export R_SCRIPT_BIN="$HOME/.cache/comet-tma/envs/celesta/bin/Rscript"
+python examples/core03/replay.py --output ../crop_cellsam --final-method cellsam
+python examples/core03/compare.py ../crop_cellsam
+python examples/core03/replay.py --source ../core03.ome.tif --full --output ../full_cellsam --final-method cellsam
+python examples/core03/compare.py ../full_cellsam
+~~~
+
+| Region | Instances | Retained | Assigned | Unassigned |
+|---|---:|---:|---:|---:|
+| Crop | 1,624 | 1,575 | 1,410 | 165 |
+| Full core | 27,290 | 27,059 | 22,642 | 4,417 |
+
+Both runs use the same 15-marker signature. Each export includes every retained
+cell, including unassigned cells. The full core requires a 32-bit label image
+because the largest instance ID is 79,239. The pipeline verifies the original
+channels and labels after merging. Blank tiles are treated as background.
+Inference exceptions stop processing.

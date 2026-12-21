@@ -38,6 +38,11 @@ def export(source,work,out):
                 for k in obj.files:arrays[m][t.tile+'_'+k]=obj[k]
     meta.to_csv(out/'tiles.csv',index=False,lineterminator='\n')
     save(out,'points',points)
+    for m in MODELS:
+        for mode in ['raw','p99']:
+            group=[r for r in fits if r['model']==m and r['mode']==mode]
+            if len(group)!=98 or not any(r['nT']+r['nB'] for r in group):
+                raise ValueError(f'{m} {mode}: incomplete fits or no named calls. Check the signature.')
     save(out,'fits',fits)
     for name,kv in arrays.items():np.savez_compressed(out/(name+'.npz'),**kv)
 
@@ -184,9 +189,43 @@ def analyze(src,out):
     save(out,'matched_markers',signals);save(out,'pairings',pairings);save(out,'confusion',cm)
     summary(rows,out)
 
+def compact(src, out):
+    """Produce the tutorial tables from a completed ImmuNet analysis."""
+    import shutil
+    out.mkdir(parents=True,exist_ok=True)
+    for name in ("fits","intervals","localization","paired_change","pooled","tiles"):
+        shutil.copyfile(src/(name+".csv"),out/(name+".csv"))
+    pooled=pd.read_csv(src/"pooled.csv")
+    d=pooled.query("matching=='one_to_one' and px==7 and units in ['raw','p99']").copy()
+    if set(zip(d.model,d.units))!={(m,u) for m in MODELS for u in ("raw","p99")} or len(d)!=4:
+        raise ValueError("Missing primary comparison")
+    d=d.sort_values(["model","units"],ascending=[True,False])
+    counts=pd.read_csv(src/"localization.csv")
+    keys=["model","channel3"]
+    if not counts.groupby(["model","tile"]).objects.nunique().eq(1).all():
+        raise ValueError("Conflicting object counts")
+    loc=counts.groupby(keys)[["n","matched"]].sum()
+    # Each tile has five reference categories but only one set of segmented cells.
+    loc["objects"]=counts.drop_duplicates(["model","tile"]).groupby(keys).objects.sum()
+    loc["match_fraction"]=loc.matched/loc.n
+    loc=loc.reset_index()
+    fits=pd.read_csv(src/"fits.csv")
+    tiles=pd.read_csv(src/"tiles.csv")
+    result=dict(dataset="ImmuNet validation split",n_tiles=len(tiles),
+                fit_rows=len(fits),fit_ok_rows=int(fits.status.eq("ok").sum()),
+                classification_rows=len(d),classification=d.to_dict("records"),
+                localization=loc.to_dict("records"))
+    for name,group in tiles.groupby("channel3"):
+        result["n_"+name.lower()+"_tiles"]=len(group)
+        result["n_"+name.lower()+"_points"]=int(group.n.sum())
+    for name,frame in [("classification_summary",d),("localization_summary",loc)]:
+        save(out,name,frame)
+    (out/"summary.json").write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
+
 if __name__=='__main__':
     if sys.argv[1]=='pack':
         export(*[Path(v) for v in sys.argv[2:5]])
         analyze(Path(sys.argv[4]),Path(sys.argv[4]))
     elif sys.argv[1]=='score':analyze(Path(sys.argv[2]),Path(sys.argv[3]))
-    else:raise ValueError('Choose pack or score')
+    elif sys.argv[1]=='compact':compact(Path(sys.argv[2]),Path(sys.argv[3]))
+    else:raise ValueError('Choose pack, score or compact')

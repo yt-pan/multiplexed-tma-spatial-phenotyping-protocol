@@ -300,6 +300,13 @@ class Checks(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,"device failure"):m.checked_predict(run,use_wsi=True)
             self.assertIsNone(wsi.segment_chunk)
             self.assertIs(model.predict,fail)
+            x.fill(0)
+            (mask,_),log=m.checked_predict(run,use_wsi=True)
+            self.assertEqual((mask.sum(),log[0]["status"]),(0,"blank"))
+            x.fill(1)
+            wsi.segment_cellular_image=lambda chunk,model,**kw:model.predict(np.zeros_like(chunk))
+            (mask,_),log=m.checked_predict(run,use_wsi=True)
+            self.assertEqual((mask.sum(),log[0]["status"]),(0,"blank"))
     def test_join(self):
         f=self.w/"f.csv";a=self.w/"a.csv"
         f.write_text("cell_id,X,Y,core_id\n001,1,2,A\n002,3,4,A\n")
@@ -311,5 +318,6 @@ class Checks(unittest.TestCase):
     def test_immunet_uses_complete_marker_signature(self):
         signature=pd.read_csv(ROOT/"benchmark/transfer/immunet_signature.csv")
         self.assertEqual(list(signature.columns[2:]),["CD3","FOXP3","CD20","CD45RO","CD8"])
-        self.assertEqual(signature.Cell_type.tolist(),["T_Thelp","T_Treg","T_Tcyt","T_Tmemory","B","Unknown"])
+        self.assertEqual(signature.Cell_type.tolist(),["T_Thelp","T_Treg","T_Tcyt","T_Tmemory","B"])
+        self.assertFalse(signature.iloc[:,2:].isna().all(axis=1).any())
 if __name__=="__main__": unittest.main(verbosity=2)

@@ -1,4 +1,4 @@
-"""Compare the historical CellSAM/reference-mask audit with a replay."""
+"""Compare the CellSAM v1.2 reference with a replay."""
 from pathlib import Path
 import argparse,json
 import numpy as np
@@ -10,7 +10,9 @@ p.add_argument("output",type=Path)
 d=p.parse_args().output
 ref=Path(__file__).resolve().parent/"reference"
 summary=json.loads((d/"summary.json").read_text())
-name={"crop":"summary.json","full":"full.json","B1":"B1.json"}[summary["mode"]]
+if summary["mode"]=="B1":
+    raise ValueError("No B1 reference is distributed. Inspect the run summary and per-stage checks.")
+name={"crop":"summary.json","full":"full.json"}[summary["mode"]]
 expected=json.loads((ref/name).read_text())
 for k,v in expected.items():
     if k!="timings" and summary.get(k)!=v:

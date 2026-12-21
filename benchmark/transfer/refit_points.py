@@ -14,6 +14,11 @@ def work(task):
         for mode in ['raw','p99']:
             calls,status=fit(out/model/tile/mode,tile,x,SIGNATURE,mode)
             np.testing.assert_array_equal(pd.Categorical(calls,categories=CALLS).codes,get(mode))
+            if status["status"]=="ok":
+                path=out/model/tile/mode/"celesta_cell_assignments.csv"
+                y=pd.read_csv(path,index_col=0)["Final cell type"].loc[[f"{tile}_{i}" for i in x.index]]
+                levels=["Unknown",*pd.read_csv(SIGNATURE).Cell_type]
+                np.testing.assert_array_equal(pd.Categorical(y,categories=levels).codes,get(mode+"_subtype"))
     print(model,tile,'both fits agree',flush=True)
 if __name__=='__main__':
     src=Path(sys.argv[1]);out=Path(sys.argv[2])

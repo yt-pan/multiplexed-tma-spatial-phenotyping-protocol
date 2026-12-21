@@ -37,7 +37,7 @@ run(10,"--input_table",d/"prepared/celesta_input.csv","--signature_matrix",d/"pr
     "--output_dir",d/"10_celesta","--project_title","cpsam")
 run(11,"--cell_assignment_csv",d/"10_celesta/celesta_cell_assignments.csv","--singlecell_csv",d/"qc/filtered_singlecell.csv",
     "--feature_cell_id_col","unique_cell_id","--output_dir",d/"11_export")
-r=t.imread(next((src/"03_cellsam/DUCHINI2026").glob("*.tiff")))
+r=t.imread(next((src/"04_cells/cellsam").glob("*.tiff")))
 s=t.imread(next(mask.glob("*.tiff")))
 stats,_,_=compare(r,s)
 ri,u,ra=compact(r)

@@ -36,15 +36,26 @@ def checked_predict(fn,*args,**kw):
         real_predict=model.predict
         class NoProposals(Exception):
             pass
+        class BlankTile(Exception):
+            pass
         def predict(*a,**k):
+            # The upstream percentile transform returns (image, None) for
+            # an all-zero tensor. Test the actual normalized model input.
+            if a and not a[0].any():
+                raise BlankTile
             result=real_predict(*a,**k)
             if result is None or (isinstance(result,tuple) and len(result)==4 and all(x is None for x in result)):
                 raise NoProposals
             return result
         model.predict=predict
         try:
+            if not np.any(chunk):
+                raise BlankTile
             mask=wsi.segment_cellular_image(chunk,model,**options)[0]
             status="predicted"
+        except BlankTile:
+            mask=np.zeros(chunk.shape[:2],dtype=np.int32)
+            status="blank"
         except NoProposals:
             mask=np.zeros(chunk.shape[:2],dtype=np.int32)
             status="no_proposals"
@@ -114,7 +125,7 @@ def parse_args():
     parser.add_argument("--min_tissue_pixels", type=int, default=100, help="Minimum tissue-positive pixels required to run CellSAM.")
     parser.add_argument("--cellsam_api", choices=["cellsam_pipeline", "segment_cellular_image"], default="cellsam_pipeline", help="CellSAM API to call. Default preserves the original pipeline.")
     parser.add_argument("--chunks", type=int, default=256, help="CellSAM pipeline chunk size.")
-    parser.add_argument("--model_path", default=None, help="Optional CellSAM model path for cellsam_pipeline.")
+    parser.add_argument("--model_path", default=None, help="Validated CellSAM v1.2 checkpoint for either API. Defaults to cellsam_general.pt.")
     parser.add_argument("--low_contrast_enhancement", action="store_true", help="Enable CellSAM pipeline low-contrast enhancement.")
     parser.add_argument("--swap_channels", action="store_true", help="Swap channels during CellSAM pipeline processing.")
     parser.add_argument("--use_wsi", action=argparse.BooleanOptionalAction, default=True, help="Use CellSAM pipeline WSI mode.")
@@ -327,36 +338,50 @@ def run_task(task, args, qc_root):
             }
 
         loaded = load_cellsam_input(input_path, args)
-        if args.cellsam_api == "cellsam_pipeline":
-            from cellSAM import cellsam_pipeline
+        from segmentation_methods import verified_cellsam, sha256
+        import torch
+        checkpoint = verified_cellsam(args.model_path)
+        load = torch.load
+        def load_checked(path, *values, **kwargs):
+            if isinstance(path, (str, os.PathLike)) and Path(path).resolve() == checkpoint.resolve():
+                kwargs.setdefault("weights_only", False)
+            return load(path, *values, **kwargs)
+        torch.load = load_checked
+        try:
+            if args.cellsam_api == "cellsam_pipeline":
+                from cellSAM import cellsam_pipeline
 
-            mask_crop,tiles = checked_predict(cellsam_pipeline,
-                loaded["img"],
-                chunks=args.chunks,
-                model_path=args.model_path,
-                bbox_threshold=args.bbox_threshold,
-                low_contrast_enhancement=args.low_contrast_enhancement,
-                swap_channels=args.swap_channels,
-                use_wsi=args.use_wsi,
-                gauge_cell_size=args.gauge_cell_size,
-                block_size=args.block_size,
-                overlap=args.overlap,
-                iou_depth=args.iou_depth,
-                iou_threshold=args.iou_threshold,
-            )
-        else:
-            from cellSAM import segment_cellular_image
+                mask_crop,tiles = checked_predict(cellsam_pipeline,
+                    loaded["img"],
+                    chunks=args.chunks,
+                    model_path=str(checkpoint),
+                    bbox_threshold=args.bbox_threshold,
+                    low_contrast_enhancement=args.low_contrast_enhancement,
+                    swap_channels=args.swap_channels,
+                    use_wsi=args.use_wsi,
+                    gauge_cell_size=args.gauge_cell_size,
+                    block_size=args.block_size,
+                    overlap=args.overlap,
+                    iou_depth=args.iou_depth,
+                    iou_threshold=args.iou_threshold,
+                )
+            else:
+                from cellSAM import segment_cellular_image
+                from cellSAM.model import get_local_model
 
-            result = segment_cellular_image(
-                loaded["img"],
-                normalize=args.normalize,
-                postprocess=args.postprocess,
-                remove_boundaries=args.remove_boundaries,
-                bbox_threshold=args.bbox_threshold,
-                fast=args.fast,
-                device=args.device,
-            )
-            mask_crop = result[0] if isinstance(result, tuple) else result
+                result = segment_cellular_image(
+                    loaded["img"],
+                    model=get_local_model(str(checkpoint)),
+                    normalize=args.normalize,
+                    postprocess=args.postprocess,
+                    remove_boundaries=args.remove_boundaries,
+                    bbox_threshold=args.bbox_threshold,
+                    fast=args.fast,
+                    device=args.device,
+                )
+                mask_crop = result[0] if isinstance(result, tuple) else result
+        finally:
+            torch.load = load
         if args.cellsam_api=="cellsam_pipeline" and tiles:
             log=qc_root/"tiles"/task["relative_path"].with_suffix(".csv")
             log.parent.mkdir(parents=True,exist_ok=True)
@@ -386,6 +411,8 @@ def run_task(task, args, qc_root):
             "tissue_pixels": loaded["tissue_pixels"],
             "roi_shape": f"{loaded['img'].shape[0]}x{loaded['img'].shape[1]}",
             "cellsam_api": args.cellsam_api,
+            "checkpoint": checkpoint.name,
+            "checkpoint_sha256": sha256(checkpoint),
             "device": args.device,
             **{k: v for k, v in info.items() if k != "shape"},
             "shape": "x".join(map(str, info["shape"])),

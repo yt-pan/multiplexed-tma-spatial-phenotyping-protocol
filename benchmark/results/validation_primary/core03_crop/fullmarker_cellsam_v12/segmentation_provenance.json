@@ -30,7 +30,7 @@
     }
   },
   "method_python": {
-    "cellsam": "/home/kiri/miniforge3/envs/comet-tma-seg/cellsam/bin/python"
+    "cellsam": "$HOME/miniforge3/envs/comet-tma-seg/cellsam/bin/python"
   },
   "method_checkpoints": {},
   "method_checkpoint_sha256": {},
@@ -41,6 +41,6 @@
     "nuclear_index": 0,
     "support_index": 13
   },
-  "checkpoint_path": "/mnt/c/Users/kiri/AppData/Local/Temp/cellsam_v1.2/cellsam_v1.2/cellsam_general.pt",
+  "checkpoint_path": "$HOME/.deepcell/models/cellsam_v1.2/cellsam_general.pt",
   "checkpoint_sha256": "e3e3b5ab41cd35fa80d7442fa83f0c092ddffabe2468c016590b9dfc1b5ddd3e"
 }

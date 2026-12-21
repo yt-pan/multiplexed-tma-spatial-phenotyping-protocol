@@ -1,6 +1,6 @@
 # COMET TMA · 1.0.0-rc.8
     
-The primary example is public COMET Core03. The three annotated COMET breast fields provide a separate boundary reference. See [study design](benchmark/PUBLIC_DESIGN.md) for selection, exclusions and interpretation. Lung B1 is an optional execution record.
+The primary example is public COMET Core03. The three annotated COMET breast fields provide a separate boundary reference. See [study design](benchmark/PUBLIC_DESIGN.md) for selection, exclusions and interpretation. Lung B1 is an optional workflow requiring a separate slide.
 
 ### Recalculate the public evidence without model weights
 
@@ -55,9 +55,9 @@ per-cell measurements are redistributed here.
 - [Source attribution and permissions](NOTICE.md) identifies the data and model providers. A public release DOI and a new software license have not been assigned.
 - The entry point in examples/core03/replay.py defines the supported command sequence. Its JSON configurations, signature CSVs, coordinate table and metadata maps are part of the release. The scripts under scripts/ expose individual operations using --help for Python commands. Step 9 uses Python. Steps 10 and 11 use R.
 - Step 7 automatically discovers all non-mask intensity channels in the merged OME-TIFF when no channel subset is supplied. The Core03 route therefore carries DAPI and all 15 protein channels into Step 8, while Step 9 selects all 15 signature markers for CELESTA. Explicit channel arguments remain available for an intentional subset.
-- The ImmuNet transfer route retains DAPI and all five panel markers, CD3, FOXP3, CD20, CD45RO and CD8. CELESTA uses `benchmark/transfer/immunet_signature.csv` with four T-cell subtypes and B cells before the reported T/B collapse. The compact ImmuNet tables in this release are marked as archived legacy CellSAM results until the full validation is rerun with v1.2.
+- The ImmuNet transfer route retains DAPI and all five panel markers, CD3, FOXP3, CD20, CD45RO and CD8. CELESTA uses `benchmark/transfer/immunet_signature.csv` with four T-cell subtypes and B cells before the reported T/B collapse. The compact tables cover both CellSAM v1.2 and Cellpose-SAM, with raw and p99-scaled marker values.
 - Step 3 is the optional cell-segmentation benchmark. Step 4 is final cell segmentation. The selected methods, environments, checkpoint records, ground-truth metrics and CellSegmentationEvaluator requirements are documented in [the segmentation guide](docs/SEGMENTATION_INSTALL.md).
-- Version 1.0.0-rc.4 added an optional per-marker scale at Step 9 and external comparisons with public image and annotation pairs. See [transfer checks](benchmark/transfer/README.md) for the two-class signature, limitations and rerun commands.
+- Version 1.0.0-rc.4 added an optional per-marker scale at Step 9 and external comparisons with public image and annotation pairs. See [transfer checks](benchmark/transfer/README.md) for the five-marker signature, limitations and rerun commands.
 - Version 1.0.0-rc.6 added the optional Step 3 multi-method cell-segmentation benchmark, ground-truth and CellSegmentationEvaluator metrics, method-specific provenance, and Step 4 reuse or completion of benchmark masks.
 - Version 1.0.0-rc.7 added selective segmentation-environment installation and the ordinary Cellpose checkpoint record.
 - Version 1.0.0-rc.8 makes the selector executable from any working directory, checks external command failures, installs MEDIAR from its public source, pins the StarDist runtime compatibility set, records the method and checkpoint provenance, and updates CellSAM to the tested v1.2 source and weights.

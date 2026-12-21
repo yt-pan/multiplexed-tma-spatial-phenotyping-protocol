@@ -1,5 +1,6 @@
 """Exploratory transcript support on frozen Core03 instance labels. No CELESTA refit."""
 from pathlib import Path
+from digest_stream import digest_stream
 import argparse,hashlib,json
 import pandas as pd
 import numpy as np
@@ -14,7 +15,7 @@ def projection(source):
            "comet/keypoints_comet.csv":"ae6d1e59cd26553f7e1c95534cfd0d9df89cc4539288f271e79fcbfd411347ae"}
     for name,sha in files.items():
         with (source/name).open("rb") as f:
-            if hashlib.file_digest(f,"sha256").hexdigest()!=sha:raise ValueError(name)
+            if digest_stream(f,"sha256").hexdigest()!=sha:raise ValueError(name)
     M=np.linalg.inv(np.loadtxt(source/"comet/matrix_comet.csv",delimiter=","))
     def project(xy):
         return xy@M[:2,:2].T+M[:2,2]
@@ -48,7 +49,7 @@ def main():
     a=cli.parse_args()
     project,report=projection(a.core)
     path=a.core/"xenium/transcripts.parquet"
-    with path.open("rb") as f:report["transcript_sha256"]=hashlib.file_digest(f,"sha256").hexdigest()
+    with path.open("rb") as f:report["transcript_sha256"]=digest_stream(f,"sha256").hexdigest()
     if report["transcript_sha256"]!="64352602942778998d3ea850ac10eb8595ef8b12dc059ffd99dc7ced8e7e99a2":raise ValueError("Unexpected transcript file")
     tx=pd.read_parquet(path,columns=["feature_name","qv","x_location","y_location"])
     report["input_transcripts"]=len(tx)
@@ -62,7 +63,7 @@ def main():
     rows=[]
     for name,run in [("crop",a.crop),("full",a.full),("swap",a.swap)]:
         if not run:continue
-        paths=list((run/("masks" if name=="swap" else "03_cellsam")).rglob("*_mask.tiff"))
+        paths=list((run/("masks" if name=="swap" else "04_cells/cellsam")).rglob("*_mask.tiff"))
         if len(paths)!=1:raise ValueError(paths)
         m=t.imread(paths[0])
         h,w=m.shape

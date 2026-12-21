@@ -2,7 +2,7 @@
 import sys,json,tempfile
 from pathlib import Path
 import pandas as pd,numpy as np
-from immune_score import analyze
+from immune_score import analyze,compact
 from tissue import score
 from measure import ROOT
 sys.path.insert(0,str(ROOT/'benchmark'))
@@ -82,6 +82,13 @@ def check(src=DATA):
             for r in fits[fits.model==model].itertuples():
                 a=arr[r.tile+'_'+r.mode]
                 assert len(a)==r.n and ((a==1).sum(),(a==2).sum(),(a==0).sum())==(r.nT,r.nB,r.nUnknown)
+                for key in ['DAPI','CD3','FOXP3','CD20','CD45RO','CD8']:
+                    v=arr[r.tile+'_'+key]
+                    assert len(v)==r.n and np.isfinite(v).all()
+                if r.status=='ok':
+                    subtype=arr[r.tile+'_'+r.mode+'_subtype']
+                    assert np.isin(subtype,range(6)).all()
+                    np.testing.assert_array_equal(np.array([0,1,1,1,1,2])[subtype],a)
                 assert (a==3).sum()==(0 if r.status=='ok' else r.n)
             for t in set(meta.tile)-set(eligible.tile):
                 assert {k for k in arr.files if k.startswith(t+'_')}=={t+'_id',t+'_xy'}
@@ -90,5 +97,11 @@ def check(src=DATA):
         for f in sorted(Path(work).glob('*.csv')):
             pd.testing.assert_frame_equal(pd.read_csv(f),pd.read_csv(src/f.name),rtol=1.e-8,atol=1.e-9)
             print(f.name,'agrees')
-    print('All sampled-point, matching and bootstrap tables agree.')
+        rendered=Path(work)/"compact"
+        compact(src,rendered)
+        published=src.parents[1]/"validation_primary/immunet"
+        for f in rendered.glob("*.csv"):
+            pd.testing.assert_frame_equal(pd.read_csv(f),pd.read_csv(published/f.name))
+        assert json.loads((rendered/"summary.json").read_text())==json.loads((published/"summary.json").read_text())
+    print('All sampled-point, matching, bootstrap and tutorial tables agree.')
 if __name__=='__main__':check()

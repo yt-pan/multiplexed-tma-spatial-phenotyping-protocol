@@ -10,7 +10,7 @@ format permits it.
 |---|---|---|---|
 | End-to-end workflow | Core03 crop | A 960 × 960 crop from the public COMET Core03 OME-TIFF in [Zenodo record 21713660](https://zenodo.org/records/21713660). The crop is defined by `examples/core03/input_bounds.json` and retains the original 16-channel order and 0.28 µm calibration. | Complete tutorial example from tissue selection through spatial export. The current full-marker route measures all 15 protein channels and uses seeded watershed for the selected cell mask. It has no independent cell annotation, so the run does not claim reference accuracy. |
 | Cell segmentation | COMET breast fields NS22, NS58 and NS93 | Three public Lunaphore breast fields with matching reference label images in `benchmark/results/he/`. All methods receive the same nuclear channel and the same CD45 channel. | Full comparison of CellSAM, Cellpose-SAM, Cellpose, StarDist, MEDIAR, InstanSeg and seeded watershed. The reference labels support instance F1, precision, recall, mean IoU, foreground IoU, Dice, PQ, split and merge counts. |
-| Cell-type assignment | ImmuNet validation split | 108 public validation tiles from the ImmuNet data release. Ninety-eight CD20 tiles contain 5,620 labeled T/B points. Ten CD56 prostate tiles support localization checks and are excluded from the two-class score. New runs retain DAPI and all five panel markers, CD3, FOXP3, CD20, CD45RO and CD8. | Full comparison of the published CellSAM and Cellpose-SAM segmentation paths followed by full-panel marker measurement and phenotype assignment. Results are scored against the provider point labels. |
+| Cell-type assignment | ImmuNet validation split | 108 public validation tiles from the ImmuNet data release. Ninety-eight CD20 tiles contain 5,620 annotated points (1,400 T cells, 877 B cells and 3,343 other points). Ten CD56 prostate tiles support localization checks and are excluded from the two-class score. The analysis retains DAPI and all five panel markers, CD3, FOXP3, CD20, CD45RO and CD8. | Full comparison of the published CellSAM and Cellpose-SAM segmentation paths followed by full-panel marker measurement and phenotype assignment. Results are scored against the provider point labels. |
 | Tissue segmentation | TwI/MSKCC PD-L1 lung collection | 32 public lung images with provider polygon annotations obtained from the pinned Zenodo records used by `benchmark/transfer/lung_data.py`. | Full tissue-mask comparison using polygon rasterization, Dice and annotation-geometry audit. |
 
 ## Mask and metric rules
@@ -41,9 +41,18 @@ retains compact manifests, metrics, hashes, method-selection records and
 figures under `benchmark/results/validation_primary/`. Raw downloads can be
 recreated with the commands in `benchmark/transfer/README.md`.
 
-The completed ImmuNet run contains 392 successful CELESTA fits. With one-to-one
-matching at a 7-pixel radius, the macro F1 values were 0.648 and 0.743 for
-CellSAM with raw and p99 marker units, and 0.657 and 0.752 for Cellpose-SAM.
+All 392 ImmuNet CELESTA fits completed, using CD3, FOXP3, CD20, CD45RO and CD8.
+DAPI was measured separately. The five-row matrix in
+`benchmark/transfer/immunet_signature.csv` specifies four T-cell patterns and
+one B-cell pattern. Pool T-cell subtypes only for scoring. At a 7-pixel
+one-to-one matching radius, macro F1 was 0.816 (raw) and 0.724 (p99) for
+CellSAM v1.2, and 0.819 and 0.746 respectively for Cellpose-SAM. The
+fractions of the 3,343 negative points called T or B were 0.024 and 0.319
+for CellSAM and 0.020 and 0.254 for Cellpose-SAM. The correct-call fraction
+includes all 2,277 annotated T and B cells, even when unmatched or unassigned.
+These are sampled-point comparisons. They do not measure boundary accuracy or
+establish the identities of T-cell subtypes.
+
 The completed TwI run gave a final tissue-mask Dice median of 0.836 across all
 32 images, with a range of 0.148–0.997. These values and the per-image tables
 are retained under `benchmark/results/validation_primary/immunet/` and
@@ -69,3 +78,24 @@ contains 1,624 CellSAM instances, 1,575 retained cells, 15 protein columns,
 1,575 CELESTA assignments and 1,575 spatial-export rows. It uses the recorded
 `cellsam_general.pt` checkpoint and has the same no-independent-ground-truth
 limitation.
+
+The complete Core03 source image (4,414 × 4,433 pixels) also ran through
+Step 11 with the same CellSAM v1.2 checkpoint and 15-marker signature. It
+contained 27,290 segmented objects and 27,059 retained cells, of which 4,417
+were unassigned. The crop is part of this image. Results from the two regions
+are not independent replicates. See [Core03 commands](../examples/core03/README.md).
+
+## Additional CellSAM comparisons
+
+The general v1.2 checkpoint was also evaluated on all three MIBI melanoma
+fields and ten Aguado tonsil crops. With strict instance IoU greater than
+0.50, pooled F1 was 0.492 for melanoma and 0.592 for tonsil. The corresponding
+counts and scores are in `benchmark/results/mmscores.csv` and
+`benchmark/results/transfer/aguado/instances.csv`. These pooled values use
+combined counts. The main COMET breast table averages field scores.
+
+The two ImmuNet object archives retain both subtype and binary assignments.
+Repeating all 392 fits from the distributed measurements reproduced both sets
+of assignments. A separate matching solver confirmed the point-level scores.
+The prediction digests in `benchmark/results/transfer/audit/prediction_sha256.csv`
+cover both networks on 108 ImmuNet tiles and 10 Aguado fields.

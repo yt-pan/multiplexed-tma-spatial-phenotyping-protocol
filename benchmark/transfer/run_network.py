@@ -19,6 +19,9 @@ def publish(src,dest):
 
 def run(model,inputs,out):
     runner=Path(__file__).resolve().parents[1]/'models.py'
+    if model=='cpsam' and not (Path.home()/'.cellpose/models/cpsam').is_file():
+        from cellpose import models
+        models.cache_CPSAM_model_path()
     files=sorted(inputs.glob('*.npz'))
     if not files:raise ValueError('Empty input')
     out.mkdir(exist_ok=True,parents=True)
