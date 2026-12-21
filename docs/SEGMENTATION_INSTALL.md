@@ -83,23 +83,40 @@ whole-cell result only. Their `segmentation_manifest.csv` row records
 
 External results can be used without changing the pipeline code. Put the
 whole-cell labels in a directory with the same relative layout as the input,
-then provide the method directory. Provide the matching nuclear labels with
-`--precomputed-nucleus`.
+then provide the method directory. The name before `=` is a user-defined method
+ID such as `napari_manual`, `my_model_v2` or `external_labels`. It is used only
+to label output folders, filenames and provenance records. It does not select
+or invoke CellSAM or another built-in model. Provide matching nuclear labels
+with `--precomputed-nucleus` when they are available.
 
 ```bash
 bash scripts/step03_cell_segmentation/run_step03_segmentation_benchmark.sh \
   --input-dir ../run/02_tissue/Slide \
   --output-dir ../run/03_benchmark \
-  --methods cellsam \
-  --precomputed cellsam=$HOME/results/cellsam/cell_masks \
-  --precomputed-nucleus cellsam=$HOME/results/cellsam/nucleus_masks \
+  --methods napari_manual \
+  --precomputed napari_manual=$HOME/results/napari_manual/cell_masks \
+  --precomputed-nucleus napari_manual=$HOME/results/napari_manual/nucleus_masks \
   --metrics ground_truth \
   --ground-truth-dir ../annotations
 ```
 
 An external command can create both files by using the `{output}` and
-`{nucleus_output}` placeholders in `--method-command`. The command must write
-integer TIFF label images with the same shape as the source image.
+`{nucleus_output}` placeholders in `--method-command`. The name before `=` is
+again user-defined, for example `my_model_v2`. The command must write integer
+TIFF label images with the same shape as the source image.
+
+After a benchmark, an external result can be selected for Step 4 with the same
+ID. This copies the labelled mask into the standard Step 4 layout and passes it
+to Step 5 and the downstream marker-analysis steps.
+
+```bash
+bash scripts/step04_segmentation_benchmark/run_step04_cell_segmentation.sh \
+  --input-dir ../run/02_tissue/Slide \
+  --output-dir ../run/04_cells \
+  --final-method napari_manual \
+  --reuse-from ../run/03_benchmark \
+  --metrics none
+```
 
 ## CellSegmentationEvaluator requirements
 

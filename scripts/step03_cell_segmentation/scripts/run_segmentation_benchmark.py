@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -33,6 +34,36 @@ def parse_key_values(values: list[str] | None) -> dict[str, str]:
             raise ValueError(f"Expected method=value, found {value}")
         key, val = value.split("=", 1)
         result[key.casefold()] = val
+    return result
+
+
+CUSTOM_METHOD_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
+
+
+def resolve_requested_methods(value: str, registry: dict, external_names: set[str]) -> list[str]:
+    """Resolve built-in IDs and user-defined IDs backed by external results."""
+    if value.strip().casefold() == "all":
+        return list(DEFAULT_METHODS)
+    result = []
+    for token in value.split(","):
+        token = token.strip()
+        if not token:
+            continue
+        try:
+            resolved = resolve_methods(token)
+        except ValueError:
+            key = token.casefold()
+            if key not in external_names or not CUSTOM_METHOD_ID.fullmatch(key):
+                raise ValueError(
+                    f"Unknown segmentation method {token}. Use a registered method or provide "
+                    f"--precomputed {token}=DIR or --method-command {token}=COMMAND with a safe method ID."
+                )
+            resolved = [key]
+        for method in resolved:
+            if method not in result:
+                result.append(method)
+    if not result:
+        raise ValueError("At least one segmentation method is required")
     return result
 
 
@@ -293,9 +324,6 @@ def main() -> None:
         raise ValueError(f"Output directory is nonempty. Use a new directory or pass --overwrite: {args.output_dir}")
     registry = load_registry()["methods"]
     selected_final_method = choose_best_method(args.reuse_from) if args.mode == "final" and args.final_method == "auto" else args.final_method
-    methods = resolve_methods(selected_final_method if args.mode == "final" and selected_final_method else args.methods)
-    if args.mode == "final" and len(methods) != 1:
-        raise ValueError("Final mode requires exactly one --final-method")
     if args.metrics == "ground_truth" and not args.ground_truth_dir:
         raise ValueError("--metrics ground_truth requires --ground-truth-dir")
     if args.metrics in {"cse", "both"} and not args.evaluator_python:
@@ -305,6 +333,29 @@ def main() -> None:
     method_commands = parse_key_values(args.method_command)
     precomputed = parse_key_values(args.precomputed)
     precomputed_nucleus = parse_key_values(args.precomputed_nucleus)
+    external_names = set(precomputed) | set(method_commands)
+    invalid_external = [name for name in external_names if not CUSTOM_METHOD_ID.fullmatch(name)]
+    if invalid_external:
+        raise ValueError(f"External method IDs must match {CUSTOM_METHOD_ID.pattern}: {invalid_external}")
+    runtime_registry = dict(registry)
+    methods = resolve_requested_methods(
+        selected_final_method if args.mode == "final" and selected_final_method else args.methods,
+        registry,
+        external_names,
+    )
+    for method in methods:
+        if method not in runtime_registry:
+            runtime_registry[method] = {
+                "display_name": method,
+                "backend": "precomputed" if method in precomputed else "external_command",
+                "environment": "user-provided",
+                "package": "user-provided",
+                "version": "user-provided",
+                "checkpoint": "user-provided",
+                "provides_nucleus_mask": method in precomputed_nucleus,
+            }
+    if args.mode == "final" and len(methods) != 1:
+        raise ValueError("Final mode requires exactly one --final-method")
     source_files = discover(args.input_dir, args.file_pattern)
     selected, coverage = choose(source_files, args.sample_size, args.sample_fraction, args.seed)
     if args.mode == "final":
@@ -333,7 +384,7 @@ def main() -> None:
                     reused = True; reused_from = old["mask_path"]
             try:
                 if not reused:
-                    info = run_one(method, source, output_path, nucleus_output(output_path), args, method_python, method_checkpoints, method_commands, precomputed, precomputed_nucleus, registry)
+                    info = run_one(method, source, output_path, nucleus_output(output_path), args, method_python, method_checkpoints, method_commands, precomputed, precomputed_nucleus, runtime_registry)
                 else:
                     info = {"backend_status": "reused_from_step03", "reused_from": reused_from}
                     if nucleus_output(output_path).is_file():
@@ -383,7 +434,7 @@ def main() -> None:
         "schema_version": 2, "mode": args.mode, "methods": methods, "coverage": coverage,
         "source_count": len(source_files), "selected_count": len(selected), "seed": args.seed,
         "metrics": args.metrics, "ground_truth_dir": str(args.ground_truth_dir.resolve()) if args.ground_truth_dir else None,
-        "registry": {method: registry[method] for method in methods},
+        "registry": {method: runtime_registry[method] for method in methods},
         "method_python": method_python, "method_checkpoints": method_checkpoints,
         "method_checkpoint_sha256": {method: file_sha256_or_none(path) for method, path in method_checkpoints.items()},
         "method_commands": method_commands,

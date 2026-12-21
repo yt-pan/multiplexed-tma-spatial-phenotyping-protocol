@@ -14,6 +14,7 @@ Use this checklist before submitting the protocol and the public tutorial.
 - [x] Mamba creates the image environment and the selected segmentation environments.
 - [x] The method list is identical in the registry, installation guide, tutorial and command-line help.
 - [x] The seven available methods are CellSAM, Cellpose-SAM, Cellpose, StarDist, MEDIAR, InstanSeg and seeded watershed.
+- [x] External precomputed masks and external commands accept a separate user-defined method ID and record it without treating it as a built-in model.
 - [x] The recorded package versions, source revisions, checkpoint names and checkpoint hashes are copied into the run record.
 - [x] A small representative input has been run through each selected method with its documented interpreter and checkpoint.
 

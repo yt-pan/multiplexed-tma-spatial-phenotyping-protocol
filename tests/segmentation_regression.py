@@ -105,6 +105,29 @@ class SegmentationChecks(unittest.TestCase):
             summary = json.loads((final / "step03_or_step04_summary.json").read_text(encoding="utf-8"))
             self.assertEqual(summary["ok"], 3)
 
+    def test_external_method_name_for_precomputed_masks(self):
+        import subprocess, sys
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            inp, masks, out = (root / x for x in ["input", "masks", "out"])
+            inp.mkdir(); masks.mkdir()
+            image = np.zeros((2, 32, 32), dtype=np.uint16)
+            tifffile.imwrite(inp / "field.tiff", image, metadata={"axes": "CYX"})
+            mask = np.zeros((32, 32), dtype=np.uint16)
+            mask[5:15, 6:18] = 7
+            tifffile.imwrite(masks / "field_external_mask.tiff", mask)
+            runner = SCRIPT_ROOT / "run_segmentation_benchmark.py"
+            subprocess.run([
+                sys.executable, str(runner), "--input-dir", str(inp), "--output-dir", str(out),
+                "--methods", "napari_manual", "--precomputed", f"napari_manual={masks}",
+                "--metrics", "none",
+            ], check=True)
+            manifest = (out / "segmentation_manifest.csv").read_text(encoding="utf-8")
+            self.assertIn("napari_manual", manifest)
+            self.assertIn("precomputed", manifest)
+            provenance = json.loads((out / "segmentation_provenance.json").read_text(encoding="utf-8"))
+            self.assertEqual(provenance["registry"]["napari_manual"]["backend"], "precomputed")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
