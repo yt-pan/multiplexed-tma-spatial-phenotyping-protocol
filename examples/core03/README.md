@@ -5,20 +5,17 @@ Start at the Protocol root after [installation](../../docs/INSTALL.md). Keep the
 ## A. Crop supplied with this release
 
 ~~~bash
-python examples/core03/replay.py --output ../crop
-python examples/core03/compare.py ../crop
+python examples/core03/replay.py --output ../crop --final-method watershed --rscript "$HOME/.cache/comet-tma/envs/celesta/bin/Rscript"
 ~~~
 
-The 16-channel image in crop.ome.tif is a full-resolution crop of [Core03](https://zenodo.org/records/21713660), with the original plane order and 0.28 µm calibration. See download.json, input_bounds.json, source_channels.csv, panel.json and signature.csv here. Two-dimensional arrays use row then column. Pixel centroids in the export are x right, y down from (0,0). Add (650,1510) to recover source-core x and y. Multiplication by 0.28 then gives µm. No slide offset is known.
+The 16-channel image in crop.ome.tif is a full-resolution crop of [Core03](https://zenodo.org/records/21713660), with the original plane order and 0.28 µm calibration. The default tutorial route builds the tissue image from all 16 channels, uses the included seeded-watershed method for Step 4 and measures all 15 protein channels in Steps 7–10. See download.json, input_bounds.json, source_channels.csv, panel.json and signature.csv here. Two-dimensional arrays use row then column. Pixel centroids in the export are x right, y down from (0,0). Add (650,1510) to recover source-core x and y. Multiplication by 0.28 then gives µm. No slide offset is known.
 
 ## B. Reconstruct the input or use the entire core
 
 ~~~bash
 python examples/core03/fetch.py ../core03.ome.tif
-python examples/core03/replay.py --source ../core03.ome.tif --output ../reconstructed
-python examples/core03/compare.py ../reconstructed
-python examples/core03/replay.py --source ../core03.ome.tif --full --output ../full
-python examples/core03/compare.py ../full
+python examples/core03/replay.py --source ../core03.ome.tif --output ../reconstructed --final-method watershed --rscript "$HOME/.cache/comet-tma/envs/celesta/bin/Rscript"
+python examples/core03/replay.py --source ../core03.ome.tif --full --output ../full --final-method watershed --rscript "$HOME/.cache/comet-tma/envs/celesta/bin/Rscript"
 ~~~
 
 If HTTP byte ranges are unavailable, obtain COMET_ome_tiff.zip from the source record and extract COMET_ome_tiff/core03_comet.ome.tif as ../core03.ome.tif. The SHA-256 of the original member must match download.json. Regenerated OME files may have different UUIDs. Compare pixel labels and numbers in tables.
@@ -28,7 +25,7 @@ If HTTP byte ranges are unavailable, obtain COMET_ome_tiff.zip from the source r
 Obtain TMA_downstream_analysis.ome.tiff through the [Lunaphore download center](https://lunaphore.com/download-center-tma-downstream-analysis/) and place it one directory above Protocol. Follow the provider’s conditions. This is a preprocessed 21-channel file of approximately 45 GB. The coordinates in data/input/core_coordinates/TMA_downstream_analysis.csv include absent positions. B1 is the half-open rectangle x = [4325,8435), y = [9935,14045). Offset the exported local centroids before conversion to micrometres. The calibration is 0.23 µm per pixel.
 
 ~~~bash
-python examples/core03/replay.py --b1 --output ../lung --source ../TMA_downstream_analysis.ome.tiff
+python examples/core03/replay.py --b1 --output ../lung --source ../TMA_downstream_analysis.ome.tiff --final-method watershed --rscript "$HOME/.cache/comet-tma/envs/celesta/bin/Rscript"
 python examples/core03/compare.py ../lung
 ~~~
 
@@ -59,3 +56,18 @@ Step 4 writes geometry/<method>/<relative mask path>.csv. The replay verifies St
 Pass only augmented TIFFs to Step 7. The program no longer skips images by name. Every selected TIFF needs a cell_mask channel. Review step07_feature_manifest.csv before using the output. Step 9 requires slide_id and core_id on every row, with a single complete pair. Supply real provenance from the acquisition or measurement table. Do not infer groups from underscores in composite identifiers. Use a new directory after a failed run.
 
 For exports from genuinely separate cores only, run python examples/core03/combine.py combined.csv path1/spatial_phenotypes.csv path2/spatial_phenotypes.csv. The command checks for reused cores and cell identifiers. Keep (slide_id, core_id) as a grouping key in all downstream spatial analyses. This utility does not test physical overlap of distinct acquisitions. Never pool different segmentations of the same region as separate specimens.
+
+## Full-marker Core03 result
+
+The current full-marker run starts from the bundled crop and executes the
+actual Step 2, Step 4, Step 5 and Steps 7–11 file chain. It uses seeded
+watershed for the selected cell mask because the historical CellSAM v1.1
+checkpoint is not distributed with this package. The compact result directory
+is `benchmark/results/validation_primary/core03_crop/fullmarker_watershed/`.
+It contains the all-marker feature table, filtered table, CELESTA input,
+assignment table, spatial export, hashes and provenance.
+
+The run produced 1,062 segmented objects, retained 793 cells after the area
+filter and passed 793 matching cell IDs into Step 11. The signature contains
+all 15 protein measurements. The resulting labels are broad marker-defined
+classes, and Core03 has no independent cell-level ground truth.

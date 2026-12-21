@@ -26,14 +26,16 @@ export IM="$COMET_TMA_ENV_ROOT/images/bin/python"
 "$IM" benchmark/transfer/crosscheck.py
 ```
 
-The public crop replay requires the image environment, R, CellSAM, the matching CellSAM v1.1 weights and an activated CELESTA installation.
+The public crop replay uses the included seeded-watershed baseline and the
+CELESTA environment. CellSAM remains an optional segmentation method when its
+checkpoint is available.
 
 ```bash
 export COMET_TMA_ENV_ROOT="${COMET_TMA_ENV_ROOT:-$HOME/.cache/comet-tma/envs}"
 export IM="$COMET_TMA_ENV_ROOT/images/bin/python"
-export CELLSAM_PYTHON_BIN="$COMET_TMA_ENV_ROOT/cellsam/bin/python"
-"$IM" examples/core03/replay.py --output ../crop
-"$IM" examples/core03/compare.py ../crop
+"$IM" examples/core03/replay.py --output ../crop \
+  --final-method watershed \
+  --rscript "$COMET_TMA_ENV_ROOT/celesta/bin/Rscript"
 ```
 
 The release archive is [COMET-TMA-1.0.0-rc.8.zip](release-assets/COMET-TMA-1.0.0-rc.8.zip). Its SHA-256 is recorded in [COMET-TMA-1.0.0-rc.8.sha256](release-assets/COMET-TMA-1.0.0-rc.8.sha256). The review bundle, manuscript files and internal author checklist remain in the submission workspace and are not part of this public code repository.

@@ -40,12 +40,12 @@ The 22 regression tests cover marker scaling, sparse point matching, tied signal
 
 ## rc.3 scope
 
-The retained full Core03 and B1 Step 3 and Step 5 images were used to rerun revised Step 4 and Steps 7–11. This checks the changed paths without repeating those two upstream inferences. Step 4 now also exports geometry. Stage timing tables in the supplement refer to the earlier profiling runs. The separate rc.3 crop replay and regression tests were retained as comparisons. See [additional analyses](../benchmark/EXTENDED.md).
+The current Core03 full-marker run starts from the bundled raw crop and executes Step 2, Step 4, Step 5 and Steps 7–11 in sequence. It measures all 15 protein channels and uses the included seeded-watershed baseline for the selected cell mask. The separate historical reference tables remain as audit records. The B1 validation and the external transfer checks are retained separately. See [additional analyses](../benchmark/EXTENDED.md).
 
 
 ## rc.4 scope
 
-The new Step 9 option is opt-in. The default preserves raw values. The Core03 and B1 control settings, signatures, crop pixels and reference files remain unchanged. The full Core03 and lung B1 runs reused retained Step 3 and 5 images for reruns of Steps 4 and 7–11. See the [transfer checks](../benchmark/transfer/README.md) for the independent external measurements. The three additional comparisons use different endpoints.
+The new Step 9 option is opt-in. The default preserves raw values. Core03 now has a full-marker signature with all 15 protein measurements. The full-marker result is retained under `benchmark/results/validation_primary/core03_crop/fullmarker_watershed/`. See the [transfer checks](../benchmark/transfer/README.md) for the independent external measurements. The three additional comparisons use different endpoints.
 
 * Whole-cell labels in ten additional tonsil crops test instance agreement, including frame-touching cells.
 * A fixed-mask marker evaluation covers all 15 Pan-M fields. Only the separate ImmuNet comparison uses T and B points as references. It includes all 98 CD20 tiles. Ten CD56 tiles contribute only to localization. The trial tests two classes and sparse annotation positions.
@@ -56,7 +56,7 @@ GPU results and mixture assignments can depend on software and hardware. Preserv
 
 ## rc.6 scope
 
-Step 3 now provides an optional multi-method cell-segmentation benchmark. It supports deterministic subsets or full input, records package and checkpoint identities, computes instance metrics when ground truth is supplied, and can call CellSegmentationEvaluator when paired labels are available. The public CD45 comparison includes CellSAM, Cellpose-SAM, ordinary Cellpose with the Cellpose 3.x `cyto3` model, StarDist with `2D_versatile_fluo`, MEDIAR, InstanSeg with `fluorescence_nuclei_and_cells`, and seeded watershed. Step 4 reuses complete matching Step 3 masks and computes only missing inputs for a partial benchmark. The released Core03 crop replay with the default CellSAM path remains exactly equal to the retained tissue map, instance map and six reference tables.
+Step 3 now provides an optional multi-method cell-segmentation benchmark. It supports deterministic subsets or full input, records package and checkpoint identities, computes instance metrics when ground truth is supplied, and can call CellSegmentationEvaluator when paired labels are available. The public CD45 comparison includes CellSAM, Cellpose-SAM, ordinary Cellpose with the Cellpose 3.x `cyto3` model, StarDist with `2D_versatile_fluo`, MEDIAR, InstanSeg with `fluorescence_nuclei_and_cells`, and seeded watershed. Step 4 reuses complete matching Step 3 masks and computes only missing inputs for a partial benchmark. The current Core03 tutorial route uses seeded watershed and carries all 15 protein measurements into the full-marker CELESTA analysis. CellSAM remains an optional route when its checkpoint is available.
 
 ## rc.7 scope
 

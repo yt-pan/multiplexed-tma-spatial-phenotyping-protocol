@@ -1,0 +1,11 @@
+{
+  "cell_assignment_csv": "fullmarker_watershed/10_celesta/celesta_cell_assignments.csv",
+  "singlecell_csv": "fullmarker_watershed/08_qc/for_export.csv",
+  "cells_written": 793,
+  "assignment_cell_id_col": "cell_id",
+  "feature_cell_id_col": "unique_cell_id",
+  "phenotype_col": "Final cell type",
+  "x_col": "centroid_x",
+  "y_col": "centroid_y",
+  "image_col": "unique_core_id"
+}

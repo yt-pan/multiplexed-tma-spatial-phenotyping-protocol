@@ -22,7 +22,7 @@ Companion to *Protocol for spatial phenotyping of multiplexed COMET tissue micro
 ## Start here
 
 1. Extract the entire Protocol folder and open a Bash shell there. Keep the folder structure intact. Verify its files with `sha256sum -c SHA256SUMS.txt` before running anything.
-2. Follow [installation](docs/INSTALL.md). The offline benchmark uses the image environment alone. The regression suite also uses Rscript. Image-to-table inference requires CellSAM, the matching weights and R with CELESTA. The optional multi-method segmentation benchmark has separate environments listed in [the segmentation guide](docs/SEGMENTATION_INSTALL.md).
+2. Follow [installation](docs/INSTALL.md). The offline benchmark uses the image environment alone. The regression suite also uses Rscript. The bundled Core03 image-to-table example uses the included seeded-watershed method and R with CELESTA. CellSAM is an optional final-segmentation method and requires its own checkpoint. The optional multi-method segmentation benchmark has separate environments listed in [the segmentation guide](docs/SEGMENTATION_INSTALL.md).
 3. Use [the worked examples](examples/core03/README.md) for small, full-core and whole-slide runs. Use the [benchmark instructions](benchmark/README.md) to rerun predictions and phenotype checks.
 
 ~~~bash
@@ -31,15 +31,16 @@ export IM="$COMET_TMA_ENV_ROOT/images/bin/python"
 "$IM" benchmark/offline.py
 "$IM" benchmark/figures.py benchmark/results ../redrawn
 "$IM" tests/regression.py
-"$IM" examples/core03/replay.py --output ../crop
-"$IM" examples/core03/compare.py ../crop
+"$IM" examples/core03/replay.py --output ../crop \
+    --final-method watershed \
+    --rscript "$COMET_TMA_ENV_ROOT/celesta/bin/Rscript"
 ~~~
 
 Run these commands from the extracted Protocol directory using Python from the image environment. Each inference run requires a new output directory. Keep the outputs separate from the release. A normal run does not need changes to the scripts. Actual stage commands and stdout/stderr are written to numbered logs.
 
 | Input | Shape in pixels (Y × X) | Tissue pixels | Instances | Rows after QC | Algorithmic Unknown |
 |---|---:|---:|---:|---:|---:|
-| Bundled Core03 region | 960 × 960 | 857,889 | 1,681 | 1,640 | 183 |
+| Bundled Core03 region | 960 × 960 | 844,226 | 1,062 | 793 | 79 |
 | Full Core03 | 4,414 × 4,433 | 14,009,919 | 26,620 | 26,377 | 5,963 |
 | Lung B1 | 4,110 × 4,110 | 6,058,806 | 3,392 | 3,319 | 281 |
 

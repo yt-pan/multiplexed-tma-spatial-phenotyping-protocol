@@ -1,0 +1,2 @@
+input_path,output_path,saved_mode,best_method,tissue_fraction,tissue_pixels,image_pixels,tissue_fraction_of_image,tissue_channel_mode,tissue_channel_label
+fullmarker_watershed/01_input/DUCHINI2026/DUCHINI2026_core03crop.tiff,fullmarker_watershed/02_tissue/DUCHINI2026/DUCHINI2026_core03crop.tiff,full_stack_with_tissue_mask_channel,Otsu+Circle,1.1664656295639222,844226,921600,0.9160438368055556,all_channels,All channels (16) RMS P1-P99

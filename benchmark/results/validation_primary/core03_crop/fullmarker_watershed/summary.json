@@ -1,0 +1,76 @@
+{
+  "mode": "crop",
+  "shape_yx": [
+    960,
+    960
+  ],
+  "tissue_pixels": 844226,
+  "tissue_fraction_of_image": 0.9160438368055556,
+  "segmented_cells": 1062,
+  "maximum_label": 1062,
+  "merged_dtype": "uint16",
+  "label_pixels_and_original_channels_verified": true,
+  "retained_cells": 793,
+  "removed_cells": 269,
+  "phenotype_counts": {
+    "CD20+ B cells": 324,
+    "CD66+ myeloid-like cells": 286,
+    "Unknown": 79,
+    "Podoplanin+ stromal-like cells": 57,
+    "\u03b1SMA+ stromal-like cells": 19,
+    "CK8+ E-cadherin+ epithelial cells": 15,
+    "CD1c+ CD206+ myeloid-like cells": 6,
+    "Other non-leukocyte cells": 4,
+    "Other CD45+ leukocytes": 3
+  },
+  "timings": {
+    "06": {
+      "status": "skipped, no calibrated pairs"
+    },
+    "02": {
+      "sampled_tree_RSS_MiB": 724,
+      "seconds": 25.71,
+      "exit": 0
+    },
+    "04": {
+      "sampled_tree_RSS_MiB": 200,
+      "seconds": 1.01,
+      "exit": 0
+    },
+    "05": {
+      "sampled_tree_RSS_MiB": 343,
+      "seconds": 1.61,
+      "exit": 0
+    },
+    "07": {
+      "sampled_tree_RSS_MiB": 172,
+      "seconds": 3.01,
+      "exit": 0
+    },
+    "08": {
+      "sampled_tree_RSS_MiB": 103,
+      "seconds": 0.8,
+      "exit": 0
+    },
+    "09": {
+      "sampled_tree_RSS_MiB": 95,
+      "seconds": 0.6,
+      "exit": 0
+    },
+    "04_qc": {
+      "sampled_tree_RSS_MiB": 146,
+      "seconds": 0.8,
+      "exit": 0
+    },
+    "10": {
+      "sampled_tree_RSS_MiB": 280,
+      "seconds": 1.61,
+      "exit": 0
+    },
+    "11": {
+      "sampled_tree_RSS_MiB": 1,
+      "seconds": 0.2,
+      "exit": 0
+    }
+  }
+}

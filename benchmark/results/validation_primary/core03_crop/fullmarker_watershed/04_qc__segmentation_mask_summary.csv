@@ -1,0 +1,2 @@
+area_mean,area_median,area_p05,area_p95,cell_count,centroid_inside_other_ids,centroid_outside_ids,coverage_fraction,foreground_pixels,height,mask_path,method,multi_component_ids,outside_largest_10pct_ids,relative_path,width
+376.21751412429376,212.0,2.0,1017.9499999999999,1062,2,22,0.43353190104166667,399543,960,fullmarker_watershed/04_cells/watershed/DUCHINI2026_core03crop_watershed_cell_mask.tiff,watershed,0,0,DUCHINI2026_core03crop_watershed_cell_mask.tiff,960

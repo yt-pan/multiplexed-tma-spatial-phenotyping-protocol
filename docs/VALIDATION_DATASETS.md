@@ -8,7 +8,7 @@ format permits it.
 
 | Task | Dataset | Public source and contents | Use in the release |
 |---|---|---|---|
-| End-to-end workflow | Core03 crop | A 960 × 960 crop from the public COMET Core03 OME-TIFF in [Zenodo record 21713660](https://zenodo.org/records/21713660). The crop is defined by `examples/core03/input_bounds.json` and retains the original 16-channel order and 0.28 µm calibration. | Complete tutorial example from tissue selection through spatial export. It has no independent cell annotation, so Step 3 records mask summaries and does not claim reference accuracy. |
+| End-to-end workflow | Core03 crop | A 960 × 960 crop from the public COMET Core03 OME-TIFF in [Zenodo record 21713660](https://zenodo.org/records/21713660). The crop is defined by `examples/core03/input_bounds.json` and retains the original 16-channel order and 0.28 µm calibration. | Complete tutorial example from tissue selection through spatial export. The current full-marker route measures all 15 protein channels and uses seeded watershed for the selected cell mask. It has no independent cell annotation, so the run does not claim reference accuracy. |
 | Cell segmentation | COMET breast fields NS22, NS58 and NS93 | Three public Lunaphore breast fields with matching reference label images in `benchmark/results/he/`. All methods receive the same nuclear channel and the same CD45 channel. | Full comparison of CellSAM, Cellpose-SAM, Cellpose, StarDist, MEDIAR, InstanSeg and seeded watershed. The reference labels support instance F1, precision, recall, mean IoU, foreground IoU, Dice, PQ, split and merge counts. |
 | Cell-type assignment | ImmuNet validation split | 108 public validation tiles from the ImmuNet data release. Ninety-eight CD20 tiles contain 5,620 labeled T/B points. Ten CD56 prostate tiles support localization checks and are excluded from the two-class score. | Full comparison of the published CellSAM and Cellpose-SAM segmentation paths followed by marker measurement and phenotype assignment. Results are scored against the provider point labels. |
 | Tissue segmentation | TwI/MSKCC PD-L1 lung collection | 32 public lung images with provider polygon annotations obtained from the pinned Zenodo records used by `benchmark/transfer/lung_data.py`. | Full tissue-mask comparison using polygon rasterization, Dice and annotation-geometry audit. |
@@ -55,3 +55,10 @@ whole-cell and nuclear masks, and CellSegmentationEvaluator gave a QualityScore
 of 1.2519 with 0.9070 of cells matched to nuclei. These reference-free values
 are kept separate from the ground-truth metrics reported for the COMET breast
 fields.
+
+The full-marker Core03 workflow is retained separately under
+`benchmark/results/validation_primary/core03_crop/fullmarker_watershed/`. It
+contains 1,062 segmented objects, 793 retained cells and 15 protein columns in
+the CELESTA input. The eight output classes are marker-defined broad classes.
+Several channels are broadly positive or sparse in this crop, so these labels
+do not provide independently annotated cell-type validation.

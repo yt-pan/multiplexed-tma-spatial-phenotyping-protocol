@@ -1,0 +1,72 @@
+{
+  "dataset": "COMET Core03 crop",
+  "source_input": "examples/core03/crop.ome.tif",
+  "source_sha256": "33e9a557aec35aa6dc6d4d340757096d76c28e6d27db5cb8419a560775fc07e9",
+  "source_shape_cyx": [
+    16,
+    960,
+    960
+  ],
+  "pipeline_run": "examples/core03/replay.py --final-method watershed",
+  "execution": "full crop from bundled raw input through Steps 2, 4, 5, 7, 8, 9, 10 and 11",
+  "step_3": "not run in this final route. Step 4 used the included seeded-watershed implementation as the selected method",
+  "step_6": "not applicable because Core03 has no calibrated background pair",
+  "cell_segmentation_method": "seeded watershed",
+  "cell_mask_sha256": "f8349e7134de091d2854334dd3215a3db9cf30c95618303cd90616b4064a2c48",
+  "segmented_cells": 1062,
+  "retained_cells": 793,
+  "removed_cells": 269,
+  "markers_extracted": [
+    "CK8 - TRITC",
+    "VEGF - TRITC",
+    "CD45RA - TRITC",
+    "vimentin - TRITC",
+    "E-Cadherin - TRITC",
+    "CD1c - TRITC",
+    "IL-10 - TRITC",
+    "podoplanin - FITC",
+    "FXIIIa - FITC",
+    "CD66 - FITC",
+    "CD20 - TRITC",
+    "αSMA - TRITC",
+    "CD45 - TRITC",
+    "HepPar1 - TRITC",
+    "CD206 - TRITC"
+  ],
+  "marker_count": 15,
+  "signature_rows": 8,
+  "signature_file": "examples/core03/signature.csv",
+  "celesta_seed": 17,
+  "celesta_max_iteration": 10,
+  "celesta_cell_change_threshold": 0.01,
+  "phenotype_counts": {
+    "CD20+ B cells": 324,
+    "CD66+ myeloid-like cells": 286,
+    "Unknown": 79,
+    "Podoplanin+ stromal-like cells": 57,
+    "αSMA+ stromal-like cells": 19,
+    "CK8+ E-cadherin+ epithelial cells": 15,
+    "CD1c+ CD206+ myeloid-like cells": 6,
+    "Other non-leukocyte cells": 4,
+    "Other CD45+ leukocytes": 3
+  },
+  "id_checks": {
+    "features": 1062,
+    "qc": 793,
+    "assignments": 793,
+    "scope_export": 793,
+    "assignment_ids_match_qc": true,
+    "scope_ids_match_assignments": true
+  },
+  "limitations": [
+    "Core03 has no independent cell-level ground truth.",
+    "The signature uses all 15 protein measurements, but several markers are broadly positive or sparse in this crop.",
+    "Phenotype labels are marker-defined broad classes and should not be read as independently annotated cell types.",
+    "The old CellSAM v1.1 checkpoint was not used in this run because the historical public download endpoint is unavailable. This run uses the public seeded-watershed baseline."
+  ],
+  "output_sha256": {
+    "summary.json": "2311c6ceb61a284633e6ea7b3243c561291dc43b6f8eb6c10cda891b00595b1f",
+    "10_celesta__celesta_cell_assignments.csv": "4b247e795fa2baf11a0d47fc2a6c9525a354fd2b764c2dcec7063ca508361fe2",
+    "11_export__scope_input.csv": "02b80a9399fd5d54e0037ac484c97c6702218d04acc7c20ef1607ab27893a3f8"
+  }
+}

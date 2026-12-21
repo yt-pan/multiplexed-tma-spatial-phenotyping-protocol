@@ -1,0 +1,52 @@
+{
+  "singlecell_csv": "fullmarker_watershed/08_qc/filtered_singlecell.csv",
+  "signature_matrix": "/mnt/c/Users/kiri/OneDrive/PJ/comet_tma/publish_work/protocol_release_tree/examples/core03/signature.csv",
+  "cell_id_col": "unique_cell_id",
+  "coordinate_columns": [
+    "centroid_y",
+    "centroid_x"
+  ],
+  "slide_id": "DUCHINI2026",
+  "core_id": "core03crop",
+  "cells": 793,
+  "markers_in_signature": 15,
+  "markers_included": [
+    "CK8 - TRITC",
+    "VEGF - TRITC",
+    "CD45RA - TRITC",
+    "vimentin - TRITC",
+    "E-Cadherin - TRITC",
+    "CD1c - TRITC",
+    "IL-10 - TRITC",
+    "podoplanin - FITC",
+    "FXIIIa - FITC",
+    "CD66 - FITC",
+    "CD20 - TRITC",
+    "\u03b1SMA - TRITC",
+    "CD45 - TRITC",
+    "HepPar1 - TRITC",
+    "CD206 - TRITC"
+  ],
+  "signature_markers_missing_in_cells": [],
+  "signature_markers_present_but_not_included": [],
+  "fill_missing": null,
+  "imputed_measurements_by_marker": {},
+  "marker_units": "raw",
+  "marker_multipliers": {
+    "CK8 - TRITC": 1.0,
+    "VEGF - TRITC": 1.0,
+    "CD45RA - TRITC": 1.0,
+    "vimentin - TRITC": 1.0,
+    "E-Cadherin - TRITC": 1.0,
+    "CD1c - TRITC": 1.0,
+    "IL-10 - TRITC": 1.0,
+    "podoplanin - FITC": 1.0,
+    "FXIIIa - FITC": 1.0,
+    "CD66 - FITC": 1.0,
+    "CD20 - TRITC": 1.0,
+    "\u03b1SMA - TRITC": 1.0,
+    "CD45 - TRITC": 1.0,
+    "HepPar1 - TRITC": 1.0,
+    "CD206 - TRITC": 1.0
+  }
+}

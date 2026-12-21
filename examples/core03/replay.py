@@ -95,9 +95,9 @@ def prepare(source, target, full):
                      metadata={"axes": "CYX", "Channel": {"Name": names}, **calibration})
 
 
-def verify(output, folders, filename, stem, panel, full, timings):
+def verify(output, folders, filename, stem, panel, full, timings, final_method):
     raw, tissue, mask, merged, features, qc, prepared, assignments = folders
-    original_labels = tifffile.imread(mask / f"{stem}_cellsam_cell_mask.tiff")
+    original_labels = tifffile.imread(mask / f"{stem}_{final_method}_cell_mask.tiff")
     counts = np.bincount(original_labels.ravel())
     ids = np.flatnonzero(counts[1:]) + 1
     with tifffile.TiffFile(merged / filename) as image, tifffile.TiffFile(raw / filename) as source:
@@ -139,7 +139,7 @@ def verify(output, folders, filename, stem, panel, full, timings):
     if (not np.allclose(aligned[["X","Y"]],spatial[["centroid_x","centroid_y"]],atol=1e-8,rtol=0)
         or not np.array_equal(aligned.Celltype,spatial["Final cell type"])):
         raise ValueError("Step 11 changed coordinates or labels")
-    geometry_file,=list((output/"04_qc/geometry/cellsam").rglob("*.csv"))
+    geometry_file,=list((output/f"04_qc/geometry/{final_method}").rglob("*.csv"))
     geometry=pd.read_csv(geometry_file).set_index("cell_id",verify_integrity=True)
     if set(geometry.index)!=set(ids):raise ValueError("Step 4 ID mismatch")
     retained=geometry.loc[spatial.cell_id]
@@ -187,6 +187,8 @@ def main():
     parser.add_argument("--benchmark-ground-truth-dir", type=Path, default=None)
     parser.add_argument("--benchmark-evaluator-python", default=None)
     parser.add_argument("--benchmark-method-python", action="append", default=[])
+    parser.add_argument("--final-method", default="watershed",
+                        help="Method used for the Step 4 mask. The bundled route uses seeded watershed.")
     parser.add_argument("--benchmark-metrics", choices=["auto", "ground_truth", "cse", "both", "none"], default="auto")
     args = parser.parse_args()
     output = args.output.resolve()
@@ -205,7 +207,7 @@ def main():
     raw = output / "01_input" / slide
     tissue = output / "02_tissue" / slide
     benchmark = output / "03_benchmark"
-    mask = output / "04_cells" / "cellsam"
+    mask = output / "04_cells" / args.final_method.lower()
     merged = output / "05_merged" / slide
     features, qc, prepared, assignments = (output / name for name in
         ("07_features", "08_qc", "09_prepared", "10_celesta"))
@@ -231,10 +233,14 @@ def main():
         raw.mkdir(parents=True)
         shutil.copyfile(bundled,raw/filename)
     select = ",".join(panel["signature_markers"])
-    weights=Path(args.model).resolve() if args.model else Path.home()/".cellsam_assets/cellsam_base_v1.1.pt"
-    if file_sha256(weights)!="fc09b0c4ed0351fd9e61c0e12f465fd3053ea381080f1eda601984011758cce4":
-        raise ValueError("Use the tested CellSAM v1.1 checkpoint")
-    model=["--model_path",weights]
+    final_method = args.final_method.lower()
+    if final_method not in {"cellsam", "watershed"}:
+        raise ValueError("--final-method must be cellsam or watershed")
+    weights = None
+    if final_method == "cellsam":
+        weights=Path(args.model).resolve() if args.model else Path.home()/".cellsam_assets/cellsam_base_v1.1.pt"
+        if file_sha256(weights)!="fc09b0c4ed0351fd9e61c0e12f465fd3053ea381080f1eda601984011758cce4":
+            raise ValueError("Use the tested CellSAM v1.1 checkpoint")
     jobs = [("02", "tissue_segmentation/run_step02_tissue_segmentation.sh",
              ["--input_dir", raw, "--output_dir", tissue, "--qc_dir", output / "02_qc",
               "--dapi_index", 0, "--use_all_channels_for_tissue", "--tissue_channel_indices",
@@ -260,19 +266,20 @@ def main():
         for item in args.benchmark_method_python:
             benchmark_options += ["--method-python", item]
         jobs.append(("03", "cell_segmentation/run_step03_segmentation_benchmark.sh", benchmark_options))
-    final_options = ["--input-dir", tissue, "--output-dir", output / "04_cells", "--final-method", "cellsam",
+    final_options = ["--input-dir", tissue, "--output-dir", output / "04_cells", "--final-method", final_method,
                      "--metrics", "none", "--input-has-tissue-mask", "--nuclear-index", panel["dapi_index"],
                      "--support-index", panel["support_index"], "--tissue-mask-index", -1]
     if args.benchmark_methods:
         final_options += ["--reuse-from", benchmark]
-    final_options += ["--checkpoint", weights]
-    if os.environ.get("CELLSAM_PYTHON_BIN"):
+    if final_method == "cellsam":
+        final_options += ["--checkpoint", weights]
+    if final_method == "cellsam" and os.environ.get("CELLSAM_PYTHON_BIN"):
         final_options += ["--method-python", f"cellsam={os.environ['CELLSAM_PYTHON_BIN']}"]
     jobs += [("04", "segmentation_benchmark/run_step04_cell_segmentation.sh", final_options)]
     jobs += [
         ("05", "merge_channels/run_step05_merge_channels.sh",
          ["--raw_core_dir", raw, "--tissue_dir", tissue, "--cell_mask_dir", mask,
-          "--cell_mask_suffix", "cellsam_cell_mask.tiff", "--output_dir", merged, "--qc_dir", output / "05_qc", "--dye_map_json",
+          "--cell_mask_suffix", f"{final_method}_cell_mask.tiff", "--output_dir", merged, "--qc_dir", output / "05_qc", "--dye_map_json",
           ROOT / "data/input/metadata/dye_map_none.json", "--n_workers", 1]),
         ("07", "single_cell_features/run_step07_single_cell_features.sh",
          ["--input_dir", merged, "--file_pattern", filename, "--output_dir", features,
@@ -290,7 +297,7 @@ def main():
     for stage, wrapper, options in jobs:
         timings[stage] = run(args, output, stage, [args.bash, f"scripts/step{stage}_{wrapper}", *options])
     timings["04_qc"] = run(args, output, "04_qc", [args.bash, "scripts/step04_segmentation_benchmark/run_step04_segmentation_benchmark.sh",
-        "--mask_dir", f"cellsam={mask}", "--image_dir", raw, "--output_dir", output / "04_qc"])
+        "--mask_dir", f"{final_method}={mask}", "--image_dir", raw, "--output_dir", output / "04_qc"])
     timings["10"] = run(args, output, "10", [args.rscript, "scripts/step10_celesta/run_celesta.R",
         "--input_table", prepared / "celesta_input.csv", "--signature_matrix", prepared / "celesta_signature_matrix.csv",
         "--output_dir", assignments, "--project_title", stem, "--max_iteration", 10,
@@ -303,7 +310,7 @@ def main():
         "--output_dir",output/"11_export","--assignment_cell_id_col","cell_id","--feature_cell_id_col","unique_cell_id",
         "--image_col","unique_core_id","--phenotype_col","Final cell type","--x_col","centroid_x","--y_col","centroid_y"])
     verify(output, (raw, tissue, mask, merged, features, qc, prepared, assignments), filename, stem,
-           panel, args.full, timings)
+           panel, args.full, timings, final_method)
 
 
 if __name__ == "__main__":

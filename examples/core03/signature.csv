@@ -1,4 +1,9 @@
-Cell_type,Lineage_level,CD45 - TRITC,CD20 - TRITC,E-Cadherin - TRITC
-CD20+ B cells,1_0_1,1,1,0
-Other CD45+ leukocytes,1_0_2,1,0,0
-E-cadherin+ epithelium,1_0_3,0,0,1
+Cell_type,Lineage_level,CK8 - TRITC,VEGF - TRITC,CD45RA - TRITC,vimentin - TRITC,E-Cadherin - TRITC,CD1c - TRITC,IL-10 - TRITC,podoplanin - FITC,FXIIIa - FITC,CD66 - FITC,CD20 - TRITC,αSMA - TRITC,CD45 - TRITC,HepPar1 - TRITC,CD206 - TRITC
+CK8+ E-cadherin+ epithelial cells,1_0_1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+CD20+ B cells,1_0_2,0,0,1,0,0,0,0,0,0,0,1,0,1,0,0
+CD1c+ CD206+ myeloid-like cells,1_0_3,0,0,1,0,0,1,0,0,0,1,0,0,1,0,1
+CD66+ myeloid-like cells,1_0_4,0,0,1,0,0,0,0,0,0,1,0,0,1,0,0
+Podoplanin+ stromal-like cells,1_0_5,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0
+αSMA+ stromal-like cells,1_0_6,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0
+Other CD45+ leukocytes,1_0_7,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0
+Other non-leukocyte cells,1_0_8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

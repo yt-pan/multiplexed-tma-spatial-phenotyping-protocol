@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "mode": "final",
+  "methods": [
+    "watershed"
+  ],
+  "coverage": "full",
+  "source_count": 1,
+  "selected_count": 1,
+  "seed": 17,
+  "metrics": "none",
+  "ground_truth_dir": null,
+  "registry": {
+    "watershed": {
+      "display_name": "Seeded watershed",
+      "backend": "watershed",
+      "environment": "image",
+      "package": "scikit-image version recorded by the image inventory",
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "citation": "Protocol baseline using scikit-image watershed",
+      "status": "tested_in_rc7",
+      "provides_nucleus_mask": false
+    }
+  },
+  "method_python": {},
+  "method_checkpoints": {},
+  "method_checkpoint_sha256": {},
+  "method_commands": {},
+  "nucleus_mask_dir": null,
+  "precomputed_nucleus": {},
+  "channel_selection": {
+    "nuclear_index": 0,
+    "support_index": 13
+  },
+  "checkpoint_path": null,
+  "checkpoint_sha256": null
+}

@@ -70,16 +70,21 @@ def split_csv(value):
     return [x.strip() for x in value.split(",") if x.strip()]
 
 
+def canonical_channel_name(value):
+    """Normalize harmless whitespace and the HTML alpha entity in OME names."""
+    return str(value).strip().replace("#945;", "\u03b1")
+
+
 def get_ordered_channel_names(meta):
     if isinstance(meta, dict) and meta.get("channel_names"):
-        return list(meta["channel_names"])
+        return [canonical_channel_name(x) for x in meta["channel_names"]]
     channels = meta.get("Channels", {}) if isinstance(meta, dict) else {}
     if isinstance(channels, dict) and channels:
         triples = []
         for k, v in channels.items():
             cid = str(v.get("ID", k))
             m = re.search(r"(\d+)$", cid)
-            triples.append((int(m.group(1)) if m else 0, v.get("Name", str(k))))
+            triples.append((int(m.group(1)) if m else 0, canonical_channel_name(v.get("Name", str(k)))))
         return [x[1] for x in sorted(triples)]
     return [f"Ch_{i}" for i in range(int(meta.get("SizeC", 0)))] if isinstance(meta, dict) else []
 

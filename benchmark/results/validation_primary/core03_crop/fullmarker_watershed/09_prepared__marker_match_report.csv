@@ -1,0 +1,16 @@
+marker,present_in_singlecell_table,included_in_celesta_input
+CK8 - TRITC,True,True
+VEGF - TRITC,True,True
+CD45RA - TRITC,True,True
+vimentin - TRITC,True,True
+E-Cadherin - TRITC,True,True
+CD1c - TRITC,True,True
+IL-10 - TRITC,True,True
+podoplanin - FITC,True,True
+FXIIIa - FITC,True,True
+CD66 - FITC,True,True
+CD20 - TRITC,True,True
+αSMA - TRITC,True,True
+CD45 - TRITC,True,True
+HepPar1 - TRITC,True,True
+CD206 - TRITC,True,True

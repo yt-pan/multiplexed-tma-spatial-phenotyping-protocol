@@ -1,0 +1,12 @@
+{
+  "mode": "final",
+  "methods": [
+    "watershed"
+  ],
+  "rows": 1,
+  "ok": 1,
+  "failed": 0,
+  "metrics": 0,
+  "paired_masks": 0,
+  "coverage": "full"
+}

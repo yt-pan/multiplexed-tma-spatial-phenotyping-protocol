@@ -1,4 +1,4 @@
-"""Fail if a replay differs from reference at the specified tolerances."""
+"""Compare the historical CellSAM/reference-mask audit with a replay."""
 from pathlib import Path
 import argparse,json
 import numpy as np
