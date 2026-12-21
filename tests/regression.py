@@ -37,13 +37,13 @@ class Checks(unittest.TestCase):
         tif.imwrite(self.w/"source.tiff",x,ome=True,photometric="minisblack",metadata={
             "axes":"CYX","Channel":{"Name":["DAPI","CD45","TRITC"]},"PhysicalSizeX":.3,"PhysicalSizeY":.25})
         return x
-    def crop(self,rows,error=None):
+    def crop(self,rows,error=None,allow=False):
         (self.w/"Slide.csv").write_text("Core ID,y,x\n"+rows)
         self.job(1,"--slide_image_path",self.w/"source.tiff","--dearray_coor_csv_path",self.w/"Slide.csv",
-                 "--output_dir",self.w/"raw",error=error)
+                 "--output_dir",self.w/"raw",*(["--allow-overlap"] if allow else []),error=error)
     def test_crop(self):
         x=self.image()
-        self.crop("00,,\n01,2:51,1:54\n02,0:64,0:75\n")
+        self.crop("00,,\n01,2:51,1:54\n02,0:64,0:75\n",allow=True)
         np.testing.assert_array_equal(tif.imread(self.w/"raw/Slide/Slide_01.tiff"),x[:,2:51,1:54])
         np.testing.assert_array_equal(tif.imread(self.w/"raw/Slide/Slide_02.tiff"),x)
     def test_reject_bad_coordinates(self):
@@ -51,6 +51,28 @@ class Checks(unittest.TestCase):
         for rows,msg in [("A,0:2,2:5\na,0:1,2:5","Duplicate"),("A,0:65,2:5","Invalid bounds"),
                          ("A,1:4,","both coordinate"),("A,2:1,1:2","Invalid bounds"),("../,2:4,1:2","Invalid core")]:
             self.crop(rows,msg)
+    def test_overlap_guard(self):
+        self.image()
+        self.crop("A,0:25,0:24\nB,23:30,22:34",error="Overlapping")
+        self.crop("A,0:25,0:24\nB,25:30,0:24")
+
+    def test_nuclear_ids_survive(self):
+        self.image()
+        self.crop("01,0:64,0:75")
+        for f in ["cell","nuclei","tissue"]:
+            (self.w/f).mkdir()
+        labels=np.ones((64,75),dtype="uint16")
+        nuclei=np.zeros(labels.shape,dtype="uint32")
+        nuclei[3:11,7:21]=82001
+        tif.imwrite(self.w/"cell/Slide_01_cellsam_mask.tiff",labels)
+        tif.imwrite(self.w/"nuclei/Slide_01_nucleus_mask.tiff",nuclei)
+        tif.imwrite(self.w/"tissue/Slide_01_tissue_mask.tiff",labels)
+        self.job(5,"--raw_core_dir",self.w/"raw/Slide","--tissue_dir",self.w/"tissue","--cell_mask_dir",self.w/"cell",
+                 "--nucleus_mask_dir",self.w/"nuclei","--output_dir",self.w/"out","--dye_map_json",ROOT/"data/input/metadata/dye_map_none.json","--n_workers","1")
+        z=tif.imread(self.w/"out/Slide_01.tiff")
+        np.testing.assert_array_equal(z[5],nuclei)
+        np.testing.assert_array_equal(z[7],labels)
+
     def test_uint32_and_background(self):
         x=self.image()
         self.crop("01,0:64,0:75")

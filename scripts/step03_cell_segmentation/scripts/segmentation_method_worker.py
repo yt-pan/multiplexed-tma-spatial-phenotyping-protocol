@@ -68,11 +68,17 @@ def predict(method: str, nuclear: np.ndarray, support: np.ndarray, args, instans
             result = result[0]
         return result.detach().cpu().numpy() if hasattr(result, "detach") else np.asarray(result)
     if method == "mediar":
-        import mediar.app as mediar_app
+        import importlib.util
+        if not args.mediar_root:
+            raise ValueError("MEDIAR requires --mediar-root with the source and weights")
+        root = args.mediar_root.resolve()
         old = os.getcwd()
-        if args.mediar_root:
-            os.chdir(args.mediar_root)
         try:
+            os.chdir(root)
+            sys.path.insert(0, str(root))
+            spec = importlib.util.spec_from_file_location("mediar_app", root / "src/mediar/app.py")
+            mediar_app = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mediar_app)
             # MEDIAR is a three-channel model. The two COMET channels are retained and the support channel is repeated.
             return mediar_app.predict(np.stack([percentile_scale(nuclear), percentile_scale(support), percentile_scale(support)], axis=-1))
         finally:

@@ -1,47 +1,13 @@
-# COMET TMA 1.0.0-rc.8
+# COMET TMA 1.0.0-rc.9
 
-The `release/1.0.0-rc.8` branch provides the audited COMET-TMA-1.0.0-rc.8 protocol source and its reproducibility evidence.
+The release tag is `1.0.0-rc.9`. Use the matching [tutorial](https://yt-pan.github.io/comet_website/) and [installation guide](docs/INSTALL.md). The ZIP under `release-assets/` contains the tracked source and data with `SHA256SUMS.txt`. Check the ZIP from its directory using `sha256sum -c COMET-TMA-1.0.0-rc.9.sha256`. Check the unpacked files from the protocol root using `sha256sum -c SHA256SUMS.txt`.
 
-The CellSAM analyses use v1.2 with the general checkpoint. The ImmuNet analysis fits CELESTA with CD3, FOXP3, CD20, CD45RO and CD8 before grouping T-cell subtypes for scoring.
+## Changes
 
-This candidate includes the selective segmentation installer fixes and fresh environment checks for Cellpose, StarDist, MEDIAR, InstanSeg and the evaluator.
+- Linux environments now specify the image libraries, R dependencies, model packages and source revisions. The model file check includes corrected SHA-256 values for cyto3 and StarDist.
+- The two Core03 routes use separate directories, support relative paths in CELESTA and produce comparable spatial tables. The complete workflow can select any of the seven methods. Automatic selection uses only methods with results for every comparison field.
+- The extraction step rejects inadvertent overlaps. The mask merge preserves large nuclear and cell identifiers. Optional comparison, paired mask import and background subtraction are covered by explicit examples.
+- Recomputed all 21 COMET breast predictions and their field scores under Linux. The optional paired assessment uses fluorescence images without appended mask planes. The Core03 comparison, TwI masks and ImmuNet measurements have dedicated checks in `benchmark/verify_tutorial.py`.
+- New diagnostics describe tissue overlap, sensitivity to filtering, marker expression and spatial variation among unassigned cells. Scripts reproduce the tutorial figures from the workflow outputs and published data.
 
-## Start here
-
-- [Protocol README](README.md)
-- [Installation](docs/INSTALL.md)
-- [Public benchmark design](benchmark/PUBLIC_DESIGN.md)
-- [Cross-platform transfer checks](benchmark/transfer/README.md)
-- [Source and use terms](NOTICE.md)
-- [SHA-256 manifest](SHA256SUMS.txt)
-- [Final submission checklist](docs/FINAL_SUBMISSION_CHECKLIST.md)
-
-Run the offline checks after installing the image environment described in `docs/INSTALL.md`.
-
-```bash
-export COMET_TMA_ENV_ROOT="${COMET_TMA_ENV_ROOT:-$HOME/.cache/comet-tma/envs}"
-export IM="$COMET_TMA_ENV_ROOT/images/bin/python"
-"$IM" benchmark/offline.py
-"$IM" benchmark/tonsil.py --check
-"$IM" benchmark/qa_tables.py --check
-"$IM" benchmark/transfer/offline.py
-"$IM" benchmark/transfer/crosscheck.py
-```
-
-The public crop replay uses the included seeded-watershed baseline and the
-CELESTA environment. CellSAM v1.2 remains an optional segmentation method when
-its checkpoint is available.
-
-```bash
-export COMET_TMA_ENV_ROOT="${COMET_TMA_ENV_ROOT:-$HOME/.cache/comet-tma/envs}"
-export IM="$COMET_TMA_ENV_ROOT/images/bin/python"
-"$IM" examples/core03/replay.py --output ../crop \
-  --final-method watershed \
-  --rscript "$COMET_TMA_ENV_ROOT/celesta/bin/Rscript"
-```
-
-The release archive is [COMET-TMA-1.0.0-rc.8.zip](release-assets/COMET-TMA-1.0.0-rc.8.zip). Its SHA-256 is recorded in [COMET-TMA-1.0.0-rc.8.sha256](release-assets/COMET-TMA-1.0.0-rc.8.sha256). The review bundle, manuscript files and internal author checklist remain in the submission workspace and are not part of this public code repository.
-
-## Scope
-
-The public evidence includes COMET breast boundary references, Aguado tonsil whole-cell comparisons, ImmuNet sampled-point T/B checks, Pan-M marker checks and TwI lung tissue comparisons. Results are benchmark evidence for the documented inputs and settings. They do not establish universal accuracy for every panel, tissue or cell type.
+For scope, execution settings and limitations see [REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md). This is a release candidate. No manuscript, reviewer correspondence, proprietary slide or model weights are part of the release.

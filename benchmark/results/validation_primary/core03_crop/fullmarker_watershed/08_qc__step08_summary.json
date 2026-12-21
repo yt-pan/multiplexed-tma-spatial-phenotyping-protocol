@@ -1,5 +1,5 @@
 {
-  "input_csv": "fullmarker_watershed/07_features/singlecell_top_50_mean.csv",
+  "input_csv": "../crop/07_features/singlecell_top_50_mean.csv",
   "cells_after_area": 793,
   "removed_for_missing_after_area": 0,
   "cells_input": 1062,

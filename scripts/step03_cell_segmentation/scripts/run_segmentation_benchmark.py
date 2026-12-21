@@ -95,31 +95,28 @@ def find_matching(root: Path | None, source: Path, input_root: Path) -> Path | N
     if root is None:
         return None
     rel = source.relative_to(input_root)
-    candidates = [root / rel, root / rel.with_suffix(".tif"), root / rel.with_suffix(".tiff")]
-    stem = source.stem
-    candidates.extend(root.rglob(f"{stem}*.tif*"))
-    for path in candidates:
-        if path.exists() and path.is_file():
-            return path
-    return None
+    folder = root / rel.parent
+    candidates = {folder / (source.stem + suffix + ext)
+                  for suffix in ("", "_GTLabelImage", "_gt", "_mask", "_cell_mask", "_labels")
+                  for ext in (".tif", ".tiff")}
+    candidates.add(root / rel)
+    found = {p for p in candidates if p.is_file()}
+    if len(found) > 1:
+        raise ValueError(f"Ambiguous reference labels for {rel}")
+    return next(iter(found), None)
 
 
 def find_matching_nucleus(root: Path | None, source: Path, input_root: Path) -> Path | None:
     if root is None:
         return None
     rel = source.relative_to(input_root)
-    candidates = [
-        root / rel.with_name(f"{source.stem}_nucleus_mask.tiff"),
-        root / rel.with_name(f"{source.stem}_nucleus_mask.tif"),
-        root / rel.with_name(f"{source.stem}_nuclei.tiff"),
-        root / rel.with_name(f"{source.stem}_nuclei.tif"),
-    ]
-    candidates.extend(root.rglob(f"{source.stem}*nucleus*.tif*"))
-    candidates.extend(root.rglob(f"{source.stem}*nuclei*.tif*"))
-    for path in candidates:
-        if path.exists() and path.is_file():
-            return path
-    return None
+    folder = root / rel.parent
+    found = [p for p in folder.glob("*.tif*") if p.is_file()
+             and p.stem.startswith(source.stem + "_")
+             and p.stem.endswith(("_nucleus_mask", "_nuclei", "_nucleus"))]
+    if len(found) > 1:
+        raise ValueError(f"Ambiguous nuclear labels for {rel}")
+    return next(iter(found), None)
 
 
 def method_output(root: Path, method: str, source: Path, input_root: Path, suffix: str = "_mask.tiff") -> Path:
@@ -153,18 +150,28 @@ def choose_best_method(reuse_from: Path | None) -> str:
     if not metrics_path.exists():
         raise ValueError(f"Automatic method selection requires {metrics_path}")
     import csv
-    values: dict[str, list[float]] = {}
+    import math
+    manifest = load_existing_manifest(reuse_from / "segmentation_manifest.csv")
+    required = {key[1] for key in manifest}
+    values = {}
     with metrics_path.open(encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
             if row.get("metric_source") != "ground_truth" or row.get("metric_status") != "ok":
                 continue
-            try:
-                values.setdefault(row["method"], []).append(float(row["f1"]))
-            except (KeyError, TypeError, ValueError):
+            key = row["method"], row["relative_path"]
+            if manifest.get(key, {}).get("status") != "ok":
                 continue
-    if not values:
-        raise ValueError("Automatic method selection requires ground-truth F1 rows. Choose --final-method manually when no reference labels are available.")
-    return max(values, key=lambda method: (sum(values[method]) / len(values[method]), method))
+            score = float(row["f1"])
+            if not math.isfinite(score) or not 0 <= score <= 1:
+                raise ValueError("Invalid instance F1")
+            scores = values.setdefault(key[0], {})
+            if key[1] in scores:
+                raise ValueError("Duplicate field score: " + key[1])
+            scores[key[1]] = score
+    complete = {m: sum(v.values()) / len(v) for m, v in values.items() if set(v) == required}
+    if not complete:
+        raise ValueError("No method has reference F1 on every selected field. Select a method manually or complete Step 3.")
+    return min(complete, key=lambda m: (-complete[m], m))
 
 
 def subprocess_environment(python: str) -> dict[str, str]:
@@ -221,9 +228,11 @@ def run_one(method: str, source: Path, target: Path, nucleus_target: Path, args,
     if method in precomputed:
         source_mask = Path(precomputed[method]) / source.relative_to(args.input_dir)
         if not source_mask.exists():
-            matches = list(Path(precomputed[method]).rglob(f"{source.stem}*.tif*"))
-            if not matches:
-                raise FileNotFoundError(f"No precomputed {method} mask for {source}")
+            matches = list((Path(precomputed[method]) / source.relative_to(args.input_dir).parent).glob("*.tif*"))
+            matches = [f for f in matches if f.is_file() and not f.stem.endswith(("_nucleus_mask", "_nuclei"))
+                       and (f.stem == source.stem or f.stem.startswith(source.stem + "_"))]
+            if len(matches) != 1:
+                raise ValueError(f"Expected one precomputed {method} mask for {source}, found {len(matches)}")
             source_mask = matches[0]
         copy_mask(source_mask, target)
         info = {"backend_status": "precomputed", "source_mask": str(source_mask)}
@@ -253,8 +262,9 @@ def run_cse(source: Path, mask: Path, nucleus: Path | None, args, output: Path) 
     worker = HERE / "cellsegmentationevaluator_worker.py"
     command = [args.evaluator_python, str(worker), "--image", str(source), "--cell-mask", str(mask), "--output", str(output),
                "--pixel-size", str(args.pixel_size)]
-    if nucleus:
-        command.extend(["--nucleus-mask", str(nucleus)])
+    command.extend(["--nucleus-mask", str(nucleus)])
+    if args.input_has_tissue_mask:
+        command.extend(["--exclude-channel", str(args.tissue_mask_index)])
     result = subprocess.run(command, capture_output=True, text=True, env=subprocess_environment(args.evaluator_python))
     if result.returncode:
         raise RuntimeError(f"CellSegmentationEvaluator failed for {source.name}: {result.stderr[-2000:]}")
@@ -324,7 +334,9 @@ def main() -> None:
         raise ValueError(f"Output directory is nonempty. Use a new directory or pass --overwrite: {args.output_dir}")
     registry = load_registry()["methods"]
     selected_final_method = choose_best_method(args.reuse_from) if args.mode == "final" and args.final_method == "auto" else args.final_method
-    if args.metrics == "ground_truth" and not args.ground_truth_dir:
+    if args.mode != "final" and args.reuse_from:
+        raise ValueError("--reuse-from is a Step 4 option")
+    if args.metrics in {"ground_truth", "both"} and not args.ground_truth_dir:
         raise ValueError("--metrics ground_truth requires --ground-truth-dir")
     if args.metrics in {"cse", "both"} and not args.evaluator_python:
         raise ValueError(f"--metrics {args.metrics} requires --evaluator-python")
@@ -334,6 +346,9 @@ def main() -> None:
     precomputed = parse_key_values(args.precomputed)
     precomputed_nucleus = parse_key_values(args.precomputed_nucleus)
     external_names = set(precomputed) | set(method_commands)
+    if args.mode == "final" and args.reuse_from:
+        previous_provenance = json.loads((args.reuse_from / "segmentation_provenance.json").read_text())
+        external_names.update(set(previous_provenance["methods"]) - set(registry))
     invalid_external = [name for name in external_names if not CUSTOM_METHOD_ID.fullmatch(name)]
     if invalid_external:
         raise ValueError(f"External method IDs must match {CUSTOM_METHOD_ID.pattern}: {invalid_external}")
@@ -365,11 +380,20 @@ def main() -> None:
         selected, coverage = source_files, "full"
     args.output_dir.mkdir(parents=True, exist_ok=True)
     manifest_path = args.output_dir / "segmentation_manifest.csv"
-    previous = load_existing_manifest(manifest_path)
+    if manifest_path.exists() and not args.overwrite:
+        raise FileExistsError("Choose a new segmentation output directory, or pass --overwrite explicitly.")
     rows, metric_rows = [], []
     reuse_root = args.reuse_from.resolve() if args.reuse_from else None
     reuse_manifest = load_existing_manifest(reuse_root / "segmentation_manifest.csv") if reuse_root else {}
-    if reuse_root and "cellsam" in methods and "cellsam" not in external_names:
+    if reuse_root and args.mode == "final" and any(m in previous_provenance["methods"] for m in methods):
+        old_channels = previous_provenance.get("channel_selection")
+        if old_channels != dict(nuclear_index=args.nuclear_index, support_index=args.support_index):
+            raise ValueError("Channel selection changed. Rerun Step 3.")
+        for k in ("input_has_tissue_mask", "tissue_mask_index", "pixel_size", "tissue_bbox_padding", "min_tissue_pixels"):
+            if k in previous_provenance and previous_provenance[k] != getattr(args, k):
+                raise ValueError(f"{k} changed. Rerun Step 3.")
+    if reuse_root and ("cellsam" in methods and "cellsam" not in external_names
+                       and any(k[0] == "cellsam" for k in reuse_manifest)):
         provenance = json.loads((reuse_root/"segmentation_provenance.json").read_text(encoding="utf-8"))
         previous_hash = (provenance.get("method_checkpoint_sha256", {}).get("cellsam")
                          or provenance.get("checkpoint_sha256"))
@@ -394,7 +418,11 @@ def main() -> None:
                         raise ValueError("Step 3 mask checksum mismatch: " + rel)
                     copy_mask(Path(old["mask_path"]), output_path)
                     old_nucleus = Path(old.get("nucleus_mask_path", ""))
+                    if old.get("mask_pair_status") == "available" and not old_nucleus.is_file():
+                        raise ValueError("Missing Step 3 nuclear mask: " + rel)
                     if old_nucleus.is_file():
+                        if old.get("nucleus_sha256") and sha256(old_nucleus) != old["nucleus_sha256"]:
+                            raise ValueError("Nuclear mask checksum mismatch: " + rel)
                         copy_mask(old_nucleus, nucleus_output(output_path))
                     reused = True; reused_from = old["mask_path"]
             try:
@@ -414,25 +442,40 @@ def main() -> None:
                         generated_nucleus = nucleus_output(output_path)
                         copy_mask(external_nucleus, generated_nucleus)
                         nucleus_path = generated_nucleus
+                from segmentation_methods import validate_mask
+                with tifffile.TiffFile(source) as image:
+                    shape = image.series[0].shape
+                    expected_shape = shape[:2] if image.series[0].axes in {"YXS", "YXC"} else shape[-2:]
+                validate_mask(mask, expected_shape)
+                if nucleus_path is not None and nucleus_path.is_file():
+                    validate_mask(tifffile.imread(nucleus_path), expected_shape)
                 pair_status = "available" if nucleus_path is not None and nucleus_path.is_file() else "missing"
                 row = {"method": method, "relative_path": rel, "input_path": str(source), "mask_path": str(output_path),
                        "source_sha256": source_hash, "mask_sha256": sha256(output_path), "coverage": coverage,
                        "mode": args.mode, "status": "ok", "reused": reused,
                        "nuclear_index": args.nuclear_index, "support_index": args.support_index,
                        "nucleus_mask_path": str(nucleus_path) if nucleus_path else "",
-                       "mask_pair_status": pair_status, **mask_stats(mask), **info}
+                       "nucleus_sha256": sha256(nucleus_path) if pair_status == "available" else "", "mask_pair_status": pair_status, **mask_stats(mask), **info}
                 gt = find_matching(args.ground_truth_dir.resolve() if args.ground_truth_dir else None, source, args.input_dir)
                 try:
+                    if gt is None and args.metrics in {"ground_truth", "both"}:
+                        raise ValueError(f"No reference label for {rel}")
                     if gt and args.metrics in {"auto", "ground_truth", "both"}:
                         metrics = instance_metrics(load_gt(gt), mask)
                         metric_rows.append({"method": method, "relative_path": rel, "metric_source": "ground_truth", "metric_status": "ok", **metrics})
-                    if args.metrics in {"cse", "both"} or (not gt and args.metrics == "auto"):
-                        nucleus = nucleus_path
-                        cse_path = args.output_dir / "cse" / method / (source.stem + "_cse.json")
-                        cse = run_cse(source, output_path, nucleus, args, cse_path)
-                        metric_rows.append({"method": method, "relative_path": rel, "metric_source": "CellSegmentationEvaluator",
-                                            "metric_status": "ok", "nucleus_source": str(nucleus) if nucleus else "cell-mask fallback", **flatten_metrics(cse)})
+                    if args.metrics in {"cse", "both"} or (not gt and args.metrics == "auto" and args.evaluator_python and pair_status == "available"):
+                        record = {"method": method, "relative_path": rel, "metric_source": "CellSegmentationEvaluator"}
+                        if pair_status != "available":
+                            record["metric_status"] = "not_applicable_no_nuclear_mask"
+                        else:
+                            cse_path = args.output_dir / "cse" / method / Path(rel).parent / (source.stem + "_cse.json")
+                            cse_path.parent.mkdir(parents=True, exist_ok=True)
+                            cse = run_cse(source, output_path, nucleus_path, args, cse_path)
+                            record.update(metric_status="ok", nucleus_source=str(nucleus_path), **flatten_metrics(cse))
+                        metric_rows.append(record)
                 except Exception as metric_exc:
+                    if not args.continue_on_error:
+                        raise
                     row["metric_status"] = "failed"
                     row["metric_error"] = repr(metric_exc)
                     metric_rows.append({"method": method, "relative_path": rel, "metric_source": "CellSegmentationEvaluator" if (args.metrics in {"cse", "both"} or not gt) else "ground_truth",
@@ -446,7 +489,8 @@ def main() -> None:
     write_csv(manifest_path, rows)
     write_csv(args.output_dir / "metrics.csv", metric_rows)
     provenance = {
-        "schema_version": 2, "mode": args.mode, "methods": methods, "coverage": coverage,
+        **{k: getattr(args, k) for k in ("input_has_tissue_mask", "tissue_mask_index", "pixel_size", "tissue_bbox_padding", "min_tissue_pixels")},
+        "schema_version": 3, "mode": args.mode, "methods": methods, "coverage": coverage,
         "source_count": len(source_files), "selected_count": len(selected), "seed": args.seed,
         "metrics": args.metrics, "ground_truth_dir": str(args.ground_truth_dir.resolve()) if args.ground_truth_dir else None,
         "registry": {method: runtime_registry[method] for method in methods},

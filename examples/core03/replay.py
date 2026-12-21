@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import sys
 from pathlib import Path
 import subprocess
 import time
@@ -19,6 +20,10 @@ import tifffile
 EXAMPLE = Path(__file__).resolve().parent
 ROOT = EXAMPLE.parents[1]
 SLIDE = "DUCHINI2026"
+sys.path.insert(0, str(ROOT / "scripts/step03_cell_segmentation/scripts"))
+from segmentation_methods import DEFAULT_METHODS
+from run_segmentation_benchmark import choose_best_method
+
 
 CELLSAM_DEFAULT_MODEL = Path.home()/".deepcell/models/cellsam_v1.2/cellsam_general.pt"
 CELLSAM_V12_CHECKPOINTS = {
@@ -112,6 +117,9 @@ def verify(output, folders, filename, stem, panel, full, timings, final_method):
         original_names = [node.get("Name") for node in src_pixels.findall("{*}Channel")]
         names = [node.get("Name") for node in dst_pixels.findall("{*}Channel")]
         expected = original_names + ["tissue_mask", "tissue_boundary", "cell_mask", "cell_boundary"]
+        nuclear_file = mask / f"{stem}_{final_method}_nucleus_mask.tiff"
+        if nuclear_file.is_file():
+            expected[-2:-2] = ["nucleus_mask", "nucleus_boundary"]
         if names != expected or image.series[0].shape != (len(expected), *original_labels.shape):
             raise ValueError("Merged OME axes, dimensions, or channel names differ from expected.")
         if any(src_pixels.get(key+"Unit","µm") != dst_pixels.get(key+"Unit","µm") or float(src_pixels.attrib[key]) != float(dst_pixels.attrib[key])
@@ -124,7 +132,10 @@ def verify(output, folders, filename, stem, panel, full, timings, final_method):
             if not np.array_equal(before.asarray(), after.asarray()):
                 raise ValueError("An original intensity channel changed during merging.")
         dtype = str(image.series[0].dtype)
-        tissue_pixels = int(np.count_nonzero(pages[names.index("tissue_mask")].asarray()))
+        if nuclear_file.is_file() and not np.array_equal(pages[names.index("nucleus_mask")].asarray(), tifffile.imread(nuclear_file)):
+            raise ValueError("Nuclear IDs changed in Step 5")
+        region = pages[names.index("tissue_mask")].asarray() > 0
+        tissue_pixels = int(region.sum())
     measurements = pd.read_csv(features / "singlecell_top_50_mean.csv").sort_values("cell_id")
     if not np.array_equal(measurements["cell_id"], ids) or not np.array_equal(measurements["cell_area"], counts[ids]):
         raise ValueError("Step 07 instance IDs or areas differ from the original mask.")
@@ -164,6 +175,12 @@ def verify(output, folders, filename, stem, panel, full, timings, final_method):
             spatial[f"slide_{axis}_px"]=spatial[f"centroid_{axis}"]+panel["slide_origin"][i]
             spatial[f"slide_{axis}_um"]=spatial[f"slide_{axis}_px"]*float(src_pixels.attrib[f"PhysicalSize{axis.upper()}"])
     spatial.to_csv(output / "spatial_phenotypes.csv", index=False)
+    inside = np.bincount(original_labels[region], minlength=len(counts))
+    overlap = measurements[["unique_cell_id", "cell_id", "cell_area"]].copy()
+    overlap["fraction_inside_tissue"] = inside[ids] / counts[ids]
+    overlap["centroid_inside_tissue"] = region[measurements.centroid_y.round().astype(int), measurements.centroid_x.round().astype(int)]
+    overlap["retained"] = overlap.unique_cell_id.isin(spatial.unique_cell_id)
+    overlap.to_csv(output/"tissue_overlap.csv",index=False)
     summary = {
         "mode": "B1" if panel.get("slide_origin") else ("full" if full else "crop"), "shape_yx": list(original_labels.shape),
         "tissue_pixels": tissue_pixels, "tissue_fraction_of_image": tissue_pixels / original_labels.size,
@@ -171,6 +188,8 @@ def verify(output, folders, filename, stem, panel, full, timings, final_method):
         "label_pixels_and_original_channels_verified": True, "retained_cells": len(kept),
         "removed_cells": len(measurements) - len(kept),
         "phenotype_counts": phenotypes["Final cell type"].value_counts().to_dict(),
+        "final_method": final_method,
+        "retained_outside_tissue": int(((overlap.fraction_inside_tissue == 0) & overlap.retained).sum()),
         "timings": timings,
     }
     (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
@@ -185,6 +204,7 @@ def main():
     parser.add_argument("--full", action="store_true", help="Run the complete source core rather than the 960 px crop")
     parser.add_argument("--bash", default="bash", help="Bash executable")
     parser.add_argument("--rscript", default=os.environ.get("R_SCRIPT_BIN", "Rscript"))
+    parser.add_argument("--mediar-root", default=os.environ.get("MEDIAR_ROOT"))
     parser.add_argument("--model", default=None, help="Optional CellSAM v1.2 checkpoint path")
     parser.add_argument("--benchmark-methods", default=None,
                         help="Optional Step 3 methods, for example cellsam,cellpose_sam,cellpose,stardist,mediar")
@@ -213,7 +233,6 @@ def main():
     raw = output / "01_input" / slide
     tissue = output / "02_tissue" / slide
     benchmark = output / "03_benchmark"
-    mask = output / "04_cells" / args.final_method.lower()
     merged = output / "05_merged" / slide
     features, qc, prepared, assignments = (output / name for name in
         ("07_features", "08_qc", "09_prepared", "10_celesta"))
@@ -240,8 +259,24 @@ def main():
         shutil.copyfile(bundled,raw/filename)
     select = ",".join(panel["signature_markers"])
     final_method = args.final_method.lower()
-    if final_method not in {"cellsam", "watershed"}:
-        raise ValueError("--final-method must be cellsam or watershed")
+    if final_method not in (*DEFAULT_METHODS, "auto"):
+        parser.error("Select auto or one of " + ", ".join(DEFAULT_METHODS))
+    if final_method == "auto" and not (args.benchmark_methods and args.benchmark_ground_truth_dir):
+        parser.error("Automatic selection needs a Step 3 comparison with reference labels.")
+    envs = Path(os.environ.get("COMET_TMA_ENV_ROOT", Path.home()/".cache/comet-tma/envs"))
+    interpreters = list(args.benchmark_method_python)
+    for method, envname in (("cellsam","cellsam"),("cellpose_sam","cellpose"),("cellpose","cellpose-legacy"),
+                            ("stardist","stardist"),("mediar","mediar"),("instanseg","instanseg")):
+        interpreter = envs/envname/"bin/python"
+        if method == "cellsam" and os.environ.get("CELLSAM_PYTHON_BIN"):
+            interpreter = Path(os.environ["CELLSAM_PYTHON_BIN"])
+        if interpreter.is_file() and not any(item.startswith(method+"=") for item in interpreters):
+            interpreters.append(f"{method}={interpreter}")
+    method_options = ["--pixel-size", "0.23" if args.b1 else "0.28",
+                      "--mediar-root", args.mediar_root or envs/"mediar-source"]
+    for interpreter in interpreters:
+        method_options.extend(["--method-python", interpreter])
+
     weights = None
     if final_method == "cellsam" or {"all","cellsam"}.intersection((args.benchmark_methods or "").split(",")):
         weights=Path(args.model).resolve() if args.model else CELLSAM_DEFAULT_MODEL
@@ -259,27 +294,27 @@ def main():
               ",".join(map(str, panel["tissue_channel_indices"])), "--tissue_percentile_low", 1,
               "--tissue_percentile_high", 99, "--tissue_channel_aggregation", "rms",
               "--blur_threshold", 0.005, "--max_tissue_fraction_sauvola", 0.85, "--n_workers", 1])]
+    stage, wrapper, options = jobs.pop()
+    timings[stage] = run(args, output, stage, [args.bash, f"scripts/step{stage}_{wrapper}", *options])
     if args.benchmark_methods:
         benchmark_options = ["--input-dir", tissue, "--output-dir", benchmark, "--methods", args.benchmark_methods,
                              "--metrics", args.benchmark_metrics, "--input-has-tissue-mask", "--nuclear-index", panel["dapi_index"],
-                             "--support-index", panel["support_index"], "--tissue-mask-index", -1, "--continue-on-error"]
+                             "--support-index", panel["support_index"], "--tissue-mask-index", -1]
         if args.benchmark_sample_size is not None:
             benchmark_options += ["--sample-size", args.benchmark_sample_size]
         if args.benchmark_sample_fraction is not None:
             benchmark_options += ["--sample-fraction", args.benchmark_sample_fraction]
         if args.benchmark_ground_truth_dir:
-            benchmark_options += ["--ground-truth-dir", args.benchmark_ground_truth_dir]
+            benchmark_options += ["--ground-truth-dir", args.benchmark_ground_truth_dir.resolve()]
         if args.benchmark_evaluator_python:
             benchmark_options += ["--evaluator-python", args.benchmark_evaluator_python]
         if weights:
             benchmark_options += ["--checkpoint", weights]
-            if os.environ.get("CELLSAM_PYTHON_BIN") and not any(v.startswith("cellsam=") for v in args.benchmark_method_python):
-                benchmark_options += ["--method-python", "cellsam=" + os.environ["CELLSAM_PYTHON_BIN"]]
-        if os.environ.get("MEDIAR_ROOT"):
-            benchmark_options += ["--mediar-root", os.environ["MEDIAR_ROOT"]]
-        for item in args.benchmark_method_python:
-            benchmark_options += ["--method-python", item]
-        jobs.append(("03", "cell_segmentation/run_step03_segmentation_benchmark.sh", benchmark_options))
+        timings["03"] = run(args, output, "03", [args.bash, "scripts/step03_cell_segmentation/run_step03_segmentation_benchmark.sh",
+                                                *benchmark_options, *method_options])
+        if final_method == "auto":
+            final_method = choose_best_method(benchmark)
+    mask = output / "04_cells" / final_method
     final_options = ["--input-dir", tissue, "--output-dir", output / "04_cells", "--final-method", final_method,
                      "--metrics", "none", "--input-has-tissue-mask", "--nuclear-index", panel["dapi_index"],
                      "--support-index", panel["support_index"], "--tissue-mask-index", -1]
@@ -287,14 +322,14 @@ def main():
         final_options += ["--reuse-from", benchmark]
     if final_method == "cellsam":
         final_options += ["--checkpoint", weights]
-    if final_method == "cellsam" and os.environ.get("CELLSAM_PYTHON_BIN"):
-        final_options += ["--method-python", f"cellsam={os.environ['CELLSAM_PYTHON_BIN']}"]
-    jobs += [("04", "segmentation_benchmark/run_step04_cell_segmentation.sh", final_options)]
+    timings["04"] = run(args, output, "04", [args.bash, "scripts/step04_segmentation_benchmark/run_step04_cell_segmentation.sh",
+                                             *final_options, *method_options])
+    nuclear_options = ["--nucleus_mask_dir", mask] if (mask/f"{stem}_{final_method}_nucleus_mask.tiff").exists() else []
     jobs += [
         ("05", "merge_channels/run_step05_merge_channels.sh",
          ["--raw_core_dir", raw, "--tissue_dir", tissue, "--cell_mask_dir", mask,
           "--cell_mask_suffix", f"{final_method}_cell_mask.tiff", "--output_dir", merged, "--qc_dir", output / "05_qc", "--dye_map_json",
-          ROOT / "data/input/metadata/dye_map_none.json", "--n_workers", 1]),
+          ROOT / "data/input/metadata/dye_map_none.json", "--n_workers", 1, *nuclear_options]),
         ("07", "single_cell_features/run_step07_single_cell_features.sh",
          ["--input_dir", merged, "--file_pattern", filename, "--output_dir", features,
           "--aggregations", "top_50_mean", "--n_workers", 1]),
@@ -310,7 +345,7 @@ def main():
     for stage, wrapper, options in jobs:
         timings[stage] = run(args, output, stage, [args.bash, f"scripts/step{stage}_{wrapper}", *options])
     timings["04_qc"] = run(args, output, "04_qc", [args.bash, "scripts/step04_segmentation_benchmark/run_step04_segmentation_benchmark.sh",
-        "--mask_dir", f"{final_method}={mask}", "--image_dir", raw, "--output_dir", output / "04_qc"])
+        "--file_pattern", "*_cell_mask.tiff", "--mask_dir", f"{final_method}={mask}", "--image_dir", raw, "--output_dir", output / "04_qc"])
     timings["10"] = run(args, output, "10", [args.rscript, "scripts/step10_celesta/run_celesta.R",
         "--input_table", prepared / "celesta_input.csv", "--signature_matrix", prepared / "celesta_signature_matrix.csv",
         "--output_dir", assignments, "--project_title", stem, "--max_iteration", 10,

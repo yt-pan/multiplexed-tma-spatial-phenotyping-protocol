@@ -102,6 +102,8 @@ def validate_mask(mask: np.ndarray, shape: tuple[int, int]) -> np.ndarray:
         raise ValueError(f"Segmentation output has shape {mask.shape}, expected {shape}")
     if not np.isfinite(mask).all() or (mask < 0).any() or not np.equal(mask, np.floor(mask)).all():
         raise ValueError("Segmentation output must be finite, nonnegative integer labels")
+    if np.max(mask,initial=0) > np.iinfo(np.uint32).max:
+        raise ValueError("Mask IDs exceed the supported uint32 range")
     return mask.astype(np.uint32, copy=False)
 
 

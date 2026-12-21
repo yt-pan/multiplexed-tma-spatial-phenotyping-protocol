@@ -1,6 +1,6 @@
 # Attribution and release status
 
-COMET TMA 1.0.0-rc.8 is a review archive for Pan et al. It is derived from the authors’ [workflow](https://github.com/yt-pan/multiplexed-tma-spatial-phenotyping-protocol) and incorporates the revisions described in README.md. The authors have not specified a software license for this candidate. No new software license, permanent archive identifier or permission to relicense third-party assets is implied. Obtain the applicable permissions before redistribution.
+COMET TMA 1.0.0-rc.9 is a release candidate for Pan et al. It is derived from the authors’ [workflow](https://github.com/yt-pan/multiplexed-tma-spatial-phenotyping-protocol) and incorporates the revisions described in README.md. The authors have not specified a software license for this candidate. No new software license, permanent archive identifier or permission to relicense third-party assets is implied. Obtain the applicable permissions before redistribution.
 
 ## Images and derived data
 

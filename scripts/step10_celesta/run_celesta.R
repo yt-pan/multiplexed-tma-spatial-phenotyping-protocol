@@ -35,7 +35,8 @@ signature_matrix <- need_arg(args, "signature_matrix")
 output_dir <- need_arg(args, "output_dir")
 input_table <- normalizePath(input_table, mustWork = TRUE)
 signature_matrix <- normalizePath(signature_matrix, mustWork = TRUE)
-output_dir <- normalizePath(output_dir, mustWork = FALSE)
+dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
+output_dir <- normalizePath(output_dir, mustWork = TRUE)
 project_title <- ifelse(is.null(args[["project_title"]]), "celesta_run", args[["project_title"]])
 max_iteration <- as.integer(ifelse(is.null(args[["max_iteration"]]), "10", args[["max_iteration"]]))
 cell_change_threshold <- as.numeric(ifelse(is.null(args[["cell_change_threshold"]]), "0.01", args[["cell_change_threshold"]]))
@@ -44,7 +45,6 @@ high_marker_threshold <- as.numeric(ifelse(is.null(args[["high_marker_threshold"
 low_marker_threshold <- as.numeric(ifelse(is.null(args[["low_marker_threshold"]]), "0.4", args[["low_marker_threshold"]]))
 make_plots <- !is.null(args[["make_plots"]])
 
-dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 setwd(output_dir)
 
 suppressPackageStartupMessages({

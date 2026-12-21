@@ -9,7 +9,7 @@ format permits it.
 | Task | Dataset | Public source and contents | Use in the release |
 |---|---|---|---|
 | End-to-end workflow | Core03 crop | A 960 × 960 crop from the public COMET Core03 OME-TIFF in [Zenodo record 21713660](https://zenodo.org/records/21713660). The crop is defined by `examples/core03/input_bounds.json` and retains the original 16-channel order and 0.28 µm calibration. | Complete tutorial example from tissue selection through spatial export. The current full-marker route measures all 15 protein channels and uses seeded watershed for the selected cell mask. It has no independent cell annotation, so the run does not claim reference accuracy. |
-| Cell segmentation | COMET breast fields NS22, NS58 and NS93 | Three public Lunaphore breast fields with matching reference label images in `benchmark/results/he/`. All methods receive the same nuclear channel and the same CD45 channel. | Full comparison of CellSAM, Cellpose-SAM, Cellpose, StarDist, MEDIAR, InstanSeg and seeded watershed. The reference labels support instance F1, precision, recall, mean IoU, foreground IoU, Dice, PQ, split and merge counts. |
+| Cell segmentation | COMET breast fields NS22, NS58 and NS93 | Three public Lunaphore breast fields with matching reference label images in `benchmark/results/he/`. The common input contains nuclear and CD45 planes. StarDist uses only the nuclear plane. | Full comparison of CellSAM, Cellpose-SAM, Cellpose, StarDist, MEDIAR, InstanSeg and seeded watershed. The reference labels support instance F1, precision, recall, mean IoU, foreground IoU, Dice, PQ, split and merge counts. |
 | Cell-type assignment | ImmuNet validation split | 108 public validation tiles from the ImmuNet data release. Ninety-eight CD20 tiles contain 5,620 annotated points (1,400 T cells, 877 B cells and 3,343 other points). Ten CD56 prostate tiles support localization checks and are excluded from the two-class score. The analysis retains DAPI and all five panel markers, CD3, FOXP3, CD20, CD45RO and CD8. | Full comparison of the published CellSAM and Cellpose-SAM segmentation paths followed by full-panel marker measurement and phenotype assignment. Results are scored against the provider point labels. |
 | Tissue segmentation | TwI/MSKCC PD-L1 lung collection | 32 public lung images with provider polygon annotations obtained from the pinned Zenodo records used by `benchmark/transfer/lung_data.py`. | Full tissue-mask comparison using polygon rasterization, Dice and annotation-geometry audit. |
 
@@ -19,8 +19,7 @@ Reference cell annotations are two-dimensional integer label images. The
 background is zero and each object has a positive integer label. Whole-cell
 and nuclear masks are kept as separate files. `CellSegmentationEvaluator` is
 run only when both masks are available. InstanSeg supplies both masks for the
-primary COMET run. Reference-cell metrics remain available for methods that
-produce only a whole-cell mask.
+primary COMET run. Reference-cell metrics remain available when only one label image is provided. The StarDist fluorescence model targets nuclei and the watershed foreground is restricted to DAPI-positive regions. Both are proxies when compared with whole-cell outlines.
 
 The COMET comparison groups scores by metric and reports every available
 method. CD45 is a common input channel for the comparison. It is not part of a
@@ -41,6 +40,8 @@ retains compact manifests, metrics, hashes, method-selection records and
 figures under `benchmark/results/validation_primary/`. Raw downloads can be
 recreated with the commands in `benchmark/transfer/README.md`.
 
+The seven-method COMET breast comparison uses unweighted field means. The highest mean instance F1 was 0.607 for Cellpose-SAM. The separate pooled marker comparison uses a different preprocessing procedure.
+
 All 392 ImmuNet CELESTA fits completed, using CD3, FOXP3, CD20, CD45RO and CD8.
 DAPI was measured separately. The five-row matrix in
 `benchmark/transfer/immunet_signature.csv` specifies four T-cell patterns and
@@ -54,7 +55,7 @@ These are sampled-point comparisons. They do not measure boundary accuracy or
 establish the identities of T-cell subtypes.
 
 The completed TwI run gave a final tissue-mask Dice median of 0.836 across all
-32 images, with a range of 0.148–0.997. These values and the per-image tables
+32 images, with a mean of 0.806 and a range of 0.148–0.997. These values and the per-image tables
 are retained under `benchmark/results/validation_primary/immunet/` and
 `benchmark/results/validation_primary/twi_lung/`.
 

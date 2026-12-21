@@ -23,53 +23,55 @@
     "CD1c+ CD206+ myeloid-like cells": 4,
     "CK8+ E-cadherin+ epithelial cells": 1
   },
+  "final_method": "cellsam",
+  "retained_outside_tissue": 0,
   "timings": {
-    "06": {
-      "status": "skipped, no calibrated pairs"
-    },
     "02": {
-      "sampled_tree_RSS_MiB": 709,
-      "seconds": 25.3,
+      "sampled_tree_RSS_MiB": 713,
+      "seconds": 26.33,
       "exit": 0
     },
     "04": {
-      "sampled_tree_RSS_MiB": 4489,
-      "seconds": 34.56,
+      "sampled_tree_RSS_MiB": 4972,
+      "seconds": 82.82,
       "exit": 0
     },
+    "06": {
+      "status": "skipped, no calibrated pairs"
+    },
     "05": {
-      "sampled_tree_RSS_MiB": 361,
-      "seconds": 1.81,
+      "sampled_tree_RSS_MiB": 293,
+      "seconds": 1.21,
       "exit": 0
     },
     "07": {
-      "sampled_tree_RSS_MiB": 189,
+      "sampled_tree_RSS_MiB": 184,
       "seconds": 4.82,
       "exit": 0
     },
     "08": {
-      "sampled_tree_RSS_MiB": 108,
-      "seconds": 1.01,
+      "sampled_tree_RSS_MiB": 111,
+      "seconds": 0.8,
       "exit": 0
     },
     "09": {
-      "sampled_tree_RSS_MiB": 94,
+      "sampled_tree_RSS_MiB": 100,
       "seconds": 0.6,
       "exit": 0
     },
     "04_qc": {
-      "sampled_tree_RSS_MiB": 150,
-      "seconds": 0.81,
+      "sampled_tree_RSS_MiB": 119,
+      "seconds": 0.6,
       "exit": 0
     },
     "10": {
-      "sampled_tree_RSS_MiB": 308,
-      "seconds": 1.81,
+      "sampled_tree_RSS_MiB": 262,
+      "seconds": 1.41,
       "exit": 0
     },
     "11": {
-      "sampled_tree_RSS_MiB": 74,
-      "seconds": 0.4,
+      "sampled_tree_RSS_MiB": 2,
+      "seconds": 0.2,
       "exit": 0
     }
   }

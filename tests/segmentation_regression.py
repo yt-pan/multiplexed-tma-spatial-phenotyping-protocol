@@ -24,6 +24,40 @@ methods = load("segmentation_methods", SCRIPT_ROOT / "segmentation_methods.py")
 
 
 class SegmentationChecks(unittest.TestCase):
+    def test_fair_automatic_selection(self):
+        runner=load("runner",SCRIPT_ROOT / "run_segmentation_benchmark.py")
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td)
+            (p/"segmentation_manifest.csv").write_text("method,relative_path,status\na,X,ok\na,Y,failed\nb,X,ok\nb,Y,ok\n")
+            (p/"metrics.csv").write_text("method,relative_path,metric_source,metric_status,f1\na,X,ground_truth,ok,0.98\nb,X,ground_truth,ok,0.7\nb,Y,ground_truth,ok,0.8\n")
+            self.assertEqual(runner.choose_best_method(p),"b")
+            (p/"metrics.csv").write_text("method,relative_path,metric_source,metric_status,f1\na,X,ground_truth,ok,0.98\n")
+            with self.assertRaises(ValueError):
+                runner.choose_best_method(p)
+
+    def test_mirrored_labels(self):
+        runner = load("runner", SCRIPT_ROOT / "run_segmentation_benchmark.py")
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td)
+            folder = p/"labels"/"a"
+            folder.mkdir(parents=True)
+            src = p/"images"/"a"/"core1.tiff"
+            (folder/"core10_GTLabelImage.tif").touch()
+            (folder/"core10_nucleus_mask.tiff").touch()
+            params = (p/"labels", src, p/"images")
+            self.assertIsNone(runner.find_matching(*params))
+            self.assertIsNone(runner.find_matching_nucleus(*params))
+            ref = folder/"core1_GTLabelImage.tif"
+            ref.touch()
+            self.assertEqual(ref, runner.find_matching(*params))
+            (folder/"core1.tiff").touch()
+            with self.assertRaisesRegex(ValueError, "Ambiguous"):
+                runner.find_matching(*params)
+
+    def test_uint32_overflow(self):
+        with self.assertRaises(ValueError):
+            methods.validate_mask(np.full((2,2),2**32,dtype=np.uint64),(2,2))
+
     def test_method_aliases_and_registry(self):
         self.assertEqual(methods.resolve_methods("instansag"), ["instanseg"])
         self.assertEqual(methods.resolve_methods("cellpose"), ["cellpose"])
@@ -109,7 +143,7 @@ class SegmentationChecks(unittest.TestCase):
                             "--methods", "watershed", "--sample-size", "1", "--seed", "17",
                             "--ground-truth-dir", str(gt), "--metrics", "ground_truth"], check=True)
             subprocess.run([sys.executable, str(runner), "--mode", "final", "--input-dir", str(inp), "--output-dir", str(final),
-                            "--final-method", "watershed", "--reuse-from", str(bench), "--metrics", "none"], check=True)
+                            "--final-method", "auto", "--reuse-from", str(bench), "--metrics", "none"], check=True)
             manifest = (final / "segmentation_manifest.csv").read_text(encoding="utf-8")
             self.assertEqual(sum("reused_from_step03" in line for line in manifest.splitlines()), 1)
             summary = json.loads((final / "step03_or_step04_summary.json").read_text(encoding="utf-8"))

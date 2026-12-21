@@ -1,80 +1,52 @@
 # Installation
 
-This guide installs the protocol with [Mamba](https://mamba.readthedocs.io/)
-environments. Micromamba is also supported when the command is available as
-`mamba`. Each environment has one purpose, so users can install the image
-workflow, a subset of segmentation methods or the complete comparison set.
+Use Linux x86-64 with Bash, Git, curl, GNU tar and [Mamba](https://mamba.readthedocs.io/). A CPU is sufficient for the complete Core03 example with seeded watershed and CELESTA. The seven-method comparison also uses CellSAM with PyTorch 2.7.0 (CUDA 12.8) and Cellpose-SAM with PyTorch 2.7.0 (CUDA 12.6). For these analyses, use an NVIDIA GPU with a driver compatible with both runtimes. The environments supply the CUDA libraries.
 
-## Prerequisites
-
-Install Git, Bash, Mamba or Micromamba and a working NVIDIA driver when GPU
-inference is planned. Use a new directory for each analysis. Keep the protocol
-checkout and the generated results in separate directories.
+## Download the protocol
 
 ```bash
-git clone --branch release/1.0.0-rc.8 \
+git clone --branch 1.0.0-rc.9 \
   https://github.com/yt-pan/multiplexed-tma-spatial-phenotyping-protocol.git
 cd multiplexed-tma-spatial-phenotyping-protocol
 sha256sum -c SHA256SUMS.txt
 ```
 
-Expected checksum output
+Each listed file should pass the checksum test. Run the remaining commands from the directory containing `scripts/`, `examples/` and `benchmark/`. Keep the adjacent directory writable for analysis results.
 
-```text
-README.md: OK
-```
+## Install image analysis and CELESTA
 
-Choose a user-owned environment directory. The example uses a conventional
-cache location and does not depend on a particular computer or checkout path.
+Use fresh environments for this release. The two Linux package lists specify the Python 3.10 and R 4.5.3 environments, including compiled libraries. The installation script checks the source archives in `docs/R-linux-sources.csv` before compiling R packages, including CELESTA at commit `e5e92ffcef5ccada8053c2e042f34c446b6b3565`.
 
 ```bash
-export COMET_TMA_ENV_ROOT="${COMET_TMA_ENV_ROOT:-$HOME/.cache/comet-tma/envs}"
-mkdir -p "$COMET_TMA_ENV_ROOT"
+mamba create -y -p "$HOME/.cache/comet-tma/envs/images" --file docs/images-linux-64.lock
+mamba run -p "$HOME/.cache/comet-tma/envs/images" python -m pip check
+mamba create -y -p "$HOME/.cache/comet-tma/envs/celesta" --file docs/celesta-linux-64.lock
+mamba run -p "$HOME/.cache/comet-tma/envs/celesta" bash scripts/install_celesta_linux.sh
 ```
 
-## Image environment
-
-Create the environment with Python 3.10 and install the pinned image and
-offline-check dependencies.
+Check channel handling, coordinate ranges, label preservation, method selection and table joins. Expect 25 general tests and 11 segmentation tests to pass. These tests use small fixtures and require no model downloads.
 
 ```bash
-mamba create -y -p "$COMET_TMA_ENV_ROOT/images" python=3.10 pip
-mamba run -p "$COMET_TMA_ENV_ROOT/images" python -m pip install \
-  -r docs/requirements-images-linux-python310-resolved.txt
-mamba run -p "$COMET_TMA_ENV_ROOT/images" python -m pip check
-export IM="$COMET_TMA_ENV_ROOT/images/bin/python"
+export R_SCRIPT_BIN="$HOME/.cache/comet-tma/envs/celesta/bin/Rscript"
+mamba run -p "$HOME/.cache/comet-tma/envs/images" python tests/regression.py
+mamba run -p "$HOME/.cache/comet-tma/envs/images" python tests/segmentation_regression.py
 ```
 
-Expected output from the dependency check
+Continue to the [Quickstart](https://yt-pan.github.io/comet_website/quickstart.html) for the CPU example.
 
-```text
-No broken requirements found.
-```
+## Install additional cell segmentation methods
 
-Use `IM` for tissue segmentation, quality control, feature extraction, the
-optional benchmark and the packaged regression checks.
-
-## Main model environments
-
-CellSAM and Cellpose-SAM use separate environments because their model APIs
-and PyTorch builds differ.
+For the [seven-method comparison](https://yt-pan.github.io/comet_website/tutorials/segmentation.html), install all six models and CellSegmentationEvaluator. Each has a separate environment. Seeded watershed is already available in the image environment.
 
 ```bash
-bash scripts/install_segmentation_envs.sh --manager mamba --env-root "$COMET_TMA_ENV_ROOT" --methods cellsam,cellpose-sam
-export CELLSAM_PYTHON_BIN="$COMET_TMA_ENV_ROOT/cellsam/bin/python"
-export CELLPOSE_SAM_PYTHON_BIN="$COMET_TMA_ENV_ROOT/cellpose/bin/python"
-export SAM="$CELLSAM_PYTHON_BIN"
-export CP="$CELLPOSE_SAM_PYTHON_BIN"
-export R_SCRIPT_BIN="$COMET_TMA_ENV_ROOT/celesta/bin/Rscript"
+bash scripts/install_segmentation_envs.sh --manager mamba --methods all
 ```
 
-### CellSAM v1.2 weights
+For a smaller comparison, replace `all` with a comma-separated list drawn from `cellsam`, `cellpose-sam`, `cellpose`, `stardist`, `mediar`, `instanseg` and `evaluator`. For example, `instanseg,evaluator` installs the tools for paired whole-cell and nuclear masks. Include only the selected models in Step 3 and omit arguments for unused environments.
 
-Sign in to [CellSAM on Hugging Face](https://huggingface.co/vanvalenlab/cellsam)
-and review the non-commercial licence before downloading
-`cellsam-models_v1.2.tar.gz`. For the published comparisons, use the general
-checkpoint. Run these commands from the protocol directory with the archive
-in your Downloads folder.
+### CellSAM v1.2
+
+Sign in to [Hugging Face](https://huggingface.co/vanvalenlab/cellsam), review the non-commercial licence and download `cellsam-models_v1.2.tar.gz` to your Downloads folder. Extract the general model used in every CellSAM example.
 
 ```bash
 mkdir -p "$HOME/.deepcell/models"
@@ -82,61 +54,43 @@ tar -xzf "$HOME/Downloads/cellsam-models_v1.2.tar.gz" -C "$HOME/.deepcell/models
 echo "e3e3b5ab41cd35fa80d7442fa83f0c092ddffabe2468c016590b9dfc1b5ddd3e  $HOME/.deepcell/models/cellsam_v1.2/cellsam_general.pt" | sha256sum -c -
 ```
 
-The expected output ends in `cellsam_general.pt: OK`. If you store the file
-elsewhere, use `--checkpoint` in Steps 3 and 4 or `--model` in
-`examples/core03/replay.py`. The ImmuNet commands use the default path
-above. The registry also accepts `cellsam_extra.pt` for separate experiments.
-All reported CellSAM results use `cellsam_general.pt`.
+The final line should end in `cellsam_general.pt: OK`. Keep the weights in this location for the ImmuNet analysis.
 
-## CELESTA environment
+### MEDIAR
 
-Create an R environment with Mamba, then install the recorded CELESTA revision
-and its R dependencies from CRAN. This uses the public source repository and
-does not rely on a platform-specific binary package archive.
+The installer checks out the [MEDIAR source](https://github.com/joonkeekim/mediar-napari/tree/0c936141292f76b54cfec9936b8936814b055029). Download both weights from the authors’ shared folder. Run the following commands once after installation.
 
 ```bash
-mamba create -y -c conda-forge -p "$COMET_TMA_ENV_ROOT/celesta" \
-  r-base=4.4.1 r-remotes cxx-compiler
-mamba run -p "$COMET_TMA_ENV_ROOT/celesta" Rscript -e \
-  'install.packages(c("Rmixmod", "ggplot2", "reshape2", "spdep", "sf", "units", "zeallot"), repos="https://cloud.r-project.org")'
-mamba run -p "$COMET_TMA_ENV_ROOT/celesta" Rscript -e \
-  'remotes::install_github("plevritis/CELESTA@e5e92ffcef5ccada8053c2e042f34c446b6b3565", upgrade="never")'
-mamba run -p "$COMET_TMA_ENV_ROOT/celesta" Rscript -e \
-  'library(CELESTA); library(Rmixmod); print(R.version.string); print(packageVersion("CELESTA"))'
+mkdir -p "$HOME/.cache/comet-tma/envs/mediar-source/weights"
+mamba run -p "$HOME/.cache/comet-tma/envs/mediar" gdown --folder \
+  https://drive.google.com/drive/folders/1nDNtnnx3itkfe6_pLEiuoKz9i3hCtLjF \
+  -O "$HOME/.cache/comet-tma/envs/mediar-source/weights/"
+ln -s mediar-napari/main_model.pth "$HOME/.cache/comet-tma/envs/mediar-source/weights/main_model.pth"
+ln -s mediar-napari/sub_model.pth "$HOME/.cache/comet-tma/envs/mediar-source/weights/sub_model.pth"
+mamba run -p "$HOME/.cache/comet-tma/envs/images" python scripts/check_model_files.py mediar
+```
+
+### Check the remaining models
+
+Cellpose, Cellpose-SAM, StarDist and InstanSeg obtain model files during installation or first use. Allow network access on the first run. After completing Step 3 for all seven methods, check the eight files against `docs/segmentation_methods.json`.
+
+```bash
+mamba run -p "$HOME/.cache/comet-tma/envs/images" python scripts/check_model_files.py
+```
+
+Each line should end in `OK`. For a subset, append the model names separated by spaces. Use `cellpose_sam` for the SAM model in this check.
+
+## Environment names used in supplementary scripts
+
+Only the supplementary benchmark pages use the following Bash abbreviations. The public tutorial calls the environments directly.
+
+```bash
+export COMET_TMA_ENV_ROOT="$HOME/.cache/comet-tma/envs"
+export IM="$COMET_TMA_ENV_ROOT/images/bin/python"
+export SAM="$COMET_TMA_ENV_ROOT/cellsam/bin/python"
+export CP="$COMET_TMA_ENV_ROOT/cellpose/bin/python"
+export R_SCRIPT_BIN="$COMET_TMA_ENV_ROOT/celesta/bin/Rscript"
 export R_LIBS_USER="$COMET_TMA_ENV_ROOT/celesta/lib/R/library"
+export CELLSAM_PYTHON_BIN="$SAM"
+export CELLPOSE_SAM_PYTHON_BIN="$CP"
 ```
-
-The package manifest in `docs/R-packages.csv` records the expected versions.
-The C++ compiler is used when CRAN installs `Rmixmod` from source. If a platform requires additional system libraries for `sf` or `units`, install them through the platform package manager before running the R command.
-
-## Optional segmentation methods
-
-The selector uses Mamba by default when it is available. Passing
-`--manager mamba` makes that choice explicit and creates one isolated prefix
-per selected method. It does not download model weights unless a method's
-upstream package performs a first-use download.
-
-```bash
-bash scripts/install_segmentation_envs.sh \
-  --manager mamba \
-  --env-root "$COMET_TMA_ENV_ROOT" \
-  --methods cellpose-sam,cellpose,stardist,mediar,instanseg,evaluator
-```
-
-The available method IDs are `cellsam`, `cellpose-sam`, `cellpose`, `stardist`,
-`mediar`, `instanseg` and `evaluator`. Use `--methods all` to install every
-package-managed environment.
-
-The method versions, source revisions, checkpoint names and hashes are listed
-in `docs/segmentation_methods.json`. The complete installation matrix is in
-the [selective installation guide](https://github.com/yt-pan/multiplexed-tma-spatial-phenotyping-protocol/blob/release/1.0.0-rc.8/docs/SEGMENTATION_INSTALL.md).
-
-## Verify the installation
-
-```bash
-"$IM" tests/regression.py
-"$IM" tests/segmentation_regression.py
-```
-
-Expected summary shapes are `Ran 23 tests ... OK` and `Ran 8 tests ... OK`.
-The exact timing and test ordering can vary with the host system.

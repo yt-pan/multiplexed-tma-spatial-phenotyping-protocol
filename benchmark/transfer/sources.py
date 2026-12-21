@@ -19,6 +19,8 @@ for name,url,expected in [
  ('annotations_val.json.gz',imm+'annotations_val.json.gz/content','df0b816d99bfabc4468bf3d7d238628b'),
  ('hhg.tif',twi+'slides/LTB041_III-1%20overview.tif','629611d4e20a694a7b0c205865140488eb007d5fcd795d855d328491c8b0d8da'),
  ('hhg.geojson',twi+'geojsons/LTB041_III-1%20overview.geojson','9adefc9e2a81ccbe007e4f6830a17877ddf1dc019504351667b3a2cc8abee9be')]:
+    if '--immunet-only' in sys.argv and not name.startswith('annotations_'):
+        continue
     path=d/name
     tmp=d/(name+'.part')
     algorithm='md5' if len(expected)==32 else 'sha256'

@@ -56,6 +56,16 @@ class DirectoryTail(io.BytesIO):
 
 
 def extract(target):
+    if target.is_file():
+        h = hashlib.sha256()
+        with target.open("rb") as stream:
+            for block in iter(lambda: stream.read(2**20), b""):
+                h.update(block)
+        if h.hexdigest() != json.loads(Path(__file__).with_name("download.json").read_text())["sha256"]:
+            raise ValueError(f"Existing Core03 file differs: {target}")
+        print("Verified original Core03 member", target)
+        return
+    target.parent.mkdir(parents=True, exist_ok=True)
     tail, offset, archive_size = fetch("-4096")
     with zipfile.ZipFile(DirectoryTail(tail, offset)) as archive:
         entry = archive.getinfo(MEMBER)

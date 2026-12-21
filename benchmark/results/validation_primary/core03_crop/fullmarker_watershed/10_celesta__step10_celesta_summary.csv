@@ -1,2 +1,2 @@
 "project_title","input_table","signature_matrix","cells_input","markers_input","seed","run_filter","max_iteration","cell_change_threshold","assignment_path","generic_assignment_path"
-"DUCHINI2026_core03crop","fullmarker_watershed/09_prepared/celesta_input.csv","fullmarker_watershed/09_prepared/celesta_signature_matrix.csv",793,15,17,FALSE,10,0.01,"fullmarker_watershed/10_celesta/DUCHINI2026_core03crop_CELESTA_assigned_cell_types.csv","fullmarker_watershed/10_celesta/celesta_cell_assignments.csv"
+"DUCHINI2026_core03crop","../crop/09_prepared/celesta_input.csv","../crop/09_prepared/celesta_signature_matrix.csv",793,15,17,FALSE,10,0.01,"../crop/10_celesta/DUCHINI2026_core03crop_CELESTA_assigned_cell_types.csv","../crop/10_celesta/celesta_cell_assignments.csv"

@@ -4,18 +4,28 @@
 
 The release-level analyses use public COMET images and public reference tables. The small example and full Core03 are nested regions of the same tonsil. B1 is an optional whole-slide example requiring a separate download. The annotated breast and melanoma fields evaluate instance segmentation only. The colorectal CODEX and paired protein/RNA data evaluate assignment on existing measurements. No external user, unseen laboratory, clinical endpoint or prospective deployment was tested.
 
-## Controls and checkpoints
+## Linux execution
 
-| Test | Passing condition |
-|---|---|
-| Fresh crop | Exact tissue and instance label arrays, equal input and output tables within specified tolerances |
-| ID continuity | Every original intensity and instance pixel preserved in the merge. Areas and positive IDs matched to features. Exactly one assignment per retained ID |
-| CODEX | All 140 region-level assignment files agreed between two fresh installations from R-sources.csv. Only mapped records count in the bootstrap |
-| Mixture sensitivity | All five crop fits succeeded. The separate provider-mask series had 18 successful fits and two exhausted initializations on Core04. Failure is recorded explicitly |
+The release was evaluated with isolated Mamba 2.1.1 environments and a new home directory on Ubuntu 22.04 (WSL 2, x86-64, two visible CPUs on an i5-13600K, 32 GiB RAM, RTX 4070 with 12 GiB VRAM). The [Linux installation](INSTALL.md) specifies the image, CELESTA and model packages. The R environment uses R 4.5.3, source archive hashes, the CELESTA commit and a seed of 17. Older Windows version inventories describe earlier observations.
 
-Two builds with the same recorded R package versions can differ in compiled dependencies. Re-run the package checks and retain the exact environment specification with any regenerated assignment tables. The tested R package versions are recorded in `docs/R-packages.csv`.
+The source images, annotation archives and some model weights were already available from the providers. Their digests were verified before use. These runs test fresh analysis from the images, including new segmentations and marker measurements. They do not test access to every download from an empty cache or independent reproduction at a second laboratory.
 
-Each summary in examples/core03/reference contains per-stage seconds and sampled process-tree RSS in MiB. Memory is sampled every 0.2 s, can include shared pages more than once and excludes GPU allocation. Input fetching, preparation of an isolated core and final readback are excluded. Concurrent processes affect timing. GPU allocation in benchmark runtime files covers the active PyTorch process. Output sizes vary with metadata and compression.
+| Input and method | Before area filtering | Retained | Unassigned | Merge |
+|---|---:|---:|---:|---|
+| Core03 crop, seeded watershed | 1,062 | 793 | 79 | uint16 |
+| Core03 crop, InstanSeg | 1,358 | 1,356 | 141 | uint16 |
+| Core03 crop, CellSAM v1.2 | 1,624 | 1,575 | 165 | uint16 |
+| Full Core03, CellSAM v1.2 | 27,290 | 27,059 | 4,417 | uint32 |
+
+See [stage timings](linux/workflow_timings.csv). In the watershed example, Step 2 took 26.94 s and Step 7 took 3.22 s. On the full image these stages took 622.46 s and 72.96 s respectively, and CellSAM took 439.13 s. Memory is sampled process-tree RSS in MiB. It can double-count shared pages and excludes GPU allocation. Input fetching, initial staging and final readback are excluded. Concurrent processes affect timing.
+
+## What to check
+
+1. Follow the [tutorial](https://yt-pan.github.io/comet_website/tutorials/pipeline_steps.html) in a fresh analysis directory. The watershed comparison checks two independent output trees, tissue and instance pixels and six tables. The CellSAM crop adds a comparison with the packaged reference labels. For the full core the check compares summary values and verifies that the input intensities and labels survive the merge. Its highest identifier is 79,239.
+2. Run the two regression suites. The 25 workflow and 11 segmentation tests cover coordinate bounds, overlapping regions, channel ordering, large identifiers, paired masks, missing or ambiguous files, selection across comparable fields, partial mask reuse, joins and sparse matching. Step 10 also accepts newly created relative and absolute directories with spaces.
+3. Use the [offline audit](../benchmark/README.md) to recalculate scores from archived predictions. After new inference use `benchmark/verify_tutorial.py` with the work directory and one or more of `crop`, `breast`, `tissue`, `immune`. Reproducing the archived numbers is a stringent within-environment check. Hardware, image decoding and model dependencies can affect individual predictions. Report discrepancies instead of substituting stored outputs.
+4. The seven-method COMET breast comparison uses the mean across the same three fields. The pooled comparisons in the supplementary folder combine counts and use different preprocessing. The two reductions are not interchangeable. CellSegmentationEvaluator requires paired masks and fluorescence intensities. A missing nuclear mask is recorded separately from a failed measurement.
+5. See [dataset scope](VALIDATION_DATASETS.md) for the point-level, instance-level and tissue-level denominators. The 15-marker Core03 assignments are hypotheses based on marker patterns. The optional background example uses a synthetic matched control. No matched control is inferred for Core03.
 
 ## Adapting the workflow
 
@@ -28,33 +38,5 @@ Use registered CYX, one time and z plane, uint16 intensity images with distinct 
 5. Fit each core separately and use unique slide/core/label combinations. Inspect nearly constant markers and all-zero rows before refitting. Do not silently discard a failed core, retry to optimize agreement or treat an unknown category as marker-negative without checking the signature.
 
 ~~~bash
-"$IM" tests/regression.py Checks.test_uint32_and_background
+mamba run -p "$HOME/.cache/comet-tma/envs/images" python tests/regression.py Checks.test_uint32_and_background
 ~~~
-
-The 22 regression tests cover marker scaling, sparse point matching, tied signal rankings, file accounting, coordinate errors, high IDs, clipped subtraction, empty and ambiguous matches, sector summaries, area limits, input axes, no-proposal tiles versus exceptions, mixed cores and export joins. One group independently checks sparse instance matching against a Hungarian assignment on 100 random pairs. Use the [offline audit](../benchmark/README.md) for public-field results.
-
-## Core03 results
-
-The current Core03 full-marker run starts from the bundled raw crop and executes Step 2, Step 4, Step 5 and Steps 7–11 in sequence. It measures all 15 protein channels and uses the included seeded-watershed baseline for the selected cell mask. The CellSAM v1.2 reference crop contains 1,624 instances and 1,575 retained cells. The archive also contains the external transfer checks. See [additional analyses](../benchmark/EXTENDED.md).
-
-
-## External comparisons
-
-The new Step 9 option is opt-in. The default preserves raw values. Core03 now has a full-marker signature with all 15 protein measurements. The full-marker result is retained under `benchmark/results/validation_primary/core03_crop/fullmarker_watershed/`. See the [transfer checks](../benchmark/transfer/README.md) for the independent external measurements. The three additional comparisons use different endpoints.
-
-* Whole-cell labels in ten additional tonsil crops test instance agreement, including frame-touching cells.
-* A fixed-mask marker evaluation covers all 15 Pan-M fields. Only the separate ImmuNet comparison uses T and B points as references. It includes all 98 CD20 tiles. Ten CD56 tiles contribute only to localization. CELESTA uses five immune markers before pooling T-cell subtypes. Scores apply to the sampled points only.
-* The 32-slide tissue test is brightfield, and a second example is rendered HHGM. Five DAPI images support only a downsampling check. Never equate prediction consistency, fluorescence focus discrimination, tissue Dice and artifact detection.
-
-GPU results and mixture assignments can depend on software and hardware. Preserve the input axes, marker order, numerical units, mask settings, seeds, weights and runtime versions before comparing a new installation. The comparison code retains unknown calls and reports missed annotations. The design note records the panel correction and the post hoc slide-coordinate audit.
-
-
-## rc.6 scope
-
-Step 3 now provides an optional multi-method cell-segmentation benchmark. It supports deterministic subsets or full input, records package and checkpoint identities, computes instance metrics when ground truth is supplied, and can call CellSegmentationEvaluator when paired labels are available. The public CD45 comparison includes CellSAM v1.2, Cellpose-SAM, ordinary Cellpose with the Cellpose 3.x `cyto3` model, StarDist with `2D_versatile_fluo`, MEDIAR, InstanSeg with `fluorescence_nuclei_and_cells`, and seeded watershed. Step 4 reuses complete matching Step 3 masks and computes only missing inputs for a partial benchmark. The current Core03 tutorial route uses seeded watershed and carries all 15 protein measurements into the full-marker CELESTA analysis. CellSAM v1.2 is an optional route when its checkpoint is available.
-
-When Step 7 is called without `--dye_channels` or `--protein_channels`, it discovers every non-mask and non-boundary intensity channel in the merged OME-TIFF. This is the default full-panel behavior. The Core03 run was repeated with this automatic selection and produced 16 intensity measurements, 15 CELESTA markers, 793 assignments and 793 spatial-export rows. Explicit channel arguments are retained for deliberate panel subsets.
-
-## rc.7 scope
-
-The release adds a selective installation guide and a method selector script. Model weights remain opt-in. The registry records method versions, source revisions and checkpoint hashes while keeping the COMET channel selection explicit.

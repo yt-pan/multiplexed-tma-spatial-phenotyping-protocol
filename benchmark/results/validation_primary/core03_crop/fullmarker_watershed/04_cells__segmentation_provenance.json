@@ -1,5 +1,10 @@
 {
-  "schema_version": 2,
+  "input_has_tissue_mask": true,
+  "tissue_mask_index": -1,
+  "pixel_size": 0.28,
+  "tissue_bbox_padding": 64,
+  "min_tissue_pixels": 100,
+  "schema_version": 3,
   "mode": "final",
   "methods": [
     "watershed"
@@ -23,7 +28,14 @@
       "provides_nucleus_mask": false
     }
   },
-  "method_python": {},
+  "method_python": {
+    "cellsam": "$HOME/.cache/comet-tma/envs/cellsam/bin/python",
+    "cellpose_sam": "$HOME/.cache/comet-tma/envs/cellpose/bin/python",
+    "cellpose": "$HOME/.cache/comet-tma/envs/cellpose-legacy/bin/python",
+    "stardist": "$HOME/.cache/comet-tma/envs/stardist/bin/python",
+    "mediar": "$HOME/.cache/comet-tma/envs/mediar/bin/python",
+    "instanseg": "$HOME/.cache/comet-tma/envs/instanseg/bin/python"
+  },
   "method_checkpoints": {},
   "method_checkpoint_sha256": {},
   "method_commands": {},

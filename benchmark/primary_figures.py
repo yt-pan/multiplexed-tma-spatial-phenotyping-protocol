@@ -23,7 +23,7 @@ def bars(table,title,out):
     fig.savefig(out,dpi=175)
     plt.close(fig)
 
-def segmentation():
+def segmentation(out):
     dst=root/"comet_breast"
     cols={"precision":"Precision","recall":"Recall","f1":"Instance F1","mean_iou":"Matched IoU",
           "pq":"Panoptic quality","dice":"Foreground Dice","foreground_iou":"Foreground IoU"}
@@ -31,7 +31,7 @@ def segmentation():
     assert set(x.method)==set(names) and len(x)==21 and not x.duplicated(["relative_path","method"]).any()
     y=x.groupby("method")[list(cols)].mean().sort_values("f1",ascending=False)
     np.testing.assert_allclose(y,pd.read_csv(dst/"method_summary.csv",index_col="method").loc[y.index,list(cols)])
-    bars(y.rename(index=names,columns=cols),"COMET breast  |  Mean scores across NS22, NS58 and NS93",dst/"segmentation_metrics_by_method.png")
+    bars(y.rename(index=names,columns=cols),"COMET breast  |  Mean scores across NS22, NS58 and NS93",out/"segmentation_metrics_by_method.png")
     data=pd.read_csv(root/"core03_crop/method_counts.csv").sort_values("cell_count")
     fig,ax=plt.subplots(figsize=(8.2,3.8),layout="constrained")
     rects=ax.barh(data.method.map(names),data.cell_count,color="#197579",height=.65)
@@ -40,16 +40,21 @@ def segmentation():
     ax.set_xlabel("Cell count")
     ax.set_xlim(0,data.cell_count.max()*1.15)
     ax.spines[["right","top","left"]].set_visible(False)
-    fig.savefig(root/"core03_crop/core03_step03_method_counts.png",dpi=175)
+    fig.savefig(out/"core03_step03_method_counts.png",dpi=175)
     plt.close(fig)
 
-def phenotyping():
+def phenotyping(out):
     dst=root/"immunet"
     d=pd.read_csv(dst/"classification_summary.csv")
     d.index=d.model.map({"cellsam":"CellSAM","cpsam":"Cellpose-SAM"})+" · "+d.units
     cols={"macro_F1":"Macro F1","T_F1":"T-cell F1","B_F1":"B-cell F1","correct_fraction":"Correct T/B fraction","negative_call_fraction":"T/B calls at negatives"}
-    bars(d[list(cols)].rename(columns=cols),"ImmuNet  |  Five-marker CELESTA classification on 98 CD20 tiles",dst/"immunet_classification_summary.png")
+    bars(d[list(cols)].rename(columns=cols),"ImmuNet  |  Five-marker CELESTA classification on 98 CD20 tiles",out/"immunet_classification_summary.png")
 
 if __name__=="__main__":
-    segmentation()
-    phenotyping()
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output',type=Path,nargs='?',default=Path('../figures'))
+    out=parser.parse_args().output
+    out.mkdir(exist_ok=True,parents=True)
+    segmentation(out)
+    phenotyping(out)

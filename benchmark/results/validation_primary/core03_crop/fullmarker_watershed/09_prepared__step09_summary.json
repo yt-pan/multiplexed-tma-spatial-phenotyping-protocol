@@ -1,6 +1,6 @@
 {
-  "singlecell_csv": "fullmarker_watershed/08_qc/filtered_singlecell.csv",
-  "signature_matrix": "examples/core03/signature.csv",
+  "singlecell_csv": "../crop/08_qc/filtered_singlecell.csv",
+  "signature_matrix": "./examples/core03/signature.csv",
   "cell_id_col": "unique_cell_id",
   "coordinate_columns": [
     "centroid_y",

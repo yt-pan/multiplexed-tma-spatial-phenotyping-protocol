@@ -46,7 +46,34 @@ def meta():
     assert len(set(names))==len(names)==32
     return names
 
+def validate_cache(folder):
+    import zlib
+    manifest = Path(__file__).resolve().parents[1]/"results/validation_primary/twi_lung/lung_files.csv"
+    with manifest.open() as stream:
+        entries=list(csv.DictReader(stream))
+    if len(entries)!=64 or len(set(row["file"] for row in entries))!=64:
+        raise ValueError("Invalid lung manifest")
+    for row in entries:
+        f=folder/row["file"]
+        h=hashlib.sha256()
+        crc=0
+        with f.open("rb") as stream:
+            for part in iter(lambda:stream.read(2**20),b""):
+                h.update(part)
+                crc=zlib.crc32(part,crc)
+        if h.hexdigest()!=row["sha256"] or crc!=int(row["crc"],16) or f.stat().st_size!=int(row["size"]):
+            raise ValueError(f"Unexpected lung data: {f}")
+    index=folder/"lung_files.csv"
+    if not index.exists():
+        index.write_bytes(manifest.read_bytes())
+    elif sorted(index.read_text().splitlines())!=sorted(manifest.read_text().splitlines()):
+        raise ValueError("The local lung file index differs from the published one")
+    print("32 images and 32 annotations verified.")
+
 def collect(folder,only_index=False):
+    ref=Path(__file__).resolve().parents[1]/"results/validation_primary/twi_lung/lung_files.csv"
+    if not only_index and all((folder/r["file"]).is_file() for r in csv.DictReader(ref.read_text().splitlines())):
+        return validate_cache(folder)
     folder.mkdir(parents=True,exist_ok=True)
     ids=meta();members=[]
     for rid in PARTS:
@@ -75,4 +102,5 @@ def collect(folder,only_index=False):
             writer=csv.DictWriter(fp,fieldnames=list(members[0]))
             writer.writeheader()
             writer.writerows(members)
+        validate_cache(folder)
 if __name__=='__main__':collect(Path(sys.argv[1]),'--index' in sys.argv)

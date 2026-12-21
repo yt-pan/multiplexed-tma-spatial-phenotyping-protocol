@@ -65,7 +65,7 @@
     "CellSAM v1.2 was smoke-tested separately on the same Core03 tissue TIFF with the recorded cellsam_general.pt checkpoint. This downstream result uses the public seeded-watershed baseline."
   ],
   "output_sha256": {
-    "summary.json": "2311c6ceb61a284633e6ea7b3243c561291dc43b6f8eb6c10cda891b00595b1f",
+    "summary.json": "03c620c5fbee7b8ee7bb0badfd883c07e8fe395fdd72e7513bb4a5fcf97e0bdf",
     "10_celesta__celesta_cell_assignments.csv": "4b247e795fa2baf11a0d47fc2a6c9525a354fd2b764c2dcec7063ca508361fe2",
     "11_export__scope_input.csv": "02b80a9399fd5d54e0037ac484c97c6702218d04acc7c20ef1607ab27893a3f8"
   },

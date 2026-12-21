@@ -55,7 +55,7 @@ def parse_args():
     p.add_argument("--n_workers", type=int, default=0, help="Number of workers. 0 means all allocated CPUs.")
     p.add_argument("--boundary_pixel_width", type=int, default=5, help="Boundary width in pixels for masks and overlays.")
     p.add_argument("--tissue_mask_channel", default="tissue_mask", help="Channel name for tissue mask in full-stack Step 2 TIFFs.")
-    p.add_argument("--cell_mask_suffix", default="cellsam_mask.tiff", help="Suffix for Step 3 cell mask files.")
+    p.add_argument("--cell_mask_suffix", default="cell_mask.tiff", help="Suffix for a cell label TIFF.")
     p.add_argument("--dry_run", action="store_true", help="Validate file matching without writing augmented TIFFs.")
     return p.parse_args()
 
@@ -212,10 +212,13 @@ def find_cell_mask(raw_path, raw_root, cell_root, suffix):
         cell_root / rel.parent / f"{raw_path.stem}_cellsam_mask.tiff",
         cell_root / rel.parent / f"{raw_path.stem}.tiff",
     ]
-    candidates.extend(cell_root.rglob(f"{raw_path.stem}_*cell_mask.tif*"))
-    for p in candidates:
-        if p.exists():
-            return tifffile.imread(p), str(p)
+    candidates.extend((cell_root / rel.parent).glob(f"{raw_path.stem}_*cell_mask.tif*"))
+    found = {p for p in candidates if p.is_file()}
+    if len(found) > 1:
+        raise ValueError(f"Ambiguous cell masks for {raw_path.name}. Use a single method directory.")
+    if found:
+        p = found.pop()
+        return tifffile.imread(p), str(p)
     raise FileNotFoundError(f"No cell mask found for {raw_path.name}")
 
 
@@ -229,11 +232,13 @@ def find_nucleus_mask(raw_path, raw_root, nucleus_root):
         nucleus_root / rel.parent / f"{raw_path.stem}_nuclei.tiff",
         nucleus_root / rel.parent / f"{raw_path.stem}_nuclei.tif",
     ]
-    candidates.extend(nucleus_root.rglob(f"{raw_path.stem}*nucleus*.tif*"))
-    candidates.extend(nucleus_root.rglob(f"{raw_path.stem}*nuclei*.tif*"))
-    for path in candidates:
-        if path.exists():
-            return tifffile.imread(path), str(path)
+    candidates.extend((nucleus_root / rel.parent).glob(f"{raw_path.stem}_*nucleus_mask.tif*"))
+    found = {p for p in candidates if p.is_file()}
+    if len(found) > 1:
+        raise ValueError(f"Ambiguous nuclear masks for {raw_path.name}. Use a single method directory.")
+    if found:
+        path = found.pop()
+        return tifffile.imread(path), str(path)
     raise FileNotFoundError(f"No nuclear mask found for {raw_path.name} under {nucleus_root}")
 
 
@@ -293,6 +298,8 @@ def process_one(raw_path, raw_root, tissue_root, cell_root, output_root, qc_root
             raise ValueError("Ambiguous channel map")
         source_dtype = core_arr.dtype
         target_dtype = pick_target_dtype(source_dtype, cell_mask)
+        if nucleus_mask is not None:
+            target_dtype = pick_target_dtype(target_dtype, nucleus_mask)
         if len(orig_names) != core_arr.shape[0]:
             raise ValueError("The number of OME channels does not match the decoded image.")
 
@@ -362,7 +369,9 @@ def process_one(raw_path, raw_root, tissue_root, cell_root, output_root, qc_root
                 series = check.series[0]
                 if not check.is_ome or series.axes != "CYX" or series.shape != final_stack.shape or series.dtype != target_dtype:
                     raise ValueError(f"Written OME-TIFF dimensions or dtype differ from the requested stack: {out_path}")
-                label_page = series.pages[len(orig_names) + len(new_channels) - 2].asarray()
+                if nucleus_mask is not None and not np.array_equal(series.pages[v2_names.index("nucleus_mask")].asarray(), nucleus_mask):
+                    raise ValueError(f"Written nuclear labels differ from the input mask: {out_path}")
+                label_page = series.pages[v2_names.index("cell_mask")].asarray()
                 if not np.array_equal(label_page, cell_mask):
                     raise ValueError(f"Written cell labels differ from the input mask: {out_path}")
             staged.replace(out_path)

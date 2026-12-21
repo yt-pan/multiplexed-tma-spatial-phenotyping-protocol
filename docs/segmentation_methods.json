@@ -16,7 +16,7 @@
         "cellsam_extra.pt": "daf54067939cc982303124f6fd98b96d481d1bc82d458fd5a5c39b7e6db49f8e"
       },
       "citation": "Marks et al., Nature Methods 22, 2585-2593 (2025)",
-      "status": "tested_in_rc8_v12",
+      "status": "tested_in_rc9",
       "provides_nucleus_mask": false
     },
     "cellpose_sam": {
@@ -27,7 +27,7 @@
       "checkpoint": "cpsam",
       "checkpoint_sha256": "e1440429eb384f95afe32bcba6510f90d518eaedc917ede549bed6804004abe2",
       "citation": "Pachitariu et al., bioRxiv 2025.04.28.651001",
-      "status": "tested_in_rc7",
+      "status": "tested_in_rc9",
       "provides_nucleus_mask": false
     },
     "cellpose": {
@@ -36,9 +36,9 @@
       "environment": "cellpose-legacy",
       "package": "cellpose==3.1.1.1",
       "checkpoint": "cyto3",
-      "checkpoint_sha256": "2dc308a8abd7da46d1ab0ddd5824639933cc3ff63b382af3fa1939a392db93c",
+      "checkpoint_sha256": "2dc3087a8abd7da46d1ab0ddd5824639933cc3ff63b382af3fa1939a392db93c",
       "citation": "Stringer et al., Nature Methods 18, 100-106 (2021)",
-      "status": "tested_in_rc7",
+      "status": "tested_in_rc9",
       "provides_nucleus_mask": false
     },
     "stardist": {
@@ -47,17 +47,17 @@
       "environment": "stardist",
       "package": "stardist==0.9.1",
       "checkpoint": "2D_versatile_fluo",
-      "checkpoint_sha256": "42202bd269c8106782316f1a2c75afbf3f5ffa65e525c2e155ee0ced3a95da349",
+      "checkpoint_sha256": "42202bd269c8106782316f1a2c75afb3f5ffa65e525c2e155ee0ced3a95da349",
       "thresholds_sha256": "5cd6aac6e923f8659b63a9e297485920d45a59dad35371ddb8b6ae4be398d805",
       "citation": "Schmidt et al., MICCAI 2018, Cell Detection with Star-convex Polygons",
-      "status": "tested_in_rc8",
+      "status": "tested_in_rc9",
       "provides_nucleus_mask": false
     },
     "mediar": {
       "display_name": "MEDIAR",
       "backend": "mediar",
-      "environment": "mediar-napari",
-      "package": "mediar==0.0.1",
+      "environment": "mediar",
+      "package": "mediar-napari source at 0c936141292f76b54cfec9936b8936814b055029",
       "checkpoint": "main_model.pth + sub_model.pth",
       "checkpoint_sha256": {
         "main_model.pth": "0543d61542e5da206ba4f028e7863900493df890a7a44a1e0d5af98cfb401b50",
@@ -66,7 +66,7 @@
       "source_repository": "https://github.com/joonkeekim/mediar-napari",
       "source_commit": "0c936141292f76b54cfec9936b8936814b055029",
       "citation": "Lee et al., PMLR 212, 1-16 (2023)",
-      "status": "tested_in_rc8",
+      "status": "tested_in_rc9",
       "provides_nucleus_mask": false
     },
     "instanseg": {
@@ -77,7 +77,7 @@
       "checkpoint": "fluorescence_nuclei_and_cells/0.1.1/instanseg.pt",
       "checkpoint_sha256": "636833d26b5afcc03bde1357b3e669cf015e91dd1edda863aa51c19eee986562",
       "citation": "InstanSeg software and model documentation",
-      "status": "tested_in_rc8",
+      "status": "tested_in_rc9",
       "provides_nucleus_mask": true
     },
     "watershed": {
@@ -88,7 +88,7 @@
       "checkpoint": null,
       "checkpoint_sha256": null,
       "citation": "Protocol baseline using scikit-image watershed",
-      "status": "tested_in_rc7",
+      "status": "tested_in_rc9",
       "provides_nucleus_mask": false
     }
   },

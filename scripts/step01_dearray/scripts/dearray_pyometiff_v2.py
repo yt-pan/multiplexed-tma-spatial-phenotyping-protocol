@@ -20,6 +20,7 @@ def parse_args():
     parser.add_argument("--output_dir", type=str, required=True, help="Directory to store the output files.")  
     parser.add_argument("--n_workers", type=int, default=1, help="Maximum decoding threads per plane.")  
     parser.add_argument("--core", help="Extract a single literal Core ID from the table.")
+    parser.add_argument("--allow-overlap",action="store_true",help="Permit intentionally overlapping crops. Do not pool them as independent cores.")
     return parser.parse_args()
 
 def read_dearray_coordinates(csv_path):
@@ -76,6 +77,10 @@ def main():
         for r in rows:
             if not (0 <= r["x_min"] < r["x_max"] <= w and 0 <= r["y_min"] < r["y_max"] <= h):
                 raise ValueError(f"Invalid bounds {r} for {s.shape}")
+        for i, a1 in enumerate(rows):
+            for a2 in rows[:i]:
+                if not a.allow_overlap and all(max(a1[k+"_min"], a2[k+"_min"]) < min(a1[k+"_max"], a2[k+"_max"]) for k in "xy"):
+                    raise ValueError(f"Overlapping core rectangles: {a1['core_id']} and {a2['core_id']}. Review the full-resolution coordinates.")
         dst.mkdir(parents=True, exist_ok=True)
         # Stream one plane into RAM and scatter the crops to disk-backed arrays.
         from tempfile import TemporaryDirectory

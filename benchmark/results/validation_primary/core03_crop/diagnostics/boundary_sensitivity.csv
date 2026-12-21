@@ -1,0 +1,10 @@
+Final cell type,all,any_overlap,at_least_half,centroid_inside
+CD20+ B cells,324,324,324,324
+CD66+ myeloid-like cells,286,286,285,285
+Unknown,79,79,79,79
+Podoplanin+ stromal-like cells,57,56,56,56
+αSMA+ stromal-like cells,19,19,19,19
+CK8+ E-cadherin+ epithelial cells,15,15,15,15
+CD1c+ CD206+ myeloid-like cells,6,6,6,6
+Other non-leukocyte cells,4,3,1,1
+Other CD45+ leukocytes,3,3,3,3

@@ -114,11 +114,11 @@ new_environment() {
     if [[ ! -x "$path/bin/python" ]]; then
         case "$MANAGER" in
             mamba)
-                mamba create --yes --prefix "$path" python=3.10 pip >&2
+                mamba create --yes --prefix "$path" --file "$PROTOCOL_ROOT/docs/model-linux-64.lock" >&2
                 ;;
             venv)
                 if ! "$PYTHON310" -m venv "$path" >/dev/null 2>&1; then
-                    rm -rf "$path"
+                    echo "Falling back to virtualenv" >&2
                     echo "python -m venv is unavailable. Using a user-installed virtualenv for $path." >&2
                     "$PYTHON310" -m pip install --user virtualenv >&2
                     "$PYTHON310" -m virtualenv "$path" >&2
@@ -129,13 +129,20 @@ new_environment() {
     printf '%s\n' "$path/bin/python"
 }
 
+install_cpu_torch() {
+    "$1" -m pip install --index-url https://download.pytorch.org/whl/cpu --no-deps torch==2.7.0+cpu torchvision==0.22.0+cpu
+    "$1" -m pip install -c "$PROTOCOL_ROOT/docs/linux/$2.txt" torch==2.7.0+cpu torchvision==0.22.0+cpu
+}
+
 install_requirements() {
     local name="$1"
     local requirements="$2"
     local python
     python="$(new_environment "$name")"
-    "$python" -m pip install --upgrade pip
-    "$python" -m pip install -r "$PROTOCOL_ROOT/$requirements"
+    if [[ "$name" == cellpose-legacy || "$name" == instanseg ]]; then
+        install_cpu_torch "$python" "$name"
+    fi
+    "$python" -m pip install -c "$PROTOCOL_ROOT/docs/linux/$name.txt" -r "$PROTOCOL_ROOT/$requirements"
     echo "Installed $name in $python"
 }
 
@@ -143,7 +150,6 @@ for method in "${SELECTED[@]}"; do
     case "$method" in
         cellsam)
             python="$(new_environment cellsam)"
-            "$python" -m pip install --upgrade pip
             "$python" -m pip install --no-deps -r "$PROTOCOL_ROOT/docs/requirements-cellsam-python310.txt"
             "$python" -m pip install --no-deps --index-url https://download.pytorch.org/whl/cu128 torch==2.7.0+cu128 torchvision==0.22.0+cu128
             install_torch_runtime "$python" 128
@@ -153,7 +159,6 @@ for method in "${SELECTED[@]}"; do
             ;;
         cellpose-sam)
             python="$(new_environment cellpose)"
-            "$python" -m pip install --upgrade pip
             "$python" -m pip install --no-deps -r "$PROTOCOL_ROOT/docs/requirements-cellpose-python310.txt"
             "$python" -m pip install --no-deps --index-url https://download.pytorch.org/whl/cu126 torch==2.7.0+cu126 torchvision==0.22.0+cu126
             install_torch_runtime "$python" 126
@@ -178,12 +183,10 @@ for method in "${SELECTED[@]}"; do
             [[ "$actual_commit" == "$MEDIAR_COMMIT" ]] || { echo "MEDIAR source commit mismatch. Expected $MEDIAR_COMMIT, found $actual_commit" >&2; exit 1; }
             [[ -f "$MEDIAR_SOURCE/requirements.txt" ]] || { echo "MEDIAR requirements.txt is missing" >&2; exit 1; }
             python="$(new_environment mediar)"
-            "$python" -m pip install --upgrade pip
-            "$python" -m pip install -r "$MEDIAR_SOURCE/requirements.txt"
-            "$python" -m pip install napari napari-plugin-engine PyQt5
-            "$python" -m pip install --editable "$MEDIAR_SOURCE"
-            echo "Installed MEDIAR commit $MEDIAR_COMMIT in $python"
-            ;;
+            install_cpu_torch "$python" mediar
+            "$python" -m pip install -c "$PROTOCOL_ROOT/docs/linux/mediar.txt" "torch==2.7.0+cpu" "torchvision==0.22.0+cpu" monai==1.4.0 fastremap scikit-image scipy tifffile pretrainedmodels timm==0.9.16 efficientnet-pytorch gdown==5.2.0
+            echo "Installed the headless MEDIAR dependencies. Pass --mediar-root $MEDIAR_SOURCE"
+        ;;
     esac
 done
 
