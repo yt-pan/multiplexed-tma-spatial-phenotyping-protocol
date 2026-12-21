@@ -61,8 +61,9 @@ For exports from genuinely separate cores only, run python examples/core03/combi
 
 The current full-marker run starts from the bundled crop and executes the
 actual Step 2, Step 4, Step 5 and Steps 7–11 file chain. It uses seeded
-watershed for the selected cell mask because the historical CellSAM v1.1
-checkpoint is not distributed with this package. The compact result directory
+watershed for the selected cell mask so that the default example does not
+require an external CellSAM checkpoint. CellSAM v1.2 can be selected with
+`--final-method cellsam --model /path/to/cellsam_general.pt`. The compact result directory
 is `benchmark/results/validation_primary/core03_crop/fullmarker_watershed/`.
 It contains the all-marker feature table, filtered table, CELESTA input,
 assignment table, spatial export, hashes and provenance.

@@ -80,7 +80,7 @@ def predict(method: str, nuclear: np.ndarray, support: np.ndarray, args, instans
     if method == "cellsam":
         from types import SimpleNamespace
         import torch
-        # CellSAM v1.1 is a trusted research checkpoint serialized before
+        # CellSAM v1.2 is a trusted research checkpoint that may be loaded by
         # PyTorch 2.6 changed torch.load's default. Keep the compatibility
         # setting local to this worker process.
         original_torch_load = torch.load

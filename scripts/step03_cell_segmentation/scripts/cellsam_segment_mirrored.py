@@ -25,7 +25,7 @@ def single_gpu():
         yield
 
 def checked_predict(fn,*args,**kw):
-    """Adapt the four-None no-proposal sentinel in CellSAM b7ece01 only.
+    """Adapt the no-proposal sentinel used by the pinned CellSAM v1.2 source.
     The upstream WSI helper catches *all* exceptions and paints black tiles.
     Propagate failures instead. All changes are local to this Python process.
     """

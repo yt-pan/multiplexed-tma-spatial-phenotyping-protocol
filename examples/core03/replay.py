@@ -20,6 +20,12 @@ EXAMPLE = Path(__file__).resolve().parent
 ROOT = EXAMPLE.parents[1]
 SLIDE = "DUCHINI2026"
 
+CELLSAM_DEFAULT_MODEL = Path.home()/".deepcell/models/cellsam_v1.2/cellsam_general.pt"
+CELLSAM_V12_CHECKPOINTS = {
+    "e3e3b5ab41cd35fa80d7442fa83f0c092ddffabe2468c016590b9dfc1b5ddd3e": "cellsam_general.pt",
+    "daf54067939cc982303124f6fd98b96d481d1bc82d458fd5a5c39b7e6db49f8e": "cellsam_extra.pt",
+}
+
 
 def file_sha256(path):
     digest = hashlib.sha256()
@@ -179,7 +185,7 @@ def main():
     parser.add_argument("--full", action="store_true", help="Run the complete source core rather than the 960 px crop")
     parser.add_argument("--bash", default="bash", help="Bash executable")
     parser.add_argument("--rscript", default=os.environ.get("R_SCRIPT_BIN", "Rscript"))
-    parser.add_argument("--model", default=None, help="Optional CellSAM checkpoint path")
+    parser.add_argument("--model", default=None, help="Optional CellSAM v1.2 checkpoint path")
     parser.add_argument("--benchmark-methods", default=None,
                         help="Optional Step 3 methods, for example cellsam,cellpose_sam,cellpose,stardist,mediar")
     parser.add_argument("--benchmark-sample-size", type=int, default=None)
@@ -238,9 +244,15 @@ def main():
         raise ValueError("--final-method must be cellsam or watershed")
     weights = None
     if final_method == "cellsam":
-        weights=Path(args.model).resolve() if args.model else Path.home()/".cellsam_assets/cellsam_base_v1.1.pt"
-        if file_sha256(weights)!="fc09b0c4ed0351fd9e61c0e12f465fd3053ea381080f1eda601984011758cce4":
-            raise ValueError("Use the tested CellSAM v1.1 checkpoint")
+        weights=Path(args.model).resolve() if args.model else CELLSAM_DEFAULT_MODEL
+        if not weights.exists():
+            raise FileNotFoundError(
+                f"CellSAM v1.2 checkpoint not found: {weights}. Pass --model with cellsam_general.pt or cellsam_extra.pt."
+            )
+        digest=file_sha256(weights).lower()
+        if digest not in CELLSAM_V12_CHECKPOINTS:
+            expected=", ".join(f"{name} ({hash_value})" for hash_value,name in CELLSAM_V12_CHECKPOINTS.items())
+            raise ValueError(f"Use a tested CellSAM v1.2 checkpoint. Expected SHA-256 values: {expected}")
     jobs = [("02", "tissue_segmentation/run_step02_tissue_segmentation.sh",
              ["--input_dir", raw, "--output_dir", tissue, "--qc_dir", output / "02_qc",
               "--dapi_index", 0, "--use_all_channels_for_tissue", "--tissue_channel_indices",

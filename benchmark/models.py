@@ -4,6 +4,12 @@ from pathlib import Path
 import numpy as np
 import tifffile as tif
 
+CELLSAM_DEFAULT_MODEL=Path.home()/".deepcell/models/cellsam_v1.2/cellsam_general.pt"
+CELLSAM_V12_CHECKPOINTS={
+    "e3e3b5ab41cd35fa80d7442fa83f0c092ddffabe2468c016590b9dfc1b5ddd3e": "cellsam_general.pt",
+    "daf54067939cc982303124f6fd98b96d481d1bc82d458fd5a5c39b7e6db49f8e": "cellsam_extra.pt",
+}
+
 def check(p,sha):
     if hashlib.sha256(p.read_bytes()).hexdigest()!=sha:
         raise ValueError(f"Unexpected checkpoint {p}")
@@ -32,8 +38,10 @@ def main():
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts/step03_cell_segmentation/scripts"))
         from cellsam_segment_mirrored import checked_predict
-        p=a.weights or Path.home()/".cellsam_assets/cellsam_base_v1.1.pt"
-        check(p,'fc09b0c4ed0351fd9e61c0e12f465fd3053ea381080f1eda601984011758cce4')
+        p=a.weights or CELLSAM_DEFAULT_MODEL
+        digest=hashlib.sha256(p.read_bytes()).hexdigest()
+        if digest not in CELLSAM_V12_CHECKPOINTS:
+            raise ValueError("Use a tested CellSAM v1.2 checkpoint")
         def predict(x):
             y,tiles=checked_predict(cellsam_pipeline,x,model_path=str(p),chunks=256,block_size=400,overlap=56,
                     iou_depth=56,iou_threshold=.5,bbox_threshold=.2,use_wsi=True,

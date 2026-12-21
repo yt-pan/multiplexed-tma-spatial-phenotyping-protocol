@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "mode": "final",
+  "methods": [
+    "cellsam"
+  ],
+  "coverage": "full",
+  "source_count": 1,
+  "selected_count": 1,
+  "seed": 17,
+  "metrics": "none",
+  "ground_truth_dir": null,
+  "registry": {
+    "cellsam": {
+      "display_name": "CellSAM",
+      "backend": "cellsam",
+      "environment": "cellsam",
+      "package": "cellSAM==0.0.dev1",
+      "source_commit": "362a8e521bcd7313d5cb280bcd4cfc12977c1e9f",
+      "model_version": "1.2",
+      "checkpoint": "cellsam_general.pt",
+      "checkpoint_sha256": "e3e3b5ab41cd35fa80d7442fa83f0c092ddffabe2468c016590b9dfc1b5ddd3e",
+      "checkpoint_options": {
+        "cellsam_general.pt": "e3e3b5ab41cd35fa80d7442fa83f0c092ddffabe2468c016590b9dfc1b5ddd3e",
+        "cellsam_extra.pt": "daf54067939cc982303124f6fd98b96d481d1bc82d458fd5a5c39b7e6db49f8e"
+      },
+      "citation": "Marks et al., Nature Methods 22, 2585-2593 (2025)",
+      "status": "tested_in_rc8_v12",
+      "provides_nucleus_mask": false
+    }
+  },
+  "method_python": {
+    "cellsam": "/home/kiri/miniforge3/envs/comet-tma-seg/cellsam/bin/python"
+  },
+  "method_checkpoints": {},
+  "method_checkpoint_sha256": {},
+  "method_commands": {},
+  "nucleus_mask_dir": null,
+  "precomputed_nucleus": {},
+  "channel_selection": {
+    "nuclear_index": 0,
+    "support_index": 13
+  },
+  "checkpoint_path": "/mnt/c/Users/kiri/AppData/Local/Temp/cellsam_v1.2/cellsam_v1.2/cellsam_general.pt",
+  "checkpoint_sha256": "e3e3b5ab41cd35fa80d7442fa83f0c092ddffabe2468c016590b9dfc1b5ddd3e"
+}

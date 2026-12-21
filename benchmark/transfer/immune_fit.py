@@ -1,10 +1,12 @@
-"""Fit each ImmuNet tile and each set of units separately from segmentation output."""
+"""Fit each ImmuNet tile using all five phenotype markers."""
 from pathlib import Path
 import os,sys,hashlib,concurrent.futures,json
 import numpy as np,pandas as pd,tifffile as tif
 from measure import Labels,fit
 HERE=Path(__file__).resolve().parent
 CALLS=['Unknown','T','B','Fit failure']
+MARKERS=['CD3','FOXP3','CD20','CD45RO','CD8']
+SIGNATURE=HERE/'immunet_signature.csv'
 def tile_fit(item):
     work,kind,tile=item
     folder=work/'fits'/kind/tile
@@ -14,13 +16,14 @@ def tile_fit(item):
     assert m.shape==(996,1332)
     lab=Labels(m)
     with np.load(work/'signals'/f'{tile}.npz') as z:
-        for channel in ['CD3','CD20']:
+        for channel in ['DAPI',*MARKERS]:
             lab.data[channel]=lab.signal(z[channel])[0]
     arrays={'id':lab.ids.astype('uint32'),'xy':lab.data[['X','Y']].to_numpy(),
-            'CD3':lab.data.CD3.values,'CD20':lab.data.CD20.values,'area':lab.count.astype('uint32')}
+            'area':lab.count.astype('uint32')}
+    arrays.update({channel:lab.data[channel].values for channel in ['DAPI',*MARKERS]})
     records=[]
     for mode in ['raw','p99']:
-        pred,info=fit(folder/mode,tile,lab.data,HERE/'bt.csv',mode)
+        pred,info=fit(folder/mode,tile,lab.data[['Y','X',*MARKERS]],SIGNATURE,mode)
         arrays[mode]=pd.Categorical(pred,categories=CALLS).codes
         if (arrays[mode]<0).any():raise ValueError('Unrecognized call')
         records.append(dict(tile=tile,model=kind,**info,mask_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),

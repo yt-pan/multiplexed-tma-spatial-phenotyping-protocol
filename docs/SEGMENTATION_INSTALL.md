@@ -8,7 +8,7 @@ Steps 3–5 and by `CellSegmentationEvaluator`.
 
 | Method ID | Environment | Recorded model or source | Nuclear mask from the method |
 |---|---|---|---|
-| `cellsam` | `cellsam` | CellSAM source `b7ece01...`, v1.1 checkpoint | No |
+| `cellsam` | `cellsam` | CellSAM source `362a8e5...`, v1.2 `cellsam_general.pt` or `cellsam_extra.pt` | No |
 | `cellpose-sam` | `cellpose-sam` | `cellpose==4.0.2`, `cpsam` | No |
 | `cellpose` | `cellpose-legacy` | `cellpose==3.1.1.1`, `cyto3` | No |
 | `stardist` | `stardist` | `stardist==0.9.1`, `2D_versatile_fluo` | No |
@@ -42,7 +42,7 @@ bash scripts/install_segmentation_envs.sh \
   --methods all
 ```
 
-The selector creates one environment per method. It does not download weights
+The selector creates one environment per method. It does not download model weights
 unless the upstream package downloads a model on first use. The CellSAM,
 MEDIAR and checkpoint paths used for inference must be supplied explicitly and
 are recorded in `segmentation_provenance.json`.
@@ -161,7 +161,7 @@ bash scripts/step03_cell_segmentation/run_step03_segmentation_benchmark.sh \
   --method-python instanseg="$COMET_TMA_ENV_ROOT/instanseg/bin/python" \
   --evaluator-python "$COMET_TMA_ENV_ROOT/cellsegmentationevaluator/bin/python" \
   --nucleus-mask-dir ../nucleus_labels \
-  --checkpoint "$HOME/.cache/comet-tma/models/cellsam_base_v1.1.pt" \
+  --checkpoint "$HOME/.deepcell/models/cellsam_v1.2/cellsam_general.pt" \
   --continue-on-error
 ```
 

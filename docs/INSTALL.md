@@ -77,6 +77,12 @@ mamba run -p "$COMET_TMA_ENV_ROOT/cellpose-sam" python -m pip install --no-deps 
 export CELLPOSE_SAM_PYTHON_BIN="$COMET_TMA_ENV_ROOT/cellpose-sam/bin/python"
 ```
 
+The CellSAM environment installs the pinned upstream source and its `kornia`
+runtime. CellSAM v1.2 weights remain external. Use `cellsam_general.pt` by
+default, or pass `cellsam_extra.pt` with `--model`. The default Core03 path is
+`~/.deepcell/models/cellsam_v1.2/cellsam_general.pt`. The registry records the
+SHA-256 value for each accepted checkpoint.
+
 Download the model weights from the upstream projects and retain their
 SHA-256 values in the run provenance. The release does not redistribute third-
 party checkpoints.

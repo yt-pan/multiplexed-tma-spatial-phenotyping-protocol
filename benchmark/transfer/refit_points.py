@@ -3,16 +3,16 @@ import sys,json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np,pandas as pd
-from immune_fit import HERE,CALLS,fit
+from immune_fit import HERE,CALLS,MARKERS,SIGNATURE,fit
 
 def work(task):
     src,out,model,tile=task
     with np.load(src/(model+'.npz')) as a:
         get=lambda k:a[tile+'_'+k]
         X=get('xy')
-        x=pd.DataFrame(dict(Y=X[:,1],X=X[:,0],CD3=get('CD3'),CD20=get('CD20')),index=get('id'))
+        x=pd.DataFrame(dict(Y=X[:,1],X=X[:,0],**{m:get(m) for m in MARKERS}),index=get('id'))
         for mode in ['raw','p99']:
-            calls,status=fit(out/model/tile/mode,tile,x,HERE/'bt.csv',mode)
+            calls,status=fit(out/model/tile/mode,tile,x,SIGNATURE,mode)
             np.testing.assert_array_equal(pd.Categorical(calls,categories=CALLS).codes,get(mode))
     print(model,tile,'both fits agree',flush=True)
 if __name__=='__main__':

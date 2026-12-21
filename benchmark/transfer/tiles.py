@@ -1,9 +1,11 @@
-"""Materialize panel-specific ImmuNet inputs. Only CD20 panels enter T/B fitting."""
+"""Materialize panel-specific ImmuNet inputs with the complete five-marker panel."""
 import csv,gzip,hashlib,io,json,tarfile,sys
 from pathlib import Path
 import numpy as np
 import tifffile as tif
 from acquire import FILES
+
+MARKER_INDICES = {'CD3': 1, 'FOXP3': 2, 'CD20': 3, 'CD45RO': 4, 'CD8': 5}
 def file_digest(path,algorithm):
     digest=hashlib.new(algorithm)
     with path.open('rb') as stream:
@@ -59,11 +61,14 @@ def prepare(source,dest,stream):
             if img.ndim!=3 or img.shape[0]!=8 or img.shape[1:]!=(996,1332):raise ValueError((f.name,img.shape))
             panel=panel_for(k[0])
             ch='CD20' if panel=='lymphocyte' else 'CD56'
-            dap,cd3,other=img[[0,1,3]].astype('float32')
+            dap=img[0].astype('float32')
+            markers={name: img[index].astype('float32') for name,index in MARKER_INDICES.items()}
+            other=markers['CD20'] if panel=='lymphocyte' else img[3].astype('float32')
             if not np.isfinite(img).all():raise ValueError(f.name)
             if not all(0<=a['x']<1332 and 0<=a['y']<996 for a in val[k]):raise ValueError(k)
-            write(dest/'signals'/(tile+'.npz'),CD3=cd3,**{ch:other})
-            write(dest/'inputs'/(tile+'.npz'),nuclear=normalize(dap),support=np.maximum(normalize(cd3),normalize(other)))
+            write(dest/'signals'/(tile+'.npz'),DAPI=dap,**markers)
+            support=np.maximum(normalize(markers['CD3']),normalize(other))
+            write(dest/'inputs'/(tile+'.npz'),nuclear=normalize(dap),support=support)
             rows.append(dict(tile=tile,dataset=k[0],panel=panel,channel3=ch,slide=k[1],origin=k[2],n=len(val[k]),channels=img.shape[0],
                              train_slide=int(k[:2] in slides),sha256=hashlib.sha256(raw).hexdigest()))
             print('Prepared',len(rows),tile,f.name,flush=True)

@@ -62,7 +62,7 @@
     "Core03 has no independent cell-level ground truth.",
     "The signature uses all 15 protein measurements, but several markers are broadly positive or sparse in this crop.",
     "Phenotype labels are marker-defined broad classes and should not be read as independently annotated cell types.",
-    "The old CellSAM v1.1 checkpoint was not used in this run because the historical public download endpoint is unavailable. This run uses the public seeded-watershed baseline."
+    "CellSAM v1.2 was smoke-tested separately on the same Core03 tissue TIFF with the recorded cellsam_general.pt checkpoint. This downstream result uses the public seeded-watershed baseline."
   ],
   "output_sha256": {
     "summary.json": "2311c6ceb61a284633e6ea7b3243c561291dc43b6f8eb6c10cda891b00595b1f",

@@ -7,11 +7,16 @@
       "backend": "cellsam",
       "environment": "cellsam",
       "package": "cellSAM==0.0.dev1",
-      "source_commit": "b7ece01ca2a3b6110dc459ce28605fc3b84a3d1d",
-      "checkpoint": "cellsam_base_v1.1.pt",
-      "checkpoint_sha256": "fc09b0c4ed0351fd9e61c0e12f465fd3053ea381080f1eda601984011758cce4",
+      "source_commit": "362a8e521bcd7313d5cb280bcd4cfc12977c1e9f",
+      "model_version": "1.2",
+      "checkpoint": "cellsam_general.pt",
+      "checkpoint_sha256": "e3e3b5ab41cd35fa80d7442fa83f0c092ddffabe2468c016590b9dfc1b5ddd3e",
+      "checkpoint_options": {
+        "cellsam_general.pt": "e3e3b5ab41cd35fa80d7442fa83f0c092ddffabe2468c016590b9dfc1b5ddd3e",
+        "cellsam_extra.pt": "daf54067939cc982303124f6fd98b96d481d1bc82d458fd5a5c39b7e6db49f8e"
+      },
       "citation": "Marks et al., Nature Methods 22, 2585-2593 (2025)",
-      "status": "tested_in_rc7",
+      "status": "tested_in_rc8_v12",
       "provides_nucleus_mask": false
     },
     "cellpose_sam": {

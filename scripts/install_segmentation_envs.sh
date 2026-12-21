@@ -147,8 +147,8 @@ for method in "${SELECTED[@]}"; do
             "$python" -m pip install --no-deps --index-url https://download.pytorch.org/whl/cu128 torch==2.7.0+cu128 torchvision==0.22.0+cu128
             install_torch_runtime "$python" 128
             write_cuda_activation_hook "$ENV_ROOT/cellsam"
-            "$python" -m pip install --no-deps https://github.com/facebookresearch/segment-anything/archive/dca509fe793f601edb92606367a655c15ac00fdf.zip https://github.com/vanvalenlab/cellSAM/archive/b7ece01ca2a3b6110dc459ce28605fc3b84a3d1d.zip
-            echo "Installed CellSAM. Obtain cellsam_base_v1.1.pt separately."
+            "$python" -m pip install --no-deps https://github.com/facebookresearch/segment-anything/archive/dca509fe793f601edb92606367a655c15ac00fdf.zip "git+https://github.com/vanvalenlab/cellSAM.git@362a8e521bcd7313d5cb280bcd4cfc12977c1e9f"
+            echo "Installed CellSAM v1.2 source. Provide cellsam_general.pt or cellsam_extra.pt separately and verify the registry hash."
             ;;
         cellpose-sam)
             python="$(new_environment cellpose)"

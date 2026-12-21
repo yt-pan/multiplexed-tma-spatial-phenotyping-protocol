@@ -1,0 +1,27 @@
+{
+  "dataset": "COMET Core03 crop",
+  "source_input": "examples/core03/crop.ome.tif",
+  "pipeline": "examples/core03/replay.py --final-method cellsam --model cellsam_general.pt",
+  "cell_segmentation_method": "CellSAM",
+  "model_version": "1.2",
+  "source_commit": "362a8e521bcd7313d5cb280bcd4cfc12977c1e9f",
+  "checkpoint": "cellsam_general.pt",
+  "checkpoint_sha256": "e3e3b5ab41cd35fa80d7442fa83f0c092ddffabe2468c016590b9dfc1b5ddd3e",
+  "segmented_cells": 1624,
+  "retained_cells": 1575,
+  "markers_in_signature": 15,
+  "celesta_assignments": 1575,
+  "scope_export_rows": 1575,
+  "ground_truth": false,
+  "phenotype_counts": {
+    "CD20+ B cells": 630,
+    "Other CD45+ leukocytes": 398,
+    "CD66+ myeloid-like cells": 234,
+    "Unknown": 165,
+    "alphaSMA+ stromal-like cells": 52,
+    "Podoplanin+ stromal-like cells": 52,
+    "Other non-leukocyte cells": 39,
+    "CD1c+ CD206+ myeloid-like cells": 4,
+    "CK8+ E-cadherin+ epithelial cells": 1
+  }
+}

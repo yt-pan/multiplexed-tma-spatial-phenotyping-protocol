@@ -1,6 +1,7 @@
 {
   "schema_version": 2,
   "mode": "benchmark",
+  "result_status": "archived benchmark outputs from the earlier CellSAM checkpoint. New runs use CellSAM v1.2 and are recorded separately.",
   "methods": [
     "cellsam",
     "cellpose_sam",

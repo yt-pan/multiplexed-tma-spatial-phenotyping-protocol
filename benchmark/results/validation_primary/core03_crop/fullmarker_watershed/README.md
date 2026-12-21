@@ -16,6 +16,8 @@ broad marker-defined classes. Several channels are broadly positive or sparse
 in this crop, so these assignments are a workflow demonstration and do not
 provide independently annotated cell-type validation.
 
-The historical CellSAM v1.1 checkpoint was not used in this run because its
-old public download endpoint is unavailable. CellSAM remains an optional Step
-4 method when the recorded checkpoint is available.
+CellSAM v1.2 was smoke-tested on the same Core03 tissue TIFF with the recorded
+`cellsam_general.pt` checkpoint. This compact downstream result uses seeded
+watershed by design, so its CELESTA and spatial exports are not CellSAM v1.2
+results. A separate v1.2 route is retained in the run log and can be selected
+with `--final-method cellsam`.

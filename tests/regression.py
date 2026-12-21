@@ -308,4 +308,8 @@ class Checks(unittest.TestCase):
             self.job(11,"--cell_assignment_csv",a,"--singlecell_csv",f,"--output_dir",self.w/"out",
                      error=None if "002" in rows else "unique")
             if "002" in rows:self.assertIn("001",(self.w/"out/scope_input.csv").read_text())
+    def test_immunet_uses_complete_marker_signature(self):
+        signature=pd.read_csv(ROOT/"benchmark/transfer/immunet_signature.csv")
+        self.assertEqual(list(signature.columns[2:]),["CD3","FOXP3","CD20","CD45RO","CD8"])
+        self.assertEqual(signature.Cell_type.tolist(),["T_Thelp","T_Treg","T_Tcyt","T_Tmemory","B","Unknown"])
 if __name__=="__main__": unittest.main(verbosity=2)

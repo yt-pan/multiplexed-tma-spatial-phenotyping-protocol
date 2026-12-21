@@ -27,8 +27,8 @@ export IM="$COMET_TMA_ENV_ROOT/images/bin/python"
 ```
 
 The public crop replay uses the included seeded-watershed baseline and the
-CELESTA environment. CellSAM remains an optional segmentation method when its
-checkpoint is available.
+CELESTA environment. CellSAM v1.2 remains an optional segmentation method when
+its checkpoint is available.
 
 ```bash
 export COMET_TMA_ENV_ROOT="${COMET_TMA_ENV_ROOT:-$HOME/.cache/comet-tma/envs}"

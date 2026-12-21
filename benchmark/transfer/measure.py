@@ -54,6 +54,9 @@ def fit(job,title,frame,signature,mode):
     if info['status']=='ok':
         pred=pd.read_csv(job/'celesta_cell_assignments.csv',index_col=0)['Final cell type']
         if not pred.index.is_unique or set(pred.index)!=set(data.index) or not pred.isin([*ref.Cell_type,'Unknown']).all():raise ValueError('Invalid assignments')
+        pred=pred.replace({
+            'T_Thelp':'T', 'T_Treg':'T', 'T_Tcyt':'T', 'T_Tmemory':'T',
+        })
         pred=pred.loc[data.index];pred.index=frame.index
         info['seeds']='|'.join(map(str,pd.read_csv(job/'gmm_seeds.csv').seed))
     else:pred=pd.Series('Fit failure',index=frame.index)

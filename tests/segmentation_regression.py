@@ -79,7 +79,8 @@ class SegmentationChecks(unittest.TestCase):
         data = json.loads((ROOT / "docs" / "segmentation_methods.json").read_text(encoding="utf-8"))
         self.assertEqual(data["schema_version"], 1)
         self.assertEqual(data["methods"]["cellsam"]["checkpoint_sha256"],
-                         "fc09b0c4ed0351fd9e61c0e12f465fd3053ea381080f1eda601984011758cce4")
+                         "e3e3b5ab41cd35fa80d7442fa83f0c092ddffabe2468c016590b9dfc1b5ddd3e")
+        self.assertEqual(data["methods"]["cellsam"]["model_version"], "1.2")
 
     def test_partial_benchmark_then_final_completion(self):
         import subprocess, sys

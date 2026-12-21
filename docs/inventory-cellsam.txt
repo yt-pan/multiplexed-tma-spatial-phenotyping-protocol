@@ -1,3 +1,5 @@
+# CellSAM source commit 362a8e521bcd7313d5cb280bcd4cfc12977c1e9f
+# CellSAM model release 1.2. Accepted checkpoints are recorded in segmentation_methods.json.
 asttokens==3.0.0
 cellSAM==0.0.dev1
 certifi==2025.4.26
@@ -29,6 +31,7 @@ joblib==1.5.0
 jupyter_client==8.6.3
 jupyter_core==5.7.2
 kiwisolver==1.4.8
+kornia==0.8.2
 lazy_loader==0.4
 locket==1.0.0
 MarkupSafe==2.1.5
