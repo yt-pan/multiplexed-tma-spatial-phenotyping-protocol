@@ -15,15 +15,6 @@ from pyometiff import OMETIFFReader
 from tqdm import tqdm
 
 
-DEFAULT_DYE_MAP = {
-    "CD31": "TRITC", "CD4": "Cy5", "CD45RO": "Cy5", "FOXP3": "Cy5",
-    "Ki67": "TRITC", "CD86": "Cy5", "GZMB": "Cy5", "CD8a": "Cy5",
-    "CD11c": "Cy5", "CD66b": "TRITC", "CD74": "Cy5", "CD11b": "TRITC",
-    "CD20": "Cy5", "CD163": "Cy5", "CD68": "Cy5", "CD56": "Cy5",
-    "CD16": "Cy5", "HLADR": "Cy5", "CD21": "Cy5", "CD45": "Cy5",
-}
-
-
 def parse_args():
     p = argparse.ArgumentParser(
         description="Create background-subtraction QC panels from Step 05 augmented OME-TIFFs.",
@@ -31,7 +22,7 @@ def parse_args():
     )
     p.add_argument("--input_dir", required=True, help="Step 05 augmented OME-TIFF root.")
     p.add_argument("--output_dir", required=True, help="Step 06 output root.")
-    p.add_argument("--dye_map_json", default=None, help="Optional marker-to-dye JSON.")
+    p.add_argument("--dye_map_json", required=True, help="Marker-to-background JSON used in Step 5.")
     p.add_argument("--markers", default=None, help="Comma-separated marker subset. Default: all markers in dye map.")
     p.add_argument("--file_pattern", default="*.tif*", help="Input TIFF glob.")
     p.add_argument("--max_files", type=int, default=None, help="Optional file limit for smoke tests.")
@@ -70,7 +61,7 @@ def get_ordered_channel_names(meta):
 def load_dye_map(path):
     if path:
         return json.loads(Path(path).read_text(encoding="utf-8"))
-    return dict(DEFAULT_DYE_MAP)
+    return {}
 
 
 def display_range(img):
@@ -179,7 +170,7 @@ def main():
     dye_map = load_dye_map(args.dye_map_json)
     markers = [m.strip() for m in args.markers.split(",")] if args.markers else list(dye_map.keys())
     files = sorted(input_root.rglob(args.file_pattern))
-    files = [p for p in files if not re.search(r"(mask|overlay|qc|boundary)", p.stem, re.IGNORECASE)]
+    files = [p for p in files if p.is_file() and p.suffix.lower() in {".tif", ".tiff"}]
     if not files or not markers: raise ValueError("Provide images and calibrated pairs for Step 06, or skip it")
     if args.max_files:
         files = files[: args.max_files]

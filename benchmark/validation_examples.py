@@ -21,6 +21,13 @@ def save(fig,name):
 
 def tissue():
     frame=pd.read_csv(v/'twi_lung/metrics.csv').query("stage=='final'").sort_values('dice')
+    # Apply annotation geometry checks only to the two illustrations.
+    audit = pd.read_csv(v/'twi_lung/extents.csv')
+    frame = frame.merge(audit[['image','outside','identical_rings']], on='image',
+                        how='left', validate='one_to_one')
+    if frame[['outside','identical_rings']].isna().any().any():
+        raise ValueError("Incomplete annotation audit")
+    frame = frame.query('outside == 0 and identical_rings == 0').sort_values(['dice','image'])
     fig,ax=plt.subplots(1,2,figsize=(11,4.9),layout='constrained')
     for a,i in zip(ax,[-1,0]):
         row=frame.iloc[i]
@@ -31,7 +38,7 @@ def tissue():
         a.imshow(r+2*p,cmap=ListedColormap(colors),interpolation='nearest',vmin=0,vmax=3)
         a.set_title(f'MSKCC {row.image}    Dice {row.dice:.3f}',pad=10)
         a.axis('off')
-    fig.suptitle("TwI lung tissue masks",weight="bold")
+    fig.suptitle(f"TwI lung tissue masks   |   Highest and lowest Dice among {len(frame)} slides without annotation flags",weight="bold",fontsize=13)
     fig.legend(handles=[Patch(color=colors[i],label=k) for i,k in [(3,'Overlap'),(1,'Reference only'),(2,'Prediction only')]],ncol=3,loc='outside lower center',frameon=False)
     save(fig,'tissue_cases')
     d=pd.read_csv(v/'twi_lung/metrics.csv')

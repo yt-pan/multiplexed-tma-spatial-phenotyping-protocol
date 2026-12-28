@@ -29,8 +29,10 @@ def main() -> None:
     p.add_argument("--cell-mask", type=Path, required=True)
     p.add_argument("--nucleus-mask", type=Path)
     p.add_argument("--output", type=Path, required=True)
-    p.add_argument("--pixel-size", type=float, default=0.28)
+    p.add_argument("--pixel-size", type=float, help="Acquisition spacing in micrometres per pixel")
     args = p.parse_args()
+    if (args.pixel_size is None or not 0 < args.pixel_size < float("inf")):
+        p.error("Provide a positive --pixel-size in micrometres per pixel")
     if not args.nucleus_mask:
         raise ValueError("CellSegmentationEvaluator requires both a cell mask and a nuclear mask")
     from aicsimageio import AICSImage

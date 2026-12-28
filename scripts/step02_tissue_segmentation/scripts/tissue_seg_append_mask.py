@@ -12,6 +12,7 @@ import matplotlib.patches
 from joblib import Parallel, delayed
 import argparse
 import sys
+from xml.etree import ElementTree as ET
 
 
 def parse_args():
@@ -28,7 +29,7 @@ def parse_args():
         "--output_dir", 
         type=str,
         default=None,
-        help="Optional output root. If omitted, input TIFFs are overwritten with a new tissue-mask channel."
+        help="Required output root, separate from the original input images."
     )
     parser.add_argument(
         "--blur_threshold", 
@@ -43,22 +44,22 @@ def parse_args():
     parser.add_argument(
         "--dapi_index",
         type=int, default=0,
-        help="Channel index used as DAPI for tissue-channel construction."
+        help="Nuclear index in legacy three-plane mode. Use --tissue_channel_indices for all other panels."
     )
     parser.add_argument(
         "--tritc_index",
-        type=int, default=1,
+        type=int, default=None,
         help="Channel index used as TRITC for tissue-channel construction."
     )
     parser.add_argument(
         "--cy5_index",
-        type=int, default=2,
+        type=int, default=None,
         help="Channel index used as Cy5 for tissue-channel construction."
     )
     parser.add_argument(
         "--use_all_channels_for_tissue",
         action="store_true",
-        help="Build the tissue channel from all selected channels after per-channel percentile normalization."
+        help="Combine selected channels after percentile normalization (default unless both legacy dye indices are provided)."
     )
     parser.add_argument(
         "--tissue_channel_indices",
@@ -748,7 +749,7 @@ def process_single_core(
         tritc_channel = robust_rescale(core_image[tritc_index])
         cy5_channel = robust_rescale(core_image[cy5_index])
         tissue_channel = np.sqrt((dapi_channel**2 + tritc_channel**2 + cy5_channel**2) / 3)
-        channel_label = "R-Cy5 G-TRITC B-DAPI"
+        channel_label = f"R channel {cy5_index}, G channel {tritc_index}, B channel {dapi_index}"
     tissue_channel = exposure.rescale_intensity(tissue_channel)
 
 
@@ -966,7 +967,7 @@ def process_single_core(
         write_path = output_path
         if os.path.abspath(output_path) == os.path.abspath(core_image_path):
             write_path = output_path + ".tmp"
-        tiff.imwrite(write_path, output_stack, metadata={"axes": "CYX"})
+        tiff.imwrite(write_path, output_stack, photometric="minisblack", ome=False, metadata={"axes": "CYX"})
         if write_path != output_path:
             os.replace(write_path, output_path)
         saved_mode = "full_stack_with_tissue_mask_channel"
@@ -987,6 +988,10 @@ def process_single_core(
 
 def main():
     args = parse_args()
+    if args.tritc_index is None and args.cy5_index is None:
+        args.use_all_channels_for_tissue = True
+    elif args.tritc_index is None or args.cy5_index is None or args.use_all_channels_for_tissue or args.tissue_channel_indices:
+        raise ValueError("Use --tissue_channel_indices or specify both legacy dye indices, not a mixture")
 
     if not os.path.exists(args.input_dir):
         print(f"Error: input_dir {args.input_dir} does not exist!")
@@ -1026,9 +1031,27 @@ def main():
     image_paths = [
         p for p in image_paths
         if os.path.isfile(p)
-        and not re.search(r'(^|[_-])(tissue_)?mask($|[_-])', os.path.splitext(os.path.basename(p))[0], re.IGNORECASE)
+        and os.path.splitext(p)[1].lower() in (".tif", ".tiff")
     ]
     tasks = []
+    # Numerical channel selection is valid only for a consistent acquisition panel.
+    panel = None
+    for path in image_paths:
+        with tiff.TiffFile(path) as image:
+            series = image.series[0]
+            if series.axes not in ("CYX", "YXC"):
+                raise ValueError(f"Expected CYX or YXC, found {series.axes} in {path}")
+            channels = series.shape[series.axes.index("C")]
+            names = ()
+            if image.ome_metadata:
+                pixels = ET.fromstring(image.ome_metadata).find(".//{*}Pixels")
+                names = tuple(c.get("Name", "").strip() for c in pixels.findall("{*}Channel"))
+                if len(names) != channels or not all(names) or len(set(n.casefold() for n in names)) != channels:
+                    raise ValueError(f"Provide distinct OME channel names in {path}")
+            if panel is None:
+                panel = channels, names
+            elif panel != (channels, names):
+                raise ValueError(f"Channel order or panel differs in {path}. Process each panel separately.")
 
     if not image_paths:
         raise SystemExit(f"No TIFF files found in {args.input_dir}. Please check the path.")
@@ -1075,11 +1098,11 @@ def main():
 
     def run_task(task):
         try:
-            core_image = tiff.imread(task['path'])
-
-
-            if core_image.ndim == 3 and core_image.shape[-1] < core_image.shape[0]:
-                core_image = np.transpose(core_image, (2, 0, 1))
+            with tiff.TiffFile(task['path']) as source:
+                series = source.series[0]
+                core_image = series.asarray()
+                if series.axes == "YXC":
+                    core_image = np.moveaxis(core_image, -1, 0)
 
             results = process_single_core(
                 core_image=core_image,

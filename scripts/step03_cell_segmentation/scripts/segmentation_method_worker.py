@@ -136,7 +136,7 @@ def main() -> None:
     p.add_argument("--device", default="cpu")
     p.add_argument("--checkpoint")
     p.add_argument("--model-name", default="2D_versatile_fluo")
-    p.add_argument("--pixel-size", type=float, default=0.28)
+    p.add_argument("--pixel-size", type=float, help="Acquisition spacing in micrometres per pixel")
     p.add_argument("--min-size", type=int, default=20)
     p.add_argument("--min-distance", type=int, default=6)
     p.add_argument("--batch-size", type=int, default=4)
@@ -152,6 +152,8 @@ def main() -> None:
     p.add_argument("--tissue-bbox-padding", type=int, default=64)
     p.add_argument("--min-tissue-pixels", type=int, default=100)
     args = p.parse_args()
+    if args.method == "instanseg" and (args.pixel_size is None or not 0 < args.pixel_size < float("inf")):
+        p.error("Provide a positive --pixel-size in micrometres per pixel")
     nuclear, support, _ = load_image(args.input, args.nuclear_index, args.support_index)
     mask = validate_mask(predict(args.method, nuclear, support, args), nuclear.shape)
     args.output.parent.mkdir(parents=True, exist_ok=True)

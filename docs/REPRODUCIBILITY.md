@@ -4,9 +4,27 @@
 
 The release-level analyses use public COMET images and public reference tables. The small example and full Core03 are nested regions of the same tonsil. B1 is an optional whole-slide example requiring a separate download. The annotated breast and melanoma fields evaluate instance segmentation only. The colorectal CODEX and paired protein/RNA data evaluate assignment on existing measurements. No external user, unseen laboratory, clinical endpoint or prospective deployment was tested.
 
+## Custom image checks
+
+The Linux checks for this revision used two synthetic cores in a five-channel slide with DNA at index 2, a surface channel at index 1 and square 0.47 µm pixels. The identifiers contain QC, mask and boundary. The tests check software behaviour only. These images provide no biological accuracy estimate.
+
+To reproduce the check, run the commands from the protocol root in a fresh workspace with no existing `../study` or `../analysis`. The first command creates a synthetic slide, coordinates, signatures, background mapping and example external masks.
+
+```bash
+mamba run -p "$HOME/.cache/comet-tma/envs/images" python tests/own_images.py prepare ..
+```
+
+Run the [own-image commands](OWN_DATA.md), including the optional mask comparison. For the first run, omit Step 6. For a second run in a separate workspace, append `--sample-size 1` to Step 3, `--reuse-from ../analysis/03_benchmark` to Step 4 and `--dye_map_json ../study/dye_map.json` to Step 5. Include Step 6. Use `Epithelial_bgsubv1,Stromal` in Step 8 and `../study/corrected.csv` for the signature. After each run, check the exported identifiers, raw planes, spacing and any corrected intensities.
+
+```bash
+mamba run -p "$HOME/.cache/comet-tma/envs/images" python tests/own_images.py verify ..
+```
+
+Both runs yielded 132 cells per core. A separate check selected the external masks and completed Steps 3–11 without installing the example or benchmark directories. It used the two Step 2 stacks and skipped the optional background assessment. In the second run, Step 4 reused one mask and segmented the other image. The updated workflow also reproduced the Core03 watershed outputs and all 21 breast scores from the archived model predictions. The public model predictions were generated in the previous candidate. The [command hashes](linux/tutorial_commands.csv) describe this revision of the website. They record command text, not execution status.
+
 ## Linux execution
 
-The release was evaluated with isolated Mamba 2.1.1 environments and a new home directory on Ubuntu 22.04 (WSL 2, x86-64, two visible CPUs on an i5-13600K, 32 GiB RAM, RTX 4070 with 12 GiB VRAM). The [Linux installation](INSTALL.md) specifies the image, CELESTA and model packages. The R environment uses R 4.5.3, source archive hashes, the CELESTA commit and a seed of 17. Older Windows version inventories describe earlier observations.
+The original full model comparison was evaluated with isolated Mamba 2.1.1 environments and a new home directory on Ubuntu 22.04 (WSL 2, x86-64, two visible CPUs on an i5-13600K, 32 GiB RAM, RTX 4070 with 12 GiB VRAM). The [Linux installation](INSTALL.md) specifies the image, CELESTA and model packages. The R environment uses R 4.5.3, source archive hashes, the CELESTA commit and a seed of 17. Older Windows version inventories describe earlier observations.
 
 The source images, annotation archives and some model weights were already available from the providers. Their digests were verified before use. These runs test fresh analysis from the images, including new segmentations and marker measurements. They do not test access to every download from an empty cache or independent reproduction at a second laboratory.
 

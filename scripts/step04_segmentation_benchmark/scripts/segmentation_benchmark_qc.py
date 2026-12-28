@@ -27,7 +27,7 @@ def parse_args():
     p.add_argument("--reference_label", default=None, help="Optional mask label to use as binary reference for Dice/IoU.")
     p.add_argument("--file_pattern", default="*.tif*", help="Mask glob pattern.")
     p.add_argument("--max_files", type=int, default=None, help="Optional per-method file limit for smoke tests.")
-    p.add_argument("--overlay_channel", default="DAPI", help="Image channel for overlays when OME metadata are available.")
+    p.add_argument("--overlay_channel", default=None, help="OME channel name for overlays. The first channel is used if omitted.")
     return p.parse_args()
 
 
@@ -58,15 +58,15 @@ def get_channel_names(meta):
 
 
 def read_image_channel(path, channel_name):
-    try:
-        arr, meta, _ = OMETIFFReader(fpath=path).read()
-        names = get_channel_names(meta)
-        lookup = {str(n).lower(): i for i, n in enumerate(names)}
-        idx = lookup.get(channel_name.lower(), 0)
-        return arr[idx]
-    except Exception:
+    if channel_name is None:
         arr = tifffile.imread(path)
         return arr[0] if arr.ndim == 3 else arr
+    arr, meta, _ = OMETIFFReader(fpath=path).read()
+    names = get_channel_names(meta)
+    lookup = {str(n).casefold(): i for i, n in enumerate(names)}
+    if channel_name.casefold() not in lookup:
+        raise ValueError(f"Unknown overlay channel {channel_name!r} in {path}")
+    return arr[lookup[channel_name.casefold()]]
 
 
 def instance_geometry(mask):
@@ -144,11 +144,11 @@ def save_overlay(image, mask, out_png):
     plt.close(fig)
 
 
-def find_matching_image(image_root, relative_mask_path):
+def find_matching_image(image_root, relative_mask_path, method=""):
     candidates = [image_root / relative_mask_path]
     rel_parent = relative_mask_path.parent
     stem = relative_mask_path.stem
-    for suffix in ["_cellsam_mask", "_cell_mask", "_mask", "_tissue_mask"]:
+    for suffix in [f"_{method}_cell_mask", f"_{method}_mask", "_cellsam_mask", "_cell_mask", "_mask", "_tissue_mask"]:
         if stem.endswith(suffix):
             candidates.append(image_root / rel_parent / f"{stem[:-len(suffix)]}.tiff")
             candidates.append(image_root / rel_parent / f"{stem[:-len(suffix)]}.tif")
@@ -192,7 +192,7 @@ def main():
                 summaries.append(row)
                 masks_by_rel.setdefault(row["relative_path"], {})[label] = mask
                 if image_root:
-                    image_path = find_matching_image(image_root, Path(row["relative_path"]))
+                    image_path = find_matching_image(image_root, Path(row["relative_path"]), label)
                     if image_path is not None:
                         image = read_image_channel(image_path, args.overlay_channel)
                         save_overlay(image, mask, qc_dir / label / Path(row["relative_path"]).with_suffix(".png"))

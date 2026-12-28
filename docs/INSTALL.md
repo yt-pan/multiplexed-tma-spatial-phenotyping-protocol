@@ -1,11 +1,11 @@
 # Installation
 
-Use Linux x86-64 with Bash, Git, curl, GNU tar and [Mamba](https://mamba.readthedocs.io/). A CPU is sufficient for the complete Core03 example with seeded watershed and CELESTA. The seven-method comparison also uses CellSAM with PyTorch 2.7.0 (CUDA 12.8) and Cellpose-SAM with PyTorch 2.7.0 (CUDA 12.6). For these analyses, use an NVIDIA GPU with a driver compatible with both runtimes. The environments supply the CUDA libraries.
+Use Linux x86-64 with Bash, Git, curl, GNU tar and [Mamba](https://mamba.readthedocs.io/). A CPU is sufficient for image processing with seeded watershed and phenotyping with CELESTA. The full [cell segmentation comparison](https://yt-pan.github.io/comet_website/tutorials/segmentation.html) includes CellSAM with PyTorch 2.7.0 (CUDA 12.8) and Cellpose-SAM with PyTorch 2.7.0 (CUDA 12.6). For these analyses, use an NVIDIA GPU with a driver compatible with both runtimes. The environments supply the CUDA libraries.
 
 ## Download the protocol
 
 ```bash
-git clone --branch 1.0.0-rc.9 \
+git clone --branch 1.0.0-rc.10 \
   https://github.com/yt-pan/multiplexed-tma-spatial-phenotyping-protocol.git
 cd multiplexed-tma-spatial-phenotyping-protocol
 sha256sum -c SHA256SUMS.txt
@@ -24,19 +24,11 @@ mamba create -y -p "$HOME/.cache/comet-tma/envs/celesta" --file docs/celesta-lin
 mamba run -p "$HOME/.cache/comet-tma/envs/celesta" bash scripts/install_celesta_linux.sh
 ```
 
-Check channel handling, coordinate ranges, label preservation, method selection and table joins. Expect 25 general tests and 11 segmentation tests to pass. These tests use small fixtures and require no model downloads.
-
-```bash
-export R_SCRIPT_BIN="$HOME/.cache/comet-tma/envs/celesta/bin/Rscript"
-mamba run -p "$HOME/.cache/comet-tma/envs/images" python tests/regression.py
-mamba run -p "$HOME/.cache/comet-tma/envs/images" python tests/segmentation_regression.py
-```
-
-Continue to the [Quickstart](https://yt-pan.github.io/comet_website/quickstart.html) for the CPU example.
+Continue to the [Quickstart](https://yt-pan.github.io/comet_website/quickstart.html) to test both environments and run the pipeline on a small image.
 
 ## Install additional cell segmentation methods
 
-For the [seven-method comparison](https://yt-pan.github.io/comet_website/tutorials/segmentation.html), install all six models and CellSegmentationEvaluator. Each has a separate environment. Seeded watershed is already available in the image environment.
+Install only the methods you plan to use. The command below creates environments for all six models and CellSegmentationEvaluator. Follow the weight download instructions only for the models you select. Each has a separate environment. Seeded watershed is already available in the image environment.
 
 ```bash
 bash scripts/install_segmentation_envs.sh --manager mamba --methods all
@@ -54,7 +46,7 @@ tar -xzf "$HOME/Downloads/cellsam-models_v1.2.tar.gz" -C "$HOME/.deepcell/models
 echo "e3e3b5ab41cd35fa80d7442fa83f0c092ddffabe2468c016590b9dfc1b5ddd3e  $HOME/.deepcell/models/cellsam_v1.2/cellsam_general.pt" | sha256sum -c -
 ```
 
-The final line should end in `cellsam_general.pt: OK`. Keep the weights in this location for the ImmuNet analysis.
+The final line should end in `cellsam_general.pt: OK`. The tutorial commands look for the weights in this directory.
 
 ### MEDIAR
 
@@ -79,18 +71,3 @@ mamba run -p "$HOME/.cache/comet-tma/envs/images" python scripts/check_model_fil
 ```
 
 Each line should end in `OK`. For a subset, append the model names separated by spaces. Use `cellpose_sam` for the SAM model in this check.
-
-## Environment names used in supplementary scripts
-
-Only the supplementary benchmark pages use the following Bash abbreviations. The public tutorial calls the environments directly.
-
-```bash
-export COMET_TMA_ENV_ROOT="$HOME/.cache/comet-tma/envs"
-export IM="$COMET_TMA_ENV_ROOT/images/bin/python"
-export SAM="$COMET_TMA_ENV_ROOT/cellsam/bin/python"
-export CP="$COMET_TMA_ENV_ROOT/cellpose/bin/python"
-export R_SCRIPT_BIN="$COMET_TMA_ENV_ROOT/celesta/bin/Rscript"
-export R_LIBS_USER="$COMET_TMA_ENV_ROOT/celesta/lib/R/library"
-export CELLSAM_PYTHON_BIN="$SAM"
-export CELLPOSE_SAM_PYTHON_BIN="$CP"
-```

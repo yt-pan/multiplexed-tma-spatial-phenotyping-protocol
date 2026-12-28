@@ -3,6 +3,7 @@
 
 import argparse
 import csv
+import html
 import json
 import os
 import re
@@ -16,11 +17,6 @@ from skimage.measure import regionprops
 from tqdm import tqdm
 
 
-DEFAULT_DYE_CHANNELS = ["DAPI", "TRITC", "Cy5"]
-DEFAULT_PROTEIN_CHANNELS = [
-    "CD31", "CD4", "CD45RO", "FOXP3", "Ki67", "CD86", "GZMB", "CD8a", "CD11c",
-    "CD66b", "CD74", "CD11b", "CD20", "CD163", "CD68", "CD56", "CD16", "HLADR", "CD21", "CD45",
-]
 DEFAULT_AGG_SPECS = {
     "sum": {"top": None, "fn": "sum"},
     "mean": {"top": None, "fn": "mean"},
@@ -78,7 +74,6 @@ def discover_measurement_channels(input_root, file_pattern):
     selected = [
         name for name in names
         if name.casefold() not in TECHNICAL_CHANNEL_NAMES
-        and not name.casefold().endswith(("_mask", "_boundary", "_outline"))
     ]
     if not selected:
         raise ValueError("No intensity channels remain after excluding mask and boundary channels")
@@ -105,8 +100,9 @@ def split_csv(value):
 
 
 def canonical_channel_name(value):
-    """Normalize harmless whitespace and the HTML alpha entity in OME names."""
-    return str(value).strip().replace("#945;", "\u03b1")
+    """Decode numeric character references returned by the OME reader."""
+    return re.sub(r"&?(#[0-9]+;|#[xX][0-9a-fA-F]+;)",
+                  lambda m: html.unescape("&" + m.group(1)), str(value)).strip()
 
 
 def get_ordered_channel_names(meta):
@@ -201,7 +197,7 @@ def calculate_bcv(cell_pixels, coords, centroid, n_sectors, top_frac=None):
     return float(np.std(means) / mean_of_means) if mean_of_means else np.nan
 
 
-def process_core(path, aggregation_specs, dye_channels, protein_channels, n_sectors):
+def process_core(path, aggregation_specs, dye_channels, protein_channels, n_sectors, check_panel=False):
     empty = {name: [] for name in aggregation_specs}
     manifest = {"input_path": str(path), "status": "failed"}
     try:
@@ -209,6 +205,8 @@ def process_core(path, aggregation_specs, dye_channels, protein_channels, n_sect
         names = get_ordered_channel_names(meta)
         idx = {str(n).lower(): i for i, n in enumerate(names)}
         if len(idx)!=len(names):raise ValueError("Duplicate channel names")
+        if check_panel and {n for n in names if n.casefold() not in TECHNICAL_CHANNEL_NAMES} != set(dye_channels):
+            raise ValueError("Intensity panels differ between images. Process each panel separately.")
         if "cell_mask" not in idx:
             manifest.update({"status": "missing_cell_mask", "channels": len(names)})
             return empty, manifest
@@ -371,14 +369,16 @@ def main():
             dye_channels = discover_measurement_channels(input_root, args.file_pattern)
             protein_channels = []
         except ValueError as exc:
-            # Keep the manifest-writing failure path for malformed inputs. A
-            # valid input always uses the discovered full panel above.
-            print(str(exc), flush=True)
-            dye_channels = list(DEFAULT_DYE_CHANNELS)
-            protein_channels = list(DEFAULT_PROTEIN_CHANNELS)
+            write_rows(output_root / "step07_feature_manifest.csv",
+                       [{"status": "failed", "error": str(exc)}], ["status", "error"])
+            raise SystemExit(f"Incomplete feature extraction: {exc}") from exc
     else:
         dye_channels = split_csv(args.dye_channels or "")
         protein_channels = split_csv(args.protein_channels or "")
+    columns = dye_channels + protein_channels
+    header = ID_COLS + columns + [f"{m}_BCV" for m in columns]
+    if len(set(header)) != len(header):
+        raise ValueError("Intensity channel names collide with identifier or BCV columns")
     requested_aggs = split_csv(args.aggregations)
     aggregation_specs = {name: DEFAULT_AGG_SPECS[name] for name in requested_aggs if name in DEFAULT_AGG_SPECS}
     if not (dye_channels or protein_channels) or len(set(dye_channels + protein_channels)) != len(dye_channels + protein_channels) or args.n_sectors < 1:
@@ -403,7 +403,8 @@ def main():
             raise FileExistsError("Choose a fresh feature output directory")
     n_workers = args.n_workers if args.n_workers > 0 else get_allocated_cpus()
     results = Parallel(n_jobs=n_workers)(
-        delayed(process_core)(p, aggregation_specs, dye_channels, protein_channels, args.n_sectors)
+        delayed(process_core)(p, aggregation_specs, dye_channels, protein_channels, args.n_sectors,
+                              args.dye_channels is None and args.protein_channels is None)
         for p in tqdm(files, desc="Step07 single-cell features")
     )
     output_markers = dye_channels + protein_channels

@@ -13,6 +13,10 @@ format permits it.
 | Cell-type assignment | ImmuNet validation split | 108 public validation tiles from the ImmuNet data release. Ninety-eight CD20 tiles contain 5,620 annotated points (1,400 T cells, 877 B cells and 3,343 other points). Ten CD56 prostate tiles support localization checks and are excluded from the two-class score. The analysis retains DAPI and all five panel markers, CD3, FOXP3, CD20, CD45RO and CD8. | Full comparison of the published CellSAM and Cellpose-SAM segmentation paths followed by full-panel marker measurement and phenotype assignment. Results are scored against the provider point labels. |
 | Tissue segmentation | TwI/MSKCC PD-L1 lung collection | 32 public lung images with provider polygon annotations obtained from the pinned Zenodo records used by `benchmark/transfer/lung_data.py`. | Full tissue-mask comparison using polygon rasterization, Dice and annotation-geometry audit. |
 
+## Lung illustrations
+
+All 32 slides contribute to the summary. Three have out-of-bounds polygon vertices. Slides 3756001 and 3756290 share identical polygon rings and 3756001 also has out-of-bounds vertices. The illustration excludes the union of these flags and shows 3756012 (Dice 0.997) and 3756275 (Dice 0.418), the highest and lowest final Dice among the other 28 slides. This is a geometry screen, not an independent review of annotation quality.
+
 ## Mask and metric rules
 
 Reference cell annotations are two-dimensional integer label images. The

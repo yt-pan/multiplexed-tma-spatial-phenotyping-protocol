@@ -1,8 +1,14 @@
-# COMET TMA spatial phenotyping · 1.0.0-rc.9
+# COMET TMA spatial phenotyping · 1.0.0-rc.10
 
 Analyse aligned multiplexed tissue microarrays from calibrated fluorescence images to single-cell intensities, CELESTA assignments and spatial coordinates.
 
 [English tutorial](https://yt-pan.github.io/comet_website/) · [Linux installation](docs/INSTALL.md) · [Worked examples](examples/core03/README.md) · [Validation datasets](docs/VALIDATION_DATASETS.md) · [Reproduction record](docs/REPRODUCIBILITY.md)
+
+## Analyse your own images
+
+Start with [your own slide or cores](docs/OWN_DATA.md) after [installation](docs/INSTALL.md). See [inputs](docs/INPUT_DATA.md) and [outputs](docs/OUTPUTS.md) for the image and table formats. Select the tissue, nuclear and support channels for each panel. Supply a marker-to-background mapping only for matched controls. For multiple cores, `scripts/phenotype_cores.py` runs Steps 9–11 separately for each core.
+
+Use the [Quickstart](docs/QUICKSTART.md) to check the installation and spatial export. The scripts under `examples/` and `benchmark/` target the named examples. The general workflow uses `scripts/`.
 
 ## Run the included tonsil crop
 
@@ -32,9 +38,5 @@ mamba run -p "$HOME/.cache/comet-tma/envs/images" python benchmark/qa_tables.py 
 mamba run -p "$HOME/.cache/comet-tma/envs/images" python benchmark/transfer/offline.py
 mamba run -p "$HOME/.cache/comet-tma/envs/images" python benchmark/transfer/crosscheck.py
 ```
-
-## Use another acquisition
-
-The Core03 configurations specify a particular image, geometry and antibody panel. For other panels follow the [input guide](https://yt-pan.github.io/comet_website/reference/input_data.html) and use the individual commands in `scripts/`. Step 7 measures all intensity channels by default. Step 9 matches the selected protein markers to the signature matrix by name. Record the pixel spacing and the original core coordinates. The optional B1 slide is subject to provider access conditions and is not distributed here.
 
 See [release notes](RELEASE.md), [attribution and terms](NOTICE.md) and the [submission checklist](docs/FINAL_SUBMISSION_CHECKLIST.md). Model weights and third-party archives remain external.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Step 05: merge raw core channels, tissue masks, CellSAM masks,
+Step 05: merge raw core channels, tissue masks, cell masks,
 boundary channels, and dye-subtracted marker channels.
 """
 
@@ -25,18 +25,6 @@ from skimage.segmentation import find_boundaries
 from tqdm import tqdm
 
 
-DEFAULT_DYE_MAP = {
-    "CD31": "TRITC", "CD4": "Cy5", "CD45RO": "Cy5", "FOXP3": "Cy5",
-    "Ki67": "TRITC", "CD86": "Cy5", "GZMB": "Cy5", "CD8a": "Cy5",
-    "CD11c": "Cy5", "CD66b": "TRITC", "CD74": "Cy5", "CD11b": "TRITC",
-    "CD20": "Cy5", "CD163": "Cy5", "CD68": "Cy5", "CD56": "Cy5",
-    "CD16": "Cy5", "HLADR": "Cy5", "CD21": "Cy5", "CD45": "Cy5",
-}
-
-TISSUE_PNG_CHANNELS = {"r": "Cy5", "g": "TRITC", "b": "DAPI"}
-CELL_PNG_CHANNELS = {"r": "BLANK", "g": "CD45", "b": "DAPI"}
-
-
 def parse_args():
     p = argparse.ArgumentParser(
         description="Merge raw core images, tissue masks, cell masks, boundaries, and bg-sub channels.",
@@ -44,10 +32,11 @@ def parse_args():
     )
     p.add_argument("--raw_core_dir", required=True, help="Root directory containing Step 1 raw per-core TIFFs.")
     p.add_argument("--tissue_dir", required=True, help="Root directory containing Step 2 outputs.")
-    p.add_argument("--cell_mask_dir", required=True, help="Root directory containing Step 3 cell label TIFFs.")
-    p.add_argument("--nucleus_mask_dir", default=None, help="Optional root directory containing matching Step 3 nuclear label TIFFs.")
+    p.add_argument("--cell_mask_dir", required=True, help="Root directory containing Step 4 cell label TIFFs.")
+    p.add_argument("--nucleus_mask_dir", default=None, help="Optional root directory containing matching Step 4 nuclear label TIFFs.")
     p.add_argument("--output_dir", required=True, help="Root directory for augmented OME-TIFF outputs.")
     p.add_argument("--qc_dir", default=None, help="Root directory for overlay QC images and manifests.")
+    p.add_argument("--overlay_channels", nargs="+", help="One to three OME names in blue, green, red order. Default: first planes.")
     p.add_argument("--dye_map_json", default=None, help="Optional JSON mapping marker names to dye channels.")
     p.add_argument("--file_pattern", default="*.tif*", help="Raw core TIFF glob pattern.")
     p.add_argument("--no_recursive", action="store_true", help="Only process files directly under raw_core_dir.")
@@ -79,7 +68,7 @@ def discover_tiffs(root, pattern, recursive=True):
     return sorted(
         p for p in root.glob(glob_pattern)
         if p.is_file()
-        and not re.search(r"(mask|qc|overlay|boundary)", p.stem, re.IGNORECASE)
+        and p.suffix.lower() in {".tif", ".tiff"}
     )
 
 
@@ -212,7 +201,12 @@ def find_cell_mask(raw_path, raw_root, cell_root, suffix):
         cell_root / rel.parent / f"{raw_path.stem}_cellsam_mask.tiff",
         cell_root / rel.parent / f"{raw_path.stem}.tiff",
     ]
-    candidates.extend((cell_root / rel.parent).glob(f"{raw_path.stem}_*cell_mask.tif*"))
+    method_file = cell_root / rel.parent / f"{raw_path.stem}_{cell_root.name}_cell_mask.tiff"
+    if method_file.is_file():
+        candidates.append(method_file)
+    else:
+        candidates.extend(p for p in (cell_root / rel.parent).glob("*_cell_mask.tif*")
+                          if p.name.startswith(raw_path.stem + "_"))
     found = {p for p in candidates if p.is_file()}
     if len(found) > 1:
         raise ValueError(f"Ambiguous cell masks for {raw_path.name}. Use a single method directory.")
@@ -232,7 +226,12 @@ def find_nucleus_mask(raw_path, raw_root, nucleus_root):
         nucleus_root / rel.parent / f"{raw_path.stem}_nuclei.tiff",
         nucleus_root / rel.parent / f"{raw_path.stem}_nuclei.tif",
     ]
-    candidates.extend((nucleus_root / rel.parent).glob(f"{raw_path.stem}_*nucleus_mask.tif*"))
+    method_file = nucleus_root / rel.parent / f"{raw_path.stem}_{nucleus_root.name}_nucleus_mask.tiff"
+    if method_file.is_file():
+        candidates.append(method_file)
+    else:
+        candidates.extend(p for p in (nucleus_root / rel.parent).glob("*_nucleus_mask.tif*")
+                          if p.name.startswith(raw_path.stem + "_"))
     found = {p for p in candidates if p.is_file()}
     if len(found) > 1:
         raise ValueError(f"Ambiguous nuclear masks for {raw_path.name}. Use a single method directory.")
@@ -248,8 +247,6 @@ def visualize_overlay(image_array, channel_names, mask, out_png, channel_map, bo
     rgb = np.zeros((*mask.shape[-2:], 3), dtype=np.float32)
     color_i = {"r": 0, "g": 1, "b": 2}
     for color, name in channel_map.items():
-        if name.upper() == "BLANK":
-            continue
         ci = idx.get(name.lower())
         if ci is not None:
             rgb[:, :, color_i[color]] = transform_to_rgb_space(image_array[ci]) / 255.0
@@ -265,7 +262,7 @@ def visualize_overlay(image_array, channel_names, mask, out_png, channel_map, bo
 
 def load_dye_map(path):
     if not path:
-        return dict(DEFAULT_DYE_MAP)
+        return {}
     with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
 
@@ -278,6 +275,10 @@ def process_one(raw_path, raw_root, tissue_root, cell_root, output_root, qc_root
         core_arr, core_meta = load_tiff_stack(raw_path)
         orig_names = get_ordered_channel_names(core_meta)
 
+        channels = args.overlay_channels or orig_names[:3]
+        if not 1 <= len(channels) <= 3 or any(c not in orig_names for c in channels):
+            raise ValueError(f"Expected one to three overlay channels from {orig_names}")
+        overlay = dict(zip("bgr", channels))
         tissue_mask, tissue_source, tissue_mode = find_tissue_mask(raw_path, raw_root, tissue_root, args.tissue_mask_channel)
         cell_mask, cell_source = find_cell_mask(raw_path, raw_root, cell_root, args.cell_mask_suffix)
         nucleus_mask, nucleus_source = find_nucleus_mask(raw_path, raw_root, Path(args.nucleus_mask_dir).resolve() if args.nucleus_mask_dir else None)
@@ -296,6 +297,10 @@ def process_one(raw_path, raw_root, tissue_root, cell_root, output_root, qc_root
             raise ValueError("Require a binary 0/1 tissue mask")
         if len(set(n.casefold() for n in orig_names))!=len(orig_names):
             raise ValueError("Ambiguous channel map")
+        reserved = {f"{obj}_{kind}" for obj in ("cell", "tissue", "nucleus")
+                    for kind in ("mask", "boundary", "outline")}
+        if reserved.intersection(n.strip().casefold() for n in orig_names):
+            raise ValueError("Raw intensities use reserved mask, boundary or outline names")
         source_dtype = core_arr.dtype
         target_dtype = pick_target_dtype(source_dtype, cell_mask)
         if nucleus_mask is not None:
@@ -334,7 +339,7 @@ def process_one(raw_path, raw_root, tissue_root, cell_root, output_root, qc_root
         ])
         v2_names.extend(["cell_mask", "cell_boundary"])
         v2_stack = np.concatenate([core_arr, *new_channels], dtype=target_dtype)
-        idx = name_to_index(v2_names)
+        idx = name_to_index(orig_names)
 
         bg_channels = []
         bg_names = []
@@ -342,8 +347,8 @@ def process_one(raw_path, raw_root, tissue_root, cell_root, output_root, qc_root
         for marker, dye in dye_map.items():
             mi = idx.get(str(marker).lower())
             di = idx.get(str(dye).lower())
-            if mi is None or di is None:
-                raise ValueError(f"Background pair names absent from OME channels: {marker!r}, {dye!r}. Use an empty map to skip subtraction.")
+            if mi is None or di is None or mi == di:
+                raise ValueError(f"Invalid background pair. Choose two distinct OME channels: {marker!r}, {dye!r}. Use an empty map to skip subtraction.")
             sub, neg_count, total_px = safe_subtract_clip_zero(v2_stack[mi], v2_stack[di], target_dtype)
             bg_channels.append(sub[None, ...])
             bg_names.append(f"{marker}_bgsubv1")
@@ -358,6 +363,8 @@ def process_one(raw_path, raw_root, tissue_root, cell_root, output_root, qc_root
 
         final_stack = np.vstack([v2_stack, *bg_channels]) if bg_channels else v2_stack
         final_names = v2_names + bg_names
+        if len(set(n.casefold() for n in final_names)) != len(final_names):
+            raise ValueError("Duplicate names after adding masks or background corrections")
         final_meta = rebuild_channels_metadata_preserve(core_meta, final_names)
 
         out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -376,8 +383,8 @@ def process_one(raw_path, raw_root, tissue_root, cell_root, output_root, qc_root
                     raise ValueError(f"Written cell labels differ from the input mask: {out_path}")
             staged.replace(out_path)
 
-        visualize_overlay(core_arr, orig_names, tissue_mask, qc_dir / f"{raw_path.stem}_tissue_overlay.png", TISSUE_PNG_CHANNELS, args.boundary_pixel_width)
-        visualize_overlay(core_arr, orig_names, cell_mask, qc_dir / f"{raw_path.stem}_cell_overlay.png", CELL_PNG_CHANNELS, args.boundary_pixel_width)
+        visualize_overlay(core_arr, orig_names, tissue_mask, qc_dir / f"{raw_path.stem}_tissue_overlay.png", overlay, args.boundary_pixel_width)
+        visualize_overlay(core_arr, orig_names, cell_mask, qc_dir / f"{raw_path.stem}_cell_overlay.png", overlay, args.boundary_pixel_width)
 
         return {
             "input_path": str(raw_path),

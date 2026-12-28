@@ -41,6 +41,30 @@ class Checks(unittest.TestCase):
         (self.w/"Slide.csv").write_text("Core ID,y,x\n"+rows)
         self.job(1,"--slide_image_path",self.w/"source.tiff","--dearray_coor_csv_path",self.w/"Slide.csv",
                  "--output_dir",self.w/"raw",*(["--allow-overlap"] if allow else []),error=error)
+    def test_custom_panel_names(self):
+        self.assertEqual(features.canonical_channel_name(" #946;Probe"), "βProbe")
+        self.assertEqual(features.canonical_channel_name("Signal_outline"), "Signal_outline")
+        self.assertEqual(merge.load_dye_map(None), {})
+        for i, name in enumerate(["DNA_A", "DNA_B"]):
+            tif.imwrite(self.w/f"sample_{i}.tiff", np.zeros((2,32,32), np.uint16),
+                        ome=True, photometric="minisblack",
+                        metadata={"axes":"CYX","Channel":{"Name":[name,"Membrane"]}})
+        self.job(2, "--input_dir",self.w,"--output_dir",self.w/"out",
+                 "--n_workers","1",error="Channel order or panel differs")
+
+    def test_segmentation_spacing_and_indices(self):
+        runner=ROOT/"scripts/step03_cell_segmentation/scripts/run_segmentation_benchmark.py"
+        tif.imwrite(self.w/"custom_mask.tif",np.zeros((3,32,32),np.uint16),
+                    metadata={"axes":"CYX"},photometric="minisblack")
+        for options,message in [
+            (["--methods","instanseg"],"positive --pixel-size"),
+            (["--methods","watershed","--metrics","cse","--evaluator-python",sys.executable],"positive --pixel-size"),
+            (["--methods","watershed","--input-has-tissue-mask","--support-index","2"],"selects the tissue mask")]:
+            result=subprocess.run([sys.executable,runner,"--input-dir",self.w,"--output-dir",self.w/"out",*options],
+                                  text=True,capture_output=True)
+            self.assertNotEqual(result.returncode,0)
+            self.assertIn(message,result.stderr)
+
     def test_crop(self):
         x=self.image()
         self.crop("00,,\n01,2:51,1:54\n02,0:64,0:75\n",allow=True)

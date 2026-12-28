@@ -70,7 +70,7 @@ def resolve_requested_methods(value: str, registry: dict, external_names: set[st
 def discover(root: Path, pattern: str) -> list[Path]:
     files = []
     for path in sorted(root.rglob(pattern)):
-        if not path.is_file() or path.name.endswith(("_mask.tiff", "_mask.tif", "_cellsam_mask.tiff", "_cell_mask.tiff")):
+        if not path.is_file() or path.suffix.lower() not in {".tif", ".tiff"}:
             continue
         files.append(path)
     if not files:
@@ -201,7 +201,9 @@ def run_builtin(method: str, source: Path, target: Path, nucleus_target: Path | 
         checkpoint = args.checkpoint
     command = [python, str(worker), "--method", method, "--input", str(source), "--output", str(target),
                "--nuclear-index", str(args.nuclear_index), "--support-index", str(args.support_index),
-               "--device", args.device, "--pixel-size", str(args.pixel_size), "--model-name", model_name]
+               "--device", args.device, "--model-name", model_name]
+    if args.pixel_size is not None:
+        command.extend(["--pixel-size", str(args.pixel_size)])
     if nucleus_target is not None and registry[method].get("provides_nucleus_mask", False):
         command.extend(["--nucleus-output", str(nucleus_target)])
     if checkpoint:
@@ -309,7 +311,7 @@ def main() -> None:
     p.add_argument("--nuclear-index", type=int, default=0)
     p.add_argument("--support-index", type=int, default=1)
     p.add_argument("--device", default="cpu")
-    p.add_argument("--pixel-size", type=float, default=0.28)
+    p.add_argument("--pixel-size", type=float, help="Acquisition spacing in micrometres per pixel")
     p.add_argument("--model-name", default="2D_versatile_fluo")
     p.add_argument("--stardist-model-name", default="2D_versatile_fluo")
     p.add_argument("--cellpose-model-name", default="cyto3")
@@ -358,6 +360,11 @@ def main() -> None:
         registry,
         external_names,
     )
+    needs_spacing = ("instanseg" in methods and "instanseg" not in external_names) or (
+        args.metrics in {"cse", "both"} or (args.metrics == "auto" and args.evaluator_python))
+    if (args.pixel_size is None and needs_spacing) or (
+            args.pixel_size is not None and not 0 < args.pixel_size < float("inf")):
+        p.error("Provide a positive --pixel-size in micrometres per pixel for InstanSeg or CellSegmentationEvaluator")
     for method in methods:
         if method not in runtime_registry:
             runtime_registry[method] = {
@@ -375,6 +382,20 @@ def main() -> None:
     if args.mode == "final" and len(methods) != 1:
         raise ValueError("Final mode requires exactly one --final-method")
     source_files = discover(args.input_dir, args.file_pattern)
+    stems = [path.relative_to(args.input_dir).with_suffix("") for path in source_files]
+    if len(set(stems)) != len(stems):
+        raise ValueError("Use distinct input stems within each folder to avoid overwriting masks")
+    if args.input_has_tissue_mask:
+        for source in source_files:
+            with tifffile.TiffFile(source) as image:
+                series = image.series[0]
+                if series.axes not in {"CYX", "YXC"}:
+                    raise ValueError(f"Expected CYX or YXC for a tissue stack: {source}")
+                count = series.shape[series.axes.index("C")]
+                if not -count <= args.tissue_mask_index < count:
+                    raise ValueError(f"Invalid tissue index for {source}")
+                if args.tissue_mask_index % count in (args.nuclear_index, args.support_index):
+                    raise ValueError(f"A fluorescence index selects the tissue mask in {source}")
     selected, coverage = choose(source_files, args.sample_size, args.sample_fraction, args.seed)
     if args.mode == "final":
         selected, coverage = source_files, "full"
@@ -390,6 +411,8 @@ def main() -> None:
         if old_channels != dict(nuclear_index=args.nuclear_index, support_index=args.support_index):
             raise ValueError("Channel selection changed. Rerun Step 3.")
         for k in ("input_has_tissue_mask", "tissue_mask_index", "pixel_size", "tissue_bbox_padding", "min_tissue_pixels"):
+            if k == "pixel_size" and args.pixel_size is None and "instanseg" not in methods:
+                continue
             if k in previous_provenance and previous_provenance[k] != getattr(args, k):
                 raise ValueError(f"{k} changed. Rerun Step 3.")
     if reuse_root and ("cellsam" in methods and "cellsam" not in external_names

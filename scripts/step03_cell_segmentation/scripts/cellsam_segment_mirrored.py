@@ -108,8 +108,8 @@ def parse_args():
     parser.add_argument(
         "--membrane_index",
         type=int,
-        default=-2,
-        help="Membrane/marker channel index. Use -2 for Step 2 full-stack outputs with appended tissue mask.",
+        default=None,
+        help="Membrane or support channel index. Alternatively supply its exact OME name.",
     )
     parser.add_argument("--nuclear_channel", default="", help="Optional nuclear channel name if channel metadata are present.")
     parser.add_argument("--membrane_channel", default="", help="Optional membrane channel name if channel metadata are present.")
@@ -161,7 +161,7 @@ def discover_tiffs(input_dir, file_pattern, recursive=True):
     return [
         p for p in files
         if p.is_file()
-        and not re.search(r"(cellsam|cellpose|stardist|mediar|_mask|tissue_mask)", p.stem, re.IGNORECASE)
+        and p.suffix.lower() in {".tif", ".tiff"}
     ]
 
 
@@ -205,6 +205,19 @@ def bbox_from_mask(mask, padding):
     return slice(y0, y1), slice(x0, x1)
 
 
+def signal_indices(args, channel_names, channel_count):
+    def choose(name, index):
+        if name:
+            if channel_names.count(name) != 1:
+                raise ValueError(f"Expected one OME channel named {name!r}")
+            return channel_names.index(name)
+        if index is None:
+            raise ValueError("Specify --membrane_index or --membrane_channel for your panel")
+        return resolve_index(index, channel_count)
+    return (choose(getattr(args, "nuclear_channel", ""), args.nuclear_index),
+            choose(getattr(args, "membrane_channel", ""), args.membrane_index))
+
+
 def inspect_tiff(path, args):
     with tiff.TiffFile(path) as tif:
         series = tif.series[0]
@@ -222,8 +235,7 @@ def inspect_tiff(path, args):
     else:
         channel_count = shape[0] if shape[0] <= shape[-1] else shape[-1]
 
-    nuclear_idx = resolve_index(args.nuclear_index, channel_count)
-    membrane_idx = resolve_index(args.membrane_index, channel_count)
+    nuclear_idx, membrane_idx = signal_indices(args, channel_names, channel_count)
     tissue_idx = resolve_index(args.tissue_mask_index, channel_count) if args.input_has_tissue_mask_channel else None
 
     if args.input_has_tissue_mask_channel and resolve_index(args.tissue_mask_index, channel_count) in (nuclear_idx, membrane_idx):
@@ -246,12 +258,12 @@ def inspect_tiff(path, args):
 
 def load_cellsam_input(path, args):
     with tiff.TiffFile(path) as tif:
+        channel_names = read_channel_names(tif)
         arr = tif.series[0].asarray()
         if tif.series[0].axes=="YXC": arr=np.moveaxis(arr,-1,0)
         elif tif.series[0].axes!="CYX": raise ValueError("Expected CYX or YXC")
     channel_count = arr.shape[0]
-    nuclear_idx = resolve_index(args.nuclear_index, channel_count)
-    membrane_idx = resolve_index(args.membrane_index, channel_count)
+    nuclear_idx, membrane_idx = signal_indices(args, channel_names, channel_count)
     if args.input_has_tissue_mask_channel and resolve_index(args.tissue_mask_index, channel_count) in (nuclear_idx, membrane_idx):
         raise ValueError("membrane_index resolved to appended tissue-mask channel")
 
